@@ -35,7 +35,7 @@
 
 | 文件 | 必须包含 | 禁止包含 |
 |---|---|---|
-| `execution-log.md` | 环境闸、授权引用、执行模式、预算、最小断点、逐 AC 状态/证据/缺陷、当前判定表与历史 Run 表（CURRENT/SUPERSEDED）、造数与恢复；coverage profile 启用时含 Run 主表、Run-Case 明细和 Case 当前状态；所有模式始终记录逻辑 READY/WAITING/BLOCKED/DONE；物理四队列/租约仅 PARALLEL_UNATTENDED | 大段报告正文；凭据；SINGLE_WRITER 伪造并行租约；以 REVERIFY 文件数冒充 Case 数 |
+| `execution-log.md` | 环境闸、三层授权快照引用、开局授权对账卡、执行模式、预算、最小断点、逐 AC 状态/证据/缺陷、当前判定表与历史 Run 表（CURRENT/SUPERSEDED）、造数与恢复；coverage profile 启用时含 Run 主表、Run-Case 明细和 Case 当前状态；所有模式始终记录逻辑 READY/WAITING/BLOCKED/DONE；物理四队列/租约仅 PARALLEL_UNATTENDED | 大段报告正文；凭据；SINGLE_WRITER 伪造并行租约；以 REVERIFY 文件数冒充 Case 数 |
 | `defects.md` | 已定性表、待定性表、统计、风险接受清单、阻塞项、该轮新增十段式副本 | 无留痕关闭项；凭据 |
 | `final-report.md` | 报告状态、结论可用性与图标计数、未触核验、总览/域/维度、缺陷、对账、当前判定表与历史 Run 表、残留、结论 | 与当前 interim 并存 |
 | `interim-report-<date>.md` | 结论可用性与图标计数、未触/预算/证据缺口、未关闭治理事件、补测任务单、已完成结论、final 暂缓原因 | 冒充产品已验收 |
@@ -84,13 +84,14 @@ interim-report-<YYYY-MM-DD>.md；同日多份追加 -2、-3 并登记
 | 归因 | 适用条件 | 必备证明 | 对报告状态的影响 |
 |---|---|---|---|
 | UNREACHABLE | 外部条件不可达 | 有限努力证明：两次无进展、换层、换路径或排除依据、单项预算、原始记录 | 可 FINAL-WITH-GAPS |
-| UNAUTHORIZED | 入口/动作存在但未授权 | 授权清单缺口、受影响对象、通道结论 | 可 FINAL-WITH-GAPS |
+| UNAUTHORIZED | 入口/动作存在但属 L2 未获确认，或属 L3 被红线禁止 | 授权清单缺口、受影响对象、通道结论、已发出的确认请求与时间戳（或任务书/启动指令/红线明示禁止） | 可 FINAL-WITH-GAPS（L1 误记除外） |
 | OBSERVABILITY_BLOCKED | 产品可能可达，但观测或留证通道失效 | 工具原始错误；无响应时带时间戳的结构化尝试记录 | 可 FINAL-WITH-GAPS |
 | DEFERRED | 主动决定本轮不做 | 决策记录、接受人、日期、理由、影响 | 可 FINAL-WITH-GAPS |
 | BUDGET_EXHAUSTED | 已声明预算截止 | 预算快照、消耗、剩余项、下一估计 | 必须 INTERIM |
 | OMITTED | 条件具备且预算可用却未做 | 补测任务单；不得伪造外部原因 | 必须 INTERIM |
 
 - N/A 有功能不存在证据时改 ⏭️，不计 BLOCKED。
+- L1 任务书自带授权的动作不得记 UNAUTHORIZED（执行偏离，报告 INTERIM 且不得 WITH-GAPS）；L2 未请求即记=举证不合格降 OMITTED；同一授权缺口影响 ≥3 条或 ≥10% AC 或为最后剩余阻塞时必须先批量请求并 WAITING，不得直接 INTERIM（见 authorization-and-autonomy.md §4、§5）。
 - UNREACHABLE 不要求换人、换时间或穷尽所有合法手段；替代努力到 §4 的有限边界即可停止当前项。
 - 同域同条件已有成功而差异不明→先重观察；仍无法说明且本可执行→OMITTED，不得滥用 UNREACHABLE。
 
@@ -100,8 +101,8 @@ UAT 身份前置=至少一条真实 persona 产品旅程有定性结论，DOC �
 
 | 顺序 | 条件 | 状态 | 文件 |
 |---:|---|---|---|
-| 1 | 任一 AC/Case PARTIAL；或任一 AC/Case OMITTED/BUDGET_EXHAUSTED；或 UI 主证/计划产物缺口；或计划 Case 映射/证据要件缺失、范围内孤儿证据被用作主证；或 ⏸️ 缺待定性/默认建议；或未关闭 ❓/⚠️/🚫 治理事件或回测未更新当前判定；或 P=O+S+G 不成立；或任一 S/G 缺稳定 ID、证据或合法映射 | INTERIM | `interim-report-<date>.md` |
-| 2 | 不满足 INTERIM，且任一 AC/Case 存在合法外部 BLOCKED、未裁定 ⏸️或控件 S/G；BLOCKED 全为合法外部归因或获接受 DEFERRED；⏸️ 要件齐；S/G 逐项有同类合法映射 | FINAL-WITH-GAPS | `final-report.md`，头部声明全部 BLOCKED/⏸️/S/G 缺口 |
+| 1 | 任一 AC/Case PARTIAL；或任一 AC/Case OMITTED/BUDGET_EXHAUSTED；或 UI 主证/计划产物缺口；或计划 Case 映射/证据要件缺失、范围内孤儿证据被用作主证；或 ⏸️ 缺待定性/默认建议；或未关闭 ❓/⚠️/🚫 治理事件或回测未更新当前判定；或 L1 动作被记 UNAUTHORIZED（执行偏离）或 L2 未请求即记；或 P=O+S+G 不成立；或任一 S/G 缺稳定 ID、证据或合法映射 | INTERIM | `interim-report-<date>.md` |
+| 2 | 不满足 INTERIM，且任一 AC/Case 存在合法外部 BLOCKED、未裁定 ⏸️或控件 S/G；BLOCKED 全为合法外部归因（UNAUTHORIZED 须附请求时间戳或明示禁止）或获接受 DEFERRED；⏸️ 要件齐；S/G 逐项有同类合法映射 | FINAL-WITH-GAPS | `final-report.md`，头部声明全部 BLOCKED/⏸️/S/G 缺口 |
 | 3 | 不满足前两类；AC/Case 两层均 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0、UI PASS=0 时主证覆盖率=N/A+理由，UI PASS>0 时对应入口主证=100%、计划产物完整、S+G=0 且 O=P | FINAL | `final-report.md` |
 
 - ❌ 不阻止 FINAL：产品失败不等于执行未完成。
@@ -135,7 +136,7 @@ BLOCKED → 归因审计
 3. **状态适配证据**：✅/❌/PARTIAL/⏸️ 必须有实际 Run-Case 和对应主证；⏭️ 可以无产品执行 Run但须有存在性/通道证据；BLOCKED 可以 Run=N/A，以归因证明和解除条件闭合，DEFERRED/OMITTED 不伪造执行 Run。Evidence 引用 Run×Case×assertion，重复复用也逐断言登记。
 4. **AC 聚合**：Case 聚合自身全部断言，AC 聚合所有主/次关联计划断言；次断言失败必须阻止对应 AC ✅。展示优先级为 ❌→PARTIAL→⏸️→BLOCKED→⏭️→全 ✅才 ✅，混合通过+外部阻塞保持 BLOCKED 而非 PARTIAL；MIXED 必须附完整 cause 集合/断言链接，缺明细保守 INTERIM，含 BUDGET/OMITTED 必 INTERIM，其余残余状态仍留台账并参与报告。
 5. **引用决定分类**：凡被计划 Run-Case、Case 状态、AC 判定、报告主证表或覆盖分子引用的证据均须归格，改标 UNMAPPED_OBSERVATION 或撤销声明不能豁免。只有 EXPLORATORY、Case/AC/Cell=N/A 且无任何计划引用的观察才合法 UNMAPPED_OBSERVATION；普通无引用附件记 UNREFERENCED_ARTIFACT，不机械改变三态但也零 credit。被计划引用后自动转待归格，映射不全为孤儿、零 credit，充作主证则 INTERIM。复杂/高风险 BLOCKED 必须挂 Cell/Case/AC、归因、解除条件和残余风险。
-6. **CLOSED 与三态**：CLOSED 只要求 AC/Case 均终态或归因、判定登记、缺口记录和保底报告签发，证据完整性不另作 CLOSED 前置。仍 READY 的 Case 先续跑，无法续跑则转有归因 BLOCKED。三态同时检查计划 AC 与计划 Case：PARTIAL、OMITTED/BUDGET、映射/主证要件缺失、未关闭 ❓/⚠️/🚫 治理事件或回测未更新当前判定→INTERIM；合法外部 BLOCKED/要件齐的 ⏸️→WITH-GAPS；两层均 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0且证据完整才 FINAL。执行期新发现设计缺 Cell 时登记生成缺陷并尽量映射，无法修复则 INTERIM+CLOSED。
+6. **CLOSED 与三态**：CLOSED 只要求 AC/Case 均终态或归因、判定登记、缺口记录和保底报告签发，证据完整性不另作 CLOSED 前置。仍 READY 的 Case 先续跑，无法续跑则转有归因 BLOCKED。三态同时检查计划 AC 与计划 Case：PARTIAL、OMITTED/BUDGET、映射/主证要件缺失、未关闭 ❓/⚠️/🚫 治理事件或回测未更新当前判定、L1 动作被记 UNAUTHORIZED（执行偏离）或 L2 未请求即记→INTERIM；合法外部 BLOCKED（UNAUTHORIZED 须附请求时间戳或明示禁止）/要件齐的 ⏸️→WITH-GAPS；两层均 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0且证据完整才 FINAL。执行期新发现设计缺 Cell 时登记生成缺陷并尽量映射，无法修复则 INTERIM+CLOSED。
 
 历史 profile、Run 和证据只作独立治理 crosswalk/复验索引，不自动成为本轮证据；每轮重新执行并计算本轮指标，禁止跨轮拼接。
 
@@ -195,9 +196,9 @@ BLOCKED → 归因审计
 1. 系统/版本/环境/执行时间、角色账户矩阵（不含凭据）；报告头部的运行状态、结论可用性与 12 图标计数。
 2. 每场景 persona、目标、完成情况、用户感受、关键证据。
 3. 每 AC 终态及入口主证；当前判定表（§4.6 字段）与历史 Run 表（SUPERSEDED 保留审计）。
-4. BLOCKED 清单：归因、证明、解除条件、影响。
+4. BLOCKED 清单：归因、证明、解除条件、影响；授权对账卡与批量请求/答复时间戳，L1/L2/L3 执行分布。
 5. 补测审计：OMITTED、预算耗尽、已补测、残余 PENDING 及任务单。
-6. L1/L2/L3、计划 B 点执行率、方法覆盖回执。
+6. 覆盖 L1/L2/L3、计划 B 点执行率、方法覆盖回执。
 7. 用户语言缺陷（persona+目标+入口+实际/预期）、双口径统计、风险接受；TECH-OBS 单列。
 8. 路由、需求、不变量、数量对账。
 9. 残留数据与清场。
@@ -214,7 +215,7 @@ BLOCKED → 归因审计
 
 ### 6.0 模式边界与共享状态机
 
-- SINGLE_WRITER（默认）：单写者短任务与长任务同权，execution-log 始终含逻辑 READY/WAITING/BLOCKED/DONE、当前步骤、下一动作、解除条件、resumeAfter、一次性收判、超时、预算、副作用和证据；不创建 obs/contract，不携带租约/CAS/fencingToken。长窗在同任务/授权内原地续跑，不另出书、不重复请示。最小停止链=当前动作完成或最小作用域 BLOCKED→继续下一独立项→全部计划产品 AC 为 DONE/BLOCKED 且无待续/可执行独立项→REPORTING→CLOSED。
+- SINGLE_WRITER（默认）：单写者短任务与长任务同权，execution-log 始终含逻辑 READY/WAITING/BLOCKED/DONE、当前步骤、下一动作、解除条件、resumeAfter、一次性收判、超时、预算、副作用和证据；PREFLIGHT 必含开局授权对账卡（无卡不进 RUNNING，见 authorization-and-autonomy.md §3）；不创建 obs/contract，不携带租约/CAS/fencingToken。长窗在同任务/授权内原地续跑，不另出书、不重复请示。最小停止链=当前动作完成或最小作用域 BLOCKED→继续下一独立项→全部计划产品 AC 为 DONE/BLOCKED 且无待续/可执行独立项→REPORTING→CLOSED。
 - PARALLEL_UNATTENDED：仅实际并行写者或外部接管时启用租约、CAS、fencingToken、分片归并与触发器迁移；长窗本身不是启用理由。任务书只冻结实际所选模式。
 
 ```text
@@ -238,7 +239,7 @@ WAITING 解除未判→READY，收判完成→DONE，失败/超时→BLOCKED；�
 4. **未登记判定清单**：初始空，判定当回合登记并划除。
 5. **四队列明细**：READY/WAITING/BLOCKED/DONE；每项见 §6.2。
 6. **任务与下一拍**：目的、验收信号、下一动作、风险优先级。
-7. **闸门与红线**：授权清单引用、撞车红线、允许写入位置。
+7. **闸门与红线**：三层授权快照引用、撞车红线、允许写入位置。
 8. **预算**：全局/场景/AC/路径上限、已消耗、墙钟截止、报告预留。
 9. **用例间基线**：仅校验会影响下一场景证据或状态的在途、pending ask、队列和数据基线；无关偏离登记后不得阻塞。
 10. **最后新鲜观察与恢复点**：权威源、时间戳、证据路径、最近完整日志序号。

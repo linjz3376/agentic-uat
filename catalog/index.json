@@ -11,6 +11,7 @@
         "references/gate-samples/coverage-permission-governance.md",
         "references/gate-samples/coverage-repayment.md",
         "references/gate-samples/coverage-user-order.md",
+        "references/gate-samples/negative-authorization-autonomy.md",
         "references/gate-samples/negative-book.md",
         "references/gate-samples/negative-coverage-mapping.md",
         "references/gate-samples/negative-execution-book.md",
@@ -20,6 +21,7 @@
         "references/gate-samples/negative-parallel-missing-field.md",
         "references/gate-samples/negative-report-waiting.md",
         "references/gate-samples/negative-report.md",
+        "references/gate-samples/positive-authorization-autonomy.md",
         "references/gate-samples/positive-book.md",
         "references/gate-samples/positive-coverage-ledger.md",
         "references/gate-samples/positive-execution-book.md",
@@ -46,11 +48,12 @@
         "templates/task-instruction.md"
       ],
       "name": "acceptance-contract-governance",
-      "version": "1.9.2"
+      "version": "1.10.0"
     },
     {
       "files": [
         "reference/artifact-conventions.md",
+        "reference/authorization-and-autonomy.md",
         "reference/boundary-derivation.md",
         "reference/changelog.md",
         "reference/defect-classification.md",
@@ -62,7 +65,7 @@
         "SKILL.md"
       ],
       "name": "simulated-user-acceptance",
-      "version": "3.9.1"
+      "version": "3.10.0"
     }
   ]
 }

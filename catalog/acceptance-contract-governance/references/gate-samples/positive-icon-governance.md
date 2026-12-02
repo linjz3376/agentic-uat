@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|---|---|---|
 | <AC-ID> | PLANNED | ○ | continue | null | null | null | null | N/A |
 | <AC-ID> | SKIP_EVIDENCED | ⏭️ | none | null | null | <存在性证据> | null | N/A |
-| <AC-ID> | GATE_BLOCKED | ⛔ | unblock | <owner> | <解除条件> | <归因证明> | UNAUTHORIZED | N/A |
+| <AC-ID> | GATE_BLOCKED | ⛔ | unblock | <owner> | <解除条件> | <对账卡批量请求 #n 时间戳或明示禁止原文> | UNAUTHORIZED | N/A |
 
 任务书 AC 状态列不含 `✅/❌/◐/⏸️/👀`。
 
@@ -49,4 +49,4 @@
 |---|---|---|---|---|---|---|
 | RUN-008 | <Case-ID-A> | FAIL | 2026-01-01T00:00Z | E-008 | SUPERSEDED | RUN-009 |
 
-报告只读取 `history_status: CURRENT` 的记录；RUN-008 保留审计但不参与当前结论。HOLD_DECISION 要件齐（裁定责任人与默认建议见待定性缺陷），合法外部 GATE_BLOCKED=UNAUTHORIZED 使报告为 FINAL-WITH-GAPS；无 ◐、活动 👀 或未关闭治理事件，结论可用性为 CONCLUSION_USABLE。
+报告只读取 `history_status: CURRENT` 的记录；RUN-008 保留审计但不参与当前结论。HOLD_DECISION 要件齐（裁定责任人与默认建议见待定性缺陷），合法外部 GATE_BLOCKED=UNAUTHORIZED（E-004 为开局对账卡批量请求的时间戳记录，超时未答复）使报告为 FINAL-WITH-GAPS；无 ◐、活动 👀 或未关闭治理事件，结论可用性为 CONCLUSION_USABLE。

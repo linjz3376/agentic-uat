@@ -10,7 +10,7 @@
 - 断点完整字段：AC-ID、queue、scope、currentStep、intent、acceptanceSignal、dependencies、blockCause、releaseCondition、resumeAfter、attemptCount、retryLevel、lastObservation、budgetUsed、sideEffectIds、idempotencyKeys、dataBaseline、reconciliationSource、nextAction、evidenceRefs、unregisteredJudgements。
 - 收判包完整字段：triggerId、探针标识、期望判定要素、台账写入模板+路径、契约路径、leaseEpoch/fencingToken、resumeAfter、可选前置状态快照。
 - 接管：CAS 新 epoch→枚举并迁移 pending triggerId→权威源核副作用→续跑；旧包安全重登记；无法迁移则相关 WAITING 转 BLOCKED 并出 INTERIM 保底报告。
-- 授权：操作者明确确认只读导航、指定测试对象写入和报告根；secrets 由提供方受控注入；未授权优雅重启不执行。
+- 授权：三层——L1 任务书自带授权=只读导航、指定测试对象写入（前缀内）与报告根写入、清场本轮对象，启动即生效先干后记；L2 专项确认=优雅重启（具名对象+窗口+在途检查+恢复方式），不确认不执行；L3 恒定禁止=secrets 明文（仅提供方受控注入）、裸杀、共享删除；开局先出授权对账卡。
 - 阻塞：按 ACTION/AC/SCENARIO/DOMAIN/GLOBAL 取最小范围；凭据失效只移动相关 AC 至 BLOCKED，独立 READY 继续。
 - 有限归因：两次无进展后换层、换路径并达到单项预算，且有原始错误/时间戳/步骤记录，可判 UNREACHABLE；观测失败有原始错误或结构化尝试记录，可判 OBSERVABILITY_BLOCKED。
 - 预算：全局耗尽先把剩余 READY/WAITING 逐项转 BUDGET_EXHAUSTED，确认 READY=0、WAITING=0，再出 INTERIM 并 CLOSED。

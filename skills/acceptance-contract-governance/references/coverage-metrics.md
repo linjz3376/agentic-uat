@@ -113,7 +113,7 @@ Case 先聚合自身全部计划断言，AC 再聚合所有以它为**主或次 
 | 无上述，任一 ⏭️ | ⏭️ | 可闭合并可按原三态 FINAL，但不计执行覆盖，不宣称领域验证完整 |
 | 全部相关计划断言均 ✅ | ✅ | 只有这一情形允许 AC ✅；次断言失败或未闭合不得豁免 |
 
-报告三态同时检查**计划 AC 与计划 Case 两个集合**：任一 PARTIAL、OMITTED/BUDGET_EXHAUSTED、映射/主证要件缺口、未关闭 ❓/⚠️/🚫 治理事件或回测未更新当前判定→INTERIM；未裁定 ⏸️ 要件缺失→INTERIM，要件齐→WITH-GAPS；任一合法外部 BLOCKED→WITH-GAPS。❌/⏭️ 不单独阻止 FINAL，但任一 AC 或 Case 的残余 BLOCKED/⏸️ 都不能被另一层 ✅ 吞掉；FINAL 要求两层 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0且证据要件完整。基础未触率仍只按原 AC 公式计算。
+报告三态同时检查**计划 AC 与计划 Case 两个集合**：任一 PARTIAL、OMITTED/BUDGET_EXHAUSTED、映射/主证要件缺口、未关闭 ❓/⚠️/🚫 治理事件或回测未更新当前判定、L1 动作被记 UNAUTHORIZED（执行偏离）或 L2 未请求即记→INTERIM；未裁定 ⏸️ 要件缺失→INTERIM，要件齐→WITH-GAPS；任一合法外部 BLOCKED（UNAUTHORIZED 须附请求时间戳或明示禁止）→WITH-GAPS。❌/⏭️ 不单独阻止 FINAL，但任一 AC 或 Case 的残余 BLOCKED/⏸️ 都不能被另一层 ✅ 吞掉；FINAL 要求两层 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0且证据要件完整。基础未触率仍只按原 AC 公式计算。
 
 ### 派生度量（不与基础三度量混用）
 
