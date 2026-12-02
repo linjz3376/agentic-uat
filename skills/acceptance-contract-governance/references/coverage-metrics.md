@@ -37,7 +37,7 @@ AUDIT 条目不进入本节四桶，独立报告已核/未核数；MIXED 先拆�
 
 - **覆盖**：≥1 个产品 AC（UI/MACHINE）承接该需求条目；DOC/AUDIT 不算产品验证；
 - **⏭️**：产品未实现/不适用，标 ⏭️ **且带声称出处 + 侦察证据**（缺任一 → 桶位无效，视同纯未覆盖）；
-- **⏸️**：源间口径冲突，挂 ⏸️ **且进冲突登记表**（§8 或等价节，缺登记 → 桶位无效）；
+- **⏸️**：源间口径冲突，需求记 ⏸️ 桶 **且进冲突登记表**（§8 或等价节，缺登记 → 桶位无效）；承接 AC 在任务书期为 ○，实测后落 ⏸️；
 - **纯未覆盖**：无任何承接且无上述任一理由——**出现即返工**。
 
 ## 3. 机验算法
@@ -113,7 +113,7 @@ Case 先聚合自身全部计划断言，AC 再聚合所有以它为**主或次 
 | 无上述，任一 ⏭️ | ⏭️ | 可闭合并可按原三态 FINAL，但不计执行覆盖，不宣称领域验证完整 |
 | 全部相关计划断言均 ✅ | ✅ | 只有这一情形允许 AC ✅；次断言失败或未闭合不得豁免 |
 
-报告三态同时检查**计划 AC 与计划 Case 两个集合**：任一 PARTIAL、OMITTED/BUDGET_EXHAUSTED、映射/主证要件缺口→INTERIM；未裁定 ⏸️ 要件缺失→INTERIM，要件齐→WITH-GAPS；任一合法外部 BLOCKED→WITH-GAPS。❌/⏭️ 不单独阻止 FINAL，但任一 AC 或 Case 的残余 BLOCKED/⏸️ 都不能被另一层 ✅ 吞掉；FINAL 要求两层 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0且证据要件完整。基础未触率仍只按原 AC 公式计算。
+报告三态同时检查**计划 AC 与计划 Case 两个集合**：任一 PARTIAL、OMITTED/BUDGET_EXHAUSTED、映射/主证要件缺口、未关闭 ❓/⚠️/🚫 治理事件或回测未更新当前判定→INTERIM；未裁定 ⏸️ 要件缺失→INTERIM，要件齐→WITH-GAPS；任一合法外部 BLOCKED→WITH-GAPS。❌/⏭️ 不单独阻止 FINAL，但任一 AC 或 Case 的残余 BLOCKED/⏸️ 都不能被另一层 ✅ 吞掉；FINAL 要求两层 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0且证据要件完整。基础未触率仍只按原 AC 公式计算。
 
 ### 派生度量（不与基础三度量混用）
 
@@ -131,6 +131,35 @@ Case 先聚合自身全部计划断言，AC 再聚合所有以它为**主或次 
 `⏭️` 可闭合 Case 但不计执行覆盖率，高风险未覆盖格须单列其「有证据未实现/不适用」性质；它仍可按原三态进入 FINAL，但不得据此宣称领域产品验证完整。`❌` 有有效产品验证，不属于未覆盖格，只表示产品结果不满足预期。BLOCKED、未执行与 ⏭️ 不得混写成同一种产品或执行结论。
 
 持续维护的是当前维度模型、映射和未覆盖债务，不是继承历史 PASS。每轮仍从当前 test basis 重建冻结快照；历史 profile/报告仅在独立治理/crosswalk 中作派生对照，不作生成基底，历史证据不自动成为本轮证据，禁止跨轮拼接任何上述比例。
+
+## 3.4 输出图标、执行就绪与结论可用性
+
+图标只作展示，`status_code` 是机器判据；不得为文档级结论新造图标含义。任务书与报告必须在头部给出文字码结论和现有图标计数，使读者无需翻全文即可判断能否执行、结论是否可用、是否需要回测。
+
+### 3.4.1 任务书执行就绪
+
+任务书头部必须含六值 `执行就绪=<READY_TO_EXECUTE|PARTIAL_READY|NEEDS_CLARIFICATION|REVISION_REQUIRED|PROHIBITED|GATE_BLOCKED>`，并附图标计数：`○/⏭️/⛔/🚫/❓/⚠️/📝/🔧`。按顺序取首个命中：
+
+1. 任一未关闭 `⚠️ REVISION_REQUIRED` → `REVISION_REQUIRED`，受影响范围不得执行。
+2. 任一未关闭 `❓ NEEDS_CLARIFICATION` → `NEEDS_CLARIFICATION`，受影响范围不得执行。
+3. 任一未关闭 `🚫 PROHIBITED` → `PROHIBITED`，先移除、改范围或取得明确授权。
+4. 任一 `⛔ GATE_BLOCKED` 缺归因/解除条件，或全部剩余可执行项均受阻 → `GATE_BLOCKED`。
+5. `⛔` 均有归因和解除条件且仅阻塞自身作用域，至少一项 ○ 可执行 → `PARTIAL_READY`。
+6. 其余：全部可执行项为 ○，至少一条真实 persona 产品旅程，`⏭️` 均有存在性证据 → `READY_TO_EXECUTE`。
+
+执行前置 `🔧` 未完成时按 `⛔` 计入判定（缺解除条件为 GATE_BLOCKED，有解除条件且仅阻塞自身作用域为 PARTIAL_READY）；`closure` 非 N/A 的治理标记视为已关闭，不参与判定。
+
+任务书 AC 状态列禁止出现 `✅/❌/◐/⏸️/👀`；源冲突不得预写 `⏸️`，只能写 `○ + 冲突登记 + 默认处置 + 裁定责任人`，执行后再落 `⏸️`。需求四桶的 `⏸️` 桶位是需求处置分类，承接 AC 在任务书期仍为 ○。
+
+### 3.4.2 报告结论可用性与回测
+
+报告头部必须含两值 `结论可用性=<CONCLUSION_USABLE|RETEST_REQUIRED>`，并附 12 图标计数：`✅/❌/◐/⏭️/⏸️/⛔/👀/❓/⚠️/🚫/📝/🔧`。按顺序取首个命中：
+
+1. 任一 `◐ PARTIAL`、活动 `👀 WAITING`、未关闭 `❓/⚠️/🚫`、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、`⛔` OMITTED/BUDGET_EXHAUSTED → `RETEST_REQUIRED`，报告状态按既有规则为 INTERIM。
+2. 任一 `⏸️ HOLD_DECISION` 缺待定性/默认建议，或 `⛔` 缺六类归因 → `RETEST_REQUIRED`。
+3. 无上述缺口，且报告状态为 FINAL 或 FINAL-WITH-GAPS → `CONCLUSION_USABLE`。`❌` 有完整证据时仍为可用结论，不因为产品失败而要求回测。
+
+回测（REVERIFY）必须实时落地：判定同时刻新建 Run，`run_kind=REVERIFY`、`reverify_of` 指向原 Run，Run-Case 明细逐断言写入。Case 当前判定按最新完整 FULL 基线更新：新基线写 `supersedes_run_id`，旧基线标 `history_status: SUPERSEDED` 并写 `superseded_by_run_id`；较晚 PARTIAL 只补充或降级当前判定，不建立替代链。历史 Run、证据和旧判定只追加保留、不删除不改写，但只有 `CURRENT` 记录参与当前覆盖率、当前结论和三态判定。字段与判定链见 `icon-governance.md` §9。
 
 ## 4. 反 gaming 与禁用口径
 

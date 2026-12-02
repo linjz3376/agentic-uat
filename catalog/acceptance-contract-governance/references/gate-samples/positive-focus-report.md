@@ -1,6 +1,6 @@
 # 拟人聚焦报告正样例（虚构）
 
-报告头：任务=FOCUS-DEMO；环境=UAT；执行模式=SINGLE_WRITER；无授权偏离。
+报告头：任务=FOCUS-DEMO；环境=UAT；执行模式=SINGLE_WRITER；无授权偏离；结论可用性=CONCLUSION_USABLE；图标计数=✅ 4/❌ 0/◐ 0/⏭️ 0/⏸️ 0/⛔ 0/👀 0/❓ 0/⚠️ 0/🚫 0/📝 0/🔧 1。
 
 ## 第一节：关键旅程结论
 

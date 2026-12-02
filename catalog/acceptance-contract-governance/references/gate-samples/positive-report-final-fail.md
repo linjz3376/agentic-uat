@@ -1,6 +1,6 @@
 # FINAL 但用户失败的正样例（虚构）
 
-报告头：任务=FAIL-DEMO；环境=UAT；执行模式=SINGLE_WRITER；无偏离。
+报告头：任务=FAIL-DEMO；环境=UAT；执行模式=SINGLE_WRITER；无偏离；结论可用性=CONCLUSION_USABLE；图标计数=✅ 0/❌ 1/◐ 0/⏭️ 0/⏸️ 0/⛔ 0/👀 0/❓ 0/⚠️ 0/🚫 0/📝 0/🔧 0。
 
 ## 第一节：关键旅程结论
 

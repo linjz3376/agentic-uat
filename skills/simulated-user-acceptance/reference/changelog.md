@@ -6,6 +6,10 @@
 
 > 条目格式（2026-11-23 owner 裁定）：一律 `## 版本号 标题` 标题级，全文统一——禁止 bullet/粗体 bullet 等混排形态。标题一律「版本号+批名」短形态，叙事性内容（立法经过/owner 引语/删除阀）一律下沉正文，禁止入题。
 
+## 3.9.1 当前判定与图标分层批
+
+新增 `reference/icon-governance.md`（ACG 主本的逐字镜像）与 artifact §4.6：报告 AC/Case 状态只用 12 个执行后图标且不得保留 ○；每次有效 Run 完成即更新当前判定（current_run_id/current_verdict/observed_at/evidence_ref/attribution），回测的新完整基线写 supersedes_run_id，旧基线标 SUPERSEDED 保留审计并退出当前判定，较晚 PARTIAL 只补充或降级、不建立替代链，每个 AC/Case 只有一条 CURRENT，报告与覆盖率分子只读 CURRENT。报告头部增结论可用性（CONCLUSION_USABLE/RETEST_REQUIRED）与 12 图标计数；未关闭 ❓/⚠️/🚫 治理事件与回测未更新当前判定进入既有 INTERIM 口径，三态不变；execution-log/final/interim 职责、§5.3 报告内容与常见错误同步，自检增 #25，SKILL §4 增图标分层、当前判定与回测决策三条。替代「回测只追加历史、当前判定隐含」旧口径；「报告不得保留 ○」为新增约束（此前未显式定义）；执行环境原生提供 CURRENT/SUPERSEDED 判定链与机验时自检 #25 的替代链项进退役评审。frontmatter description/routing 不变。
+
 ## 3.9.0 子用例执行与证据归格批
 
 新增 artifact §4.5 与执行自检 #24：Run 主表一行一次执行，Run-Case 明细一行一个 Run×Case并逐断言留证，Case 状态表支持已执行、⏭️ 和无执行 BLOCKED 的适配证据。同 Case 以本轮同环境同判据的最新完整 FULL Run-Case 作基线，部分 ✅不翻绿、部分 ❌必覆盖旧 ✅，REVERIFY 以 reverify_of 核身份，MIXED 保留完整 cause 集合；AC 聚合主/次全部断言，混合通过+外部阻塞不滥用 PARTIAL。计划引用决定孤儿证据，改标 UNMAPPED_OBSERVATION 不豁免，普通无引用附件记 UNREFERENCED_ARTIFACT。报告同时检查 AC/Case 两集合，READY 先续跑或转 BLOCKED；CLOSED 只要求终态/归因、判定登记、缺口记录和保底报告签发，证据完整性不另作前置。同步双模板、覆盖公式、执行夹具和 15 项负例；替代以复验文件数/截图数证明组合覆盖，GUI 主证、每轮独立、原三态和自主长任务不变；产物协议原生提供同等 Case/Run 映射与机验时进退役评审。

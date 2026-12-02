@@ -10,7 +10,7 @@
 | `$DOC` | 交付物路径 | |
 | 起点 | `^#+ *3\. `（如 `## 3. 验收点表`） | 区间自该标题行**下一行**起 |
 | 终点 | `^## (3\.5|4)([. ]|$)`（二级标题：`## 3.5 深度维度覆盖表` / `## 4. 判据表`） | 区间止于该标题行**之前**。**禁止用 `^#+ *(3\.5|4\.)` 类宽匹配**——域子节标题 `### 3.5 …` 会误触发提前截断（实证：某书 191 点被截成 56，恰为 .5 子节之前的域合计） |
-| 行形态 | 主表行有**两种**：`| AC-… |` 与 `| ⛔ AC-… / ⏸️ / ⏭️ |`（门槛前缀在 ID 前） | **裸 `^| AC-` 会把前缀行整批漏计**（实证：某书主表 136 被误数成 119，差额 17 恰为带 ⛔/⏸️/⏭️ 前缀的挂链行）；口径必须按字段归一化取 ID，而非只认行首形态 |
+| 行形态 | 主表行有**两种**：`| AC-… |` 与 `| ⛔ AC-… / ❓ / ⚠️ / 🚫 / ⏭️ |`（门槛前缀在 ID 前；⏸️ 不是门槛前缀，任务书状态列出现即返工） | **裸 `^| AC-` 会把前缀行整批漏计**（实证：某书主表 136 被误数成 119，差额 17 恰为带 ⛔/⏸️/⏭️ 前缀的挂链行）；口径必须按字段归一化取 ID，而非只认行首形态 |
 
 **全文档 ID 边界前置（所有计数/悬空/入口/场景闸共用）**：先运行以下函数，任何 `INVALID_ID` 都使后续扫描结果作废；PowerShell 使用 §13 同一可选子字母+负向边界模式。
 
@@ -393,8 +393,10 @@ Select-String -Path $DOC,$REPORT -Pattern '场景完成|场景级结论|按.*场
 | `coverage-user-order.md` | §25：常见用户办单的表单/代办/草稿/审批/幂等/通知状态归格（设计期） |
 | `coverage-execution-model.md` | §25：Run 主表/Run-Case 明细、当前有效 Run、次断言聚合、混合终态、无执行 Run 闭合和 WITH-GAPS（执行期） |
 | `negative-coverage-mapping.md` | §25 分别命中缺 Case、多主 AC、复验换 Case、孤儿证据、重复计数、场景改键、伪穷尽、固定数量、换标签、时序/粒度等 |
+| `positive-icon-governance.md` | §26：六值执行就绪、含 closure 的状态登记、四桶桶位合法片段、当前判定与 SUPERSEDED 历史链均合法 |
+| `negative-icon-governance.md` | §26 18 行：17 项负例（任务书门槛列/登记表/行首 ⏸️、缺头部、短格式、🔧 前置被忽略、报告 ○、缺 current、回测无 supersedes、历史未替代、PARTIAL 冒充基线、历史报告拼接、治理事件进 FINAL、缺归因、可用性错配、就绪错配）+ 1 项桶位不误报对照 |
 
-改任何闸后先跑正样例再跑负样例，并实际执行 §23 全部桌面推演。样例为通用虚构内容，零实例残留；校验器先证明负例会被拦截，再采信正例输出。
+改任何闸后先跑正样例再跑负样例，并实际执行 §23 全部桌面推演。样例为通用虚构内容，零实例残留；校验器先证明负例会被拦截，再采信正例输出。既有正样例（positive-focus/execution-book、positive-report*/focus-report）已补齐 §26 的头部字段（执行就绪或结论可用性与图标计数），但当前判定表与历史 Run 表的完整形态只在 `positive-icon-governance.md` 演示。
 
 ## 21. 报告三态与保底闸（G5）
 
@@ -404,14 +406,14 @@ Select-String -Path $DOC,$REPORT -Pattern '场景完成|场景级结论|按.*场
 |---|---|
 | FINAL | AC/Case 两层均 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0；UI PASS=0 时 N/A+理由，UI PASS>0 时对应主证 100%；计划产物完整；S+G=0 且 O=P |
 | FINAL-WITH-GAPS | 不满足 INTERIM且任一 AC/Case 存在合法外部 BLOCKED、未裁定 ⏸️或控件 S/G；BLOCKED 有合法外部归因或 DEFERRED 接受记录；⏸️ 要件齐；S/G 有稳定 ID+证据+合法映射；无缺口不得本态 |
-| INTERIM | 任一 AC/Case PARTIAL，或任一 AC/Case OMITTED/BUDGET_EXHAUSTED，或主证/计划产物缺口，或计划 Case 映射/证据要件缺失、范围内孤儿证据被用作主证，或 ⏸️ 要件缺失，或 P=O+S+G 不成立，或 S/G 缺稳定 ID/证据/合法映射；允许 CLOSED |
+| INTERIM | 任一 AC/Case PARTIAL，或任一 AC/Case OMITTED/BUDGET_EXHAUSTED，或主证/计划产物缺口，或计划 Case 映射/证据要件缺失、范围内孤儿证据被用作主证，或 ⏸️ 要件缺失，或未关闭 ❓/⚠️/🚫 治理事件，或回测未更新当前判定（缺 current_run_id/证据或 supersedes 链），或 P=O+S+G 不成立，或 S/G 缺稳定 ID/证据/合法映射；允许 CLOSED |
 
 ```bash
 grep -nE 'Final-Report-Gate' "$DOC"
-grep -nE '报告状态|BLOCKED|OMITTED|BUDGET_EXHAUSTED|保底报告|CLOSED' "$REPORT"
+grep -nE '报告状态|结论可用性|BLOCKED|OMITTED|BUDGET_EXHAUSTED|保底报告|CLOSED|current_run_id|supersedes_run_id|SUPERSEDED' "$REPORT"
 ```
 
-判据：状态与条件一致；FINAL-WITH-GAPS 不得被「未触=0」误杀；INTERIM 不需伪装终期。模拟产物命名/断链失败时仍必须能签最小报告；「未过不得出报告」为负例。
+判据：状态与条件一致；FINAL-WITH-GAPS 不得被「未触=0」误杀；INTERIM 不需伪装终期且不得标 CONCLUSION_USABLE。模拟产物命名/断链失败时仍必须能签最小报告；「未过不得出报告」为负例。
 
 ## 22. 所选执行模式冻结（G2）
 
@@ -466,10 +468,29 @@ grep -nE 'ACTION|AC|SCENARIO|DOMAIN|GLOBAL|READY|WAITING|BUDGET_EXHAUSTED|OBSERV
 7. Case 聚合自身全部断言，AC 聚合主/次全部计划断言；次断言失败不得判 AC ✅。展示优先级 ❌→PARTIAL→⏸️→BLOCKED→⏭️→全 ✅才 ✅，混合通过+外部阻塞保持 BLOCKED而非 PARTIAL；MIXED 必须附完整 cause 集合，缺明细保守 INTERIM，含 BUDGET/OMITTED 必 INTERIM，其余残余状态仍参与报告。
 8. 凡被计划 Run-Case、Case 状态、AC 判定、报告主证表或覆盖分子引用的证据均须归格，改标 UNMAPPED_OBSERVATION/撤销声明不豁免。只有 EXPLORATORY、Case/AC/Cell=N/A 且无任何计划引用才合法 UNMAPPED_OBSERVATION；普通无引用附件记 UNREFERENCED_ARTIFACT，不机械改变三态但也零 credit。被引用后自动重归待归格，映射不全为孤儿、零 credit，充作主证则 INTERIM。
 9. 高风险 BLOCKED 挂 Cell/Case/AC、归因、证明、解除条件和残余风险；不得从计划 Case 执行覆盖率及闭合率分母删除，若聚合后对应 AC 仍 BLOCKED，另按基础公式计入未触率分子。BUDGET_EXHAUSTED/OMITTED 仍 INTERIM，合法外部阻塞可 WITH-GAPS。
-10. 计划 Case 闭合率=100%才满足报告共同前置，READY 先续跑或转有归因 BLOCKED。三态同时检查计划 AC 与计划 Case：PARTIAL、OMITTED/BUDGET、映射/主证要件缺失→INTERIM；合法外部 BLOCKED/要件齐的 ⏸️→WITH-GAPS；两层均 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0且证据完整才 FINAL。
+10. 计划 Case 闭合率=100%才满足报告共同前置，READY 先续跑或转有归因 BLOCKED。三态同时检查计划 AC 与计划 Case：PARTIAL、OMITTED/BUDGET、映射/主证要件缺失、未关闭 ❓/⚠️/🚫 治理事件或回测未更新当前判定→INTERIM；合法外部 BLOCKED/要件齐的 ⏸️→WITH-GAPS；两层均 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0且证据完整才 FINAL。
 11. CLOSED 只要求 AC/Case 终态或归因、判定登记、缺口记录和保底报告签发，证据完整性不另作 CLOSED 前置。执行期新发现设计缺 Cell 时登记生成缺陷并尽量映射，无法修复则 INTERIM+CLOSED，不制造无出口。
 12. 执行覆盖率按当前有效 Run-Case 的唯一 Case 计算，同 Case 多 Run 只计一次；孤儿证据、⏭️、BLOCKED 和历史证据不计。⏭️ 可 FINAL但不宣称领域验证完整，❌ 有验证不算未覆盖；探索转化债务未清不得宣称该域覆盖完整。
 
 **正反样例**：`coverage-repayment.md`、`coverage-permission-governance.md`、`coverage-user-order.md` 是**设计期夹具**，只证明第 1 至 3 项的维度、约束、Pairwise、强制格及身份映射，不以节选 Run 冒充 100%执行闭合；`coverage-execution-model.md` 是**执行期夹具**，证明第 4 至 12 项的一 Run 多 Case、一 AC 多 Case、次断言失败、复验时序、混合状态、无执行 Run 的合法闭合及 WITH-GAPS。`negative-coverage-mapping.md` 的 15 个缺陷锚必须逐输入输出对应错误，合法探索观察不得误报。
 
 **预算与合法终态**：计划内预算耗尽/可做未做按既有 BUDGET_EXHAUSTED/OMITTED；候选未选格只列残余风险，不冒充 OMITTED。每个计划 Case 以本轮终态或六类 BLOCKED 关闭，报告仍只使用 INTERIM/FINAL-WITH-GAPS/FINAL，不新增第四态；任何归格/格式问题不得阻止 INTERIM 保底和 CLOSED。
+
+## 26. 图标、文档可执行性与当前判定
+
+**作用域**：所有任务书、执行记录和验收报告。图标只是展示，`status_code` 是机器判据；完整字典见 `icon-governance.md`。
+
+逐项核验：
+
+1. 任务书 AC 状态列与登记表只使用 `○ ⏭️ ⛔ 🚫 ❓ ⚠️ 📝 🔧`，不得出现 `✅/❌/◐/⏸️/👀`（需求四桶的 ⏸️ 桶位与业务矩阵的 ✅/❌/🚫 预期记号豁免）；报告只使用 `✅ ❌ ◐ ⏭️ ⏸️ ⛔ 👀 ❓ ⚠️ 🚫 📝 🔧`，不得保留 `○`。
+2. 任务书头部有六值 `执行就绪` 且与登记表逐项一致：未关闭 ⚠️=REVISION_REQUIRED；未关闭 ❓=NEEDS_CLARIFICATION；未关闭 🚫=PROHIBITED；⛔ 缺归因/解除条件或全部剩余项受阻=GATE_BLOCKED；仅有归因的局部 ⛔ 且有独立 ○=PARTIAL_READY；其余=READY_TO_EXECUTE。执行前置 🔧 未完成按 ⛔ 计入；`closure` 非 N/A 的治理标记不参与判定。
+3. 存在非 ○ 状态时，任务书有状态与图标登记表，至少含 `status_code/display_icon/intervention/owner/due_or_trigger/evidence_ref/attribution/closure`；`closure` 为 N/A 即未关闭。
+4. `❓/⚠️/🚫` 未关闭前受影响范围不得开始；`⛔` 必须有归因和解除条件，独立 READY 项可继续；`🔧` 作为执行前置时先完成。
+5. 报告当前判定表每行有 `current_run_id/current_verdict/observed_at/evidence_ref/attribution`；`⏸️` 必须有裁定责任人，`⛔` 必须有六类归因，`◐` 必须导致 INTERIM。
+6. 回测的新完整基线 Run 必须写 `supersedes_run_id`；被替代基线标 `history_status: SUPERSEDED` 和 `superseded_by_run_id`，不得删除，也不得被当前报告读取；较晚 PARTIAL 只补充或降级当前判定，不建立替代链。
+7. 每个 AC/Case 只有一条 `history_status: CURRENT`；报告只读 `CURRENT` 的当前判定；历史 report 只作审计/索引，不参与当前覆盖率、当前结论或三态判定。回测未落地当前判定=回测闭环未完成。
+8. `❓/⚠️/🚫` 未关闭、`◐` 存在或当前判定缺证据时，报告不得为 FINAL 系；`👀` 只允许出现在 INTERIM；报告头部有 `结论可用性`，INTERIM 不得标 CONCLUSION_USABLE。
+
+**正反样例**：`positive-icon-governance.md` 展示任务书六值执行就绪、含 `closure` 的状态登记、含四桶 ⏸️ 桶位表头的合法片段、当前判定与 SUPERSEDED 历史链；`negative-icon-governance.md` 18 行必须逐行命中（含登记表与行首 ⏸️、缺头部、短格式、🔧 前置被忽略）并放行唯一的桶位对照行。任一漏拦=自检失效。
+
+**预算与合法终态**：图标/登记/当前判定问题属于计划产物或证据映射缺口，按既有三态处理，不得阻止保底报告；回测未更新当前判定时，旧判定不得冒充新结论。

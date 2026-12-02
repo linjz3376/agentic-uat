@@ -10,6 +10,8 @@
 - 缺陷台账快照：<日期+静态来源>
 - 对账摘要：需求 N 条→覆盖 K/⏭️ P/⏸️ Q/纯未覆盖 0
 - 组合覆盖摘要：启用 coverage profile 时填必需 Cell M→计划 Case C；仅全任务所有 AC 均无客观触发才整书 N/A并逐项留证明，任一 AC 触发即启用，其余独立 AC 以隐式单格简并；禁止先定 Case 数量倒推覆盖
+- 执行就绪：`<READY_TO_EXECUTE|PARTIAL_READY|NEEDS_CLARIFICATION|REVISION_REQUIRED|PROHIBITED|GATE_BLOCKED>`；图标计数=`○/⏭️/⛔/🚫/❓/⚠️/📝/🔧`；任一未关闭 ❓/⚠️/🚫 或缺归因 ⛔ 不得标 READY_TO_EXECUTE
+- 文档可执行性闸（按顺序取首个命中）：`REVISION_REQUIRED`=有未关闭 ⚠️；`NEEDS_CLARIFICATION`=有未关闭 ❓；`PROHIBITED`=有未关闭 🚫；`GATE_BLOCKED`=⛔ 缺归因/解除条件或全部剩余项受阻；`PARTIAL_READY`=仅有归因的局部 ⛔，独立 ○ 可执行；`READY_TO_EXECUTE`=全部可执行项 ○ 且无阻断。未关闭 ❓/⚠️/🚫 前，受影响范围不得开测。
 - 报告根与产物 profile：`<获准路径>`；任务书布局不得降低本任务书安全、主证和三态约束
 - UAT 身份：至少一条真实 persona 产品旅程，含动机/起点/连续步骤/交接/最终入口结果；DOC-only 只能覆盖审计。
 - 执行模式：默认 `SINGLE_WRITER`，始终含共享状态机、逻辑 READY/WAITING/BLOCKED/DONE、当前步骤、下一动作、解除条件、resumeAfter、一次性收判、超时、预算、副作用对账、证据和最小断点；长窗原地续跑，不另出书/重复授权。只有真实并行写者/外部接管才选 `PARALLEL_UNATTENDED`，由生成侧内联扩展契约，不留外部指针。
@@ -105,7 +107,7 @@
 
 | AC-ID | 向（正/负） | 操作 | 预期 | 回显验证 | 数据源辅证 | 门槛/风险档 |
 |---|---|---|---|---|---|---|
-| <AC-ID> | <正/负> | <`[UI]` 或 `[MACHINE]`+真实旅程步骤> | <可判定/人工核对清单> | <该入口主证> | <可选> | <⛔/⏭️/⏸️/-/风险档> |
+| <AC-ID> | <正/负> | <`[UI]` 或 `[MACHINE]`+真实旅程步骤> | <可判定/人工核对清单> | <该入口主证> | <可选> | <⛔/⏭️/❓/⚠️/🚫/-/风险档> |
 
 - UI 覆盖人类 GUI/TUI/日常 CLI/API：GUI 留截图/DOM，TUI/CLI 留终端读屏/输出，人类 API 留调用方可见响应+最终业务结果；对话框确认/取消双路径。
 - GUI 拟人硬闸：人类 persona 的日常主界面为 GUI 且可达时，必须真实点击/逐键输入/选择/滚动/键盘/对话框；TUI/CLI/API 仅确为日常真实入口且匹配目标才可用，不得图自动化方便或绕过 UI 缺陷。
@@ -113,6 +115,14 @@
 - DOC 对账使用 AUDIT-ID 独立审计，不进 AC/场景/需求分子/UAT 三态；内部接口/DB/日志/源码仅为辅证或 TECH-OBS。
 - 负向挂正向基线，无基线项 ⏭️+通道结论且剔除分母。
 - 全域对账至少 1 个 AUDIT 项：需求全集与本轮产品 AC 逐条四桶对账，纯未覆盖=0；该项不算产品验证。
+
+### 3.0 状态与图标登记（存在非 ○ 项时必填）
+
+| AC-ID | status_code | display_icon | intervention | owner | due_or_trigger | evidence_ref | attribution | closure |
+|---|---|---|---|---|---|---|---|---|
+| <AC-ID> | <PLANNED/SKIP_EVIDENCED/GATE_BLOCKED/PROHIBITED/NEEDS_CLARIFICATION/REVISION_REQUIRED/NOTE/TECH_OBS> | <○/⏭️/⛔/🚫/❓/⚠️/📝/🔧> | <none/continue/clarify/revise/authorize/unblock/tech-followup> | <owner> | <期限/触发> | <证据> | <六类归因或空> | <N/A=开放；已澄清/已修订/已移出范围+日期> |
+
+任务书 AC 状态列与登记表禁止 `✅/❌/◐/⏸️/👀`；`⏸️` 是执行后状态。需求四桶表头与冲突登记节的 `⏸️` 桶位是需求处置分类，不在禁令范围。存在未关闭 ❓/⚠️/🚫 时，受影响范围不得标为可执行。
 
 ### 3.A 独立覆盖审计（非产品 AC）
 
@@ -137,6 +147,23 @@
 | <Case-ID> | <唯一主 Cell> | <唯一主 AC> | <可选；不重复计 Case> | <旅程映射> | <可复现输入> | <可判定结果> |
 
 每个必需 Cell 至少一个主 Case；Case 固定一个主 Cell+主 AC。场景重排不改 Cell/Case/AC，复验复用 Case 新建 Run；关键档/高风险的边界、非法转换和明确拒绝格不得被 Pairwise 抽样替代，普通边界/拒绝格可按风险抽样并列残余风险，Case 数由选择结果派生，禁止先定 31/64 等目标。
+
+### 3.C 输出图标与执行就绪
+
+图标只作展示，`status_code` 是判据。任务书只使用 `○/⏭️/⛔/🚫/❓/⚠️/📝/🔧`；禁止预写 `✅/❌/◐/⏸️/👀`。源冲突写 `○ + 冲突登记 + 默认处置 + 裁定责任人`，执行后再落 `⏸️`。
+
+| 执行就绪 | 判定规则（按顺序取首个命中） |
+|---|---|
+| `REVISION_REQUIRED` | 任一 ⚠️ 未关闭，受影响范围不得执行 |
+| `NEEDS_CLARIFICATION` | 任一 ❓ 未关闭，受影响范围不得执行 |
+| `PROHIBITED` | 任一 🚫 未关闭，先移除、改范围或授权 |
+| `GATE_BLOCKED` | 任一 ⛔ 缺归因/解除条件，或全部剩余项均受阻 |
+| `PARTIAL_READY` | ⛔ 均有归因和解除条件且仅阻塞自身作用域，至少一项 ○ 可执行 |
+| `READY_TO_EXECUTE` | 无未关闭 ❓/⚠️/🚫、无 ⛔；至少一条真实 persona 产品旅程为 ○；⏭️ 均有存在性证据 |
+
+执行前置 `🔧` 未完成时按 `⛔` 计入判定：缺解除条件为 `GATE_BLOCKED`，有解除条件且仅阻塞自身作用域为 `PARTIAL_READY`；`closure` 非 N/A 的治理标记视为已关闭，不参与判定。
+
+报告必须回写头部 `结论可用性=CONCLUSION_USABLE|RETEST_REQUIRED` 并附 12 图标计数 `✅/❌/◐/⏭️/⏸️/⛔/👀/❓/⚠️/🚫/📝/🔧`：任一 ◐、活动 👀、未关闭 ❓/⚠️/🚫、孤儿主证、映射/证据要件缺失、⛔ OMITTED/BUDGET_EXHAUSTED，或 ⏸️/⛔ 缺要件，均为 RETEST_REQUIRED；否则 FINAL/FINAL-WITH-GAPS 为 CONCLUSION_USABLE。回测必须新建 `run_kind=REVERIFY` 的 Run 并实时更新当前判定：新完整基线写 `supersedes_run_id`，旧基线标 `SUPERSEDED` 保留审计，报告只读 `CURRENT`。
 
 ## 3.5 深度维度与风险选择
 
@@ -168,6 +195,7 @@ AI/LLM 优先 golden set；未建时标人工判定+核对要点。不得用内�
 
 - [ ] 每个产品 AC 为 DONE（✅/❌/PARTIAL/⏭️/⏸️）或六类归因 BLOCKED；PARALLEL_UNATTENDED 另核 READY=0、WAITING=0，SINGLE_WRITER 在 execution-log 保留逻辑四态，不创建并行写者契约。
 - [ ] 启用 coverage profile 时计划 Case 全部终态/归因闭合，缺口、孤儿证据、高风险未覆盖格与探索转化债务逐条登记；证据完整性只影响三态，不作为 CLOSED 的额外前置，无法修复时签 INTERIM 保底报告。
+- [ ] 头部六值执行就绪与图标计数已生成且与登记表一致；任一未关闭 ❓/⚠️/🚫 或缺归因 ⛔ 不得标 READY 系；报告头部已回写结论可用性与 12 图标计数；当前判定有 `current_run_id` 与证据，回测新建 REVERIFY Run 并写 `supersedes_run_id`，旧基线标 `SUPERSEDED` 保留审计且不参与当前报告，报告只读 `CURRENT`。
 - [ ] 判定登记清零；最小断点已更新，PARALLEL_UNATTENDED 模式另更新物理四队列；报告已签发，格式失败也出保底报告。
 - [ ] 回合收尾：进度对账、登记清零、断点更新、一次性收判或 N/A；PARALLEL_UNATTENDED 模式使用扩展四件套；SINGLE_WRITER 无长窗不排程，有长窗必须使用一次性收判。
 - [ ] 新验收点与经验只递单；未获项目写授权不直接回写规范。
@@ -208,7 +236,7 @@ AI/LLM 优先 golden set；未建时标人工判定+核对要点。不得用内�
 - TECH-OBS 只记技术观察；未关联 persona 入口侧承诺失败时不得形成 UAT ❌，不得混入 UAT 缺陷数。
 - 项目台账为状态源；本轮 CLOSED 不等于缺陷修复或风险接受。
 
-## 8 ⏸️ 口径冲突登记
+## 8 口径冲突登记（任务书期 ○，实测后落 ⏸️）
 
 | 冲突 ID | 双源原文与出处 | 影响 AC | 实测证据 | 风险预判 | 待裁定问题 | 默认建议 |
 |---|---|---|---|---|---|---|
@@ -270,6 +298,16 @@ AI/LLM 优先 golden set；未建时标人工判定+核对要点。不得用内�
 
 同 Case 以本轮同环境同判据的最新完整 FULL Run-Case 作基线；较晚 PARTIAL 只补充或降级，部分 ✅不整体翻绿，部分 ❌必须覆盖旧 ✅并阻止 Case/AC ✅，无完整基线时部分 ✅只能 PARTIAL。AC 聚合主/次全部计划断言，优先级为 ❌→PARTIAL→⏸️→BLOCKED→⏭️→全 ✅才 ✅，MIXED 必须附完整 cause 集合，其余残余状态仍参与报告。计划关联证据按引用判定，改标 UNMAPPED_OBSERVATION 不能豁免。
 
+| AC-ID | Case-ID | current_run_id | current_verdict | observed_at | evidence_ref | attribution | retest_reason | supersedes_run_id | history_status |
+|---|---|---|---|---|---|---|---|---|---|
+| <AC-ID> | <Case-ID> | <最新完整基线 Run-ID> | <PASS/FAIL/PARTIAL/HOLD_DECISION/GATE_BLOCKED/SKIP_EVIDENCED/WAITING> | <ISO-8601> | <Evidence-ID> | <GATE_BLOCKED 时六类归因，否则 N/A> | <FIX_VERIFICATION/EVIDENCE_COMPLETION/REGRESSION/DECISION_REQUIRED/OTHER> | <被替代基线 Run-ID 或 N/A> | CURRENT |
+
+| run_id | case_id | verdict | observed_at | evidence_ref | history_status | superseded_by_run_id |
+|---|---|---|---|---|---|---|
+| <Run-ID> | <Case-ID> | <verdict> | <ISO-8601> | <Evidence-ID> | SUPERSEDED | <新基线 Run-ID> |
+
+回测必须实时更新 `current_judgment`：新完整基线 Run 写 `supersedes_run_id`，旧基线标 `SUPERSEDED` 且保留审计；较晚 PARTIAL Run 只补充或降级当前判定，不建立替代链；报告只读 `history_status: CURRENT`，不得用历史报告拼接当前结论。启用 profile 时，Case 状态表的 currentRun-ID 与 current verdict 和本表同源同值，较晚 PARTIAL 的补充或降级结果同样写入两表；无回测的简单任务历史 Run 表写 N/A，当前判定表不可省。
+
 - 机算优先，无工具按上述公式手工对账留痕，不得虚构机算。
 
 | PRODUCT 需求条目 | 条款出处 | 承接产品 AC | 设计期桶位 | 执行期落判 | 是否计入分子+理由 |
@@ -282,10 +320,10 @@ AUDIT 条目不进入上表。DOC-only 使用 AUDIT-ID 在下表记已核/未核
 |---|---|---|---|
 | <AUDIT-ID> | <DOC-only 或混合条目的审计面> | <对账记录> | <状态> |
 
-报告头只含任务 ID、环境、运行状态、授权/偏离。第一节=关键旅程定性结论；第二节=用户语言缺陷与残余风险（无缺陷写无）；第三节起=需求覆盖率/UI 主证覆盖率/未触率、按需 Cell/Case 派生度量、场景/控件矩阵、TECH-OBS 和产物清单。机算优先，无工具按内联公式手工对账留痕；分母 0=N/A+理由。
+报告头只含任务 ID、环境、运行状态、结论可用性与图标计数、授权/偏离。第一节=关键旅程定性结论；第二节=用户语言缺陷与残余风险（无缺陷写无）；第三节起=需求覆盖率/UI 主证覆盖率/未触率、按需 Cell/Case 派生度量、场景/控件矩阵、TECH-OBS 和产物清单。机算优先，无工具按内联公式手工对账留痕；分母 0=N/A+理由。
 
-UAT 身份前置=至少一条真实 persona 产品旅程有完成/失败/受阻结论，DOC 不进 AC/需求分子/三态。所有模式共同前置=每个计划产品 AC 为 DONE 或六类 BLOCKED，启用 coverage profile 时计划 Case 也全部终态/归因闭合；SINGLE_WRITER 另核逻辑四态已落 execution-log、无待续/可执行独立项且不创建并行写者契约，PARALLEL_UNATTENDED 才核 READY=0、WAITING=0、DONE+BLOCKED=产品 AC 总数。仍 READY 的 Case 先续跑，无法续跑则转有归因 BLOCKED。按顺序判定：
-1. INTERIM：任一 AC/Case PARTIAL；或任一 AC/Case OMITTED/BUDGET_EXHAUSTED；或主证/计划产物缺口；或计划 Case 映射/证据要件缺失、把范围内孤儿证据当主证；或 ⏸️ 缺待定性/默认建议；或 P=O+S+G 不成立；或 S/G 缺稳定 ID、证据、合法映射。可 CLOSED。
+UAT 身份前置=至少一条真实 persona 产品旅程有完成/失败/受阻结论，DOC 不进 AC/需求分子/三态。所有模式共同前置=每个计划产品 AC 为 DONE 或六类 BLOCKED，启用 coverage profile 时计划 Case 也全部终态/归因闭合；SINGLE_WRITER 另核逻辑四态已落 execution-log、无待续/可执行独立项且不创建并行写者契约，PARALLEL_UNATTENDED 才核 READY=0、WAITING=0、DONE+BLOCKED=产品 AC 总数。仍 READY 的 Case 先续跑，无法续跑则转有归因 BLOCKED。当前判定必须来自最新有效基线 Run；旧基线 Run 标 `SUPERSEDED`，不得作为当前结论；回测未写 `supersedes_run_id` 或当前判定缺证据，按映射/证据要件缺失进 INTERIM。按顺序判定：
+1. INTERIM：任一 AC/Case PARTIAL；或任一 AC/Case OMITTED/BUDGET_EXHAUSTED；或主证/计划产物缺口；或计划 Case 映射/证据要件缺失、把范围内孤儿证据当主证；或 ⏸️ 缺待定性/默认建议；或未关闭 ❓/⚠️/🚫 治理事件；或 P=O+S+G 不成立；或 S/G 缺稳定 ID、证据、合法映射。可 CLOSED。
 2. FINAL-WITH-GAPS：不满足 INTERIM且任一 AC/Case 存在合法外部 BLOCKED、未裁定 ⏸️或控件 S/G；BLOCKED 全为 UNREACHABLE/UNAUTHORIZED/OBSERVABILITY_BLOCKED 或获接受 DEFERRED；⏸️ 要件齐；S/G 逐项有同类合法映射。无缺口不得本态。
 3. FINAL：不满足前两类；AC/Case 两层均 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0、UI PASS=0 时 N/A 或主证 100%、计划产物完整、S+G=0 且 O=P。❌ 不阻止 FINAL；自主全项无缺口也可 FINAL。
 - 保底报告至少含运行状态、环境、逐 AC 终态、阻塞归因、缺陷、已有证据、产物偏差、下一步。任何产物闸不得阻止签发。

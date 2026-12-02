@@ -7,7 +7,7 @@
 
 ```text
 <report-root>/                        # 默认 tests/reports/<YYYY-MM-DD>-<domain>/
-├─ execution-log.md                   # 必需：环境/预算/最小断点/逐 AC；profile 启用时含 Run 主表/Run-Case 明细/Case 当前状态；逻辑四态所有模式
+├─ execution-log.md                   # 必需：环境/预算/最小断点/逐 AC 当前判定（CURRENT/SUPERSEDED）；profile 启用时含 Run 主表/Run-Case 明细；逻辑四态所有模式
 ├─ defects.md                         # 必需：已定性+待定性+风险接受+阻塞
 ├─ final-report.md                    # FINAL / FINAL-WITH-GAPS
 ├─ interim-report-<YYYY-MM-DD>.md     # INTERIM，与 final 二选一
@@ -29,16 +29,16 @@
 
 - 目录按适用条件创建；任务书可增加产物或选择等效布局，但必须在头部给出映射。
 - `results.json` 不是强制文件名；无脚本环境按覆盖公式手工对账并留痕，禁止虚构机算。
-- 最终报告与阶段报告同根二选一；历史阶段报告须移入任务书声明的 appendix，不得让读者误认当前结论。
+- 最终报告与阶段报告同根二选一；历史阶段报告须移入任务书声明的 appendix，不得让读者误认当前结论。回测后旧基线 Run 标 `SUPERSEDED`（§4.6），只作审计索引，不参与当前覆盖率、结论或三态。
 
 ## 2 文件职责
 
 | 文件 | 必须包含 | 禁止包含 |
 |---|---|---|
-| `execution-log.md` | 环境闸、授权引用、执行模式、预算、最小断点、逐 AC 状态/证据/缺陷、造数与恢复；coverage profile 启用时含 Run 主表、Run-Case 明细和 Case 当前状态；所有模式始终记录逻辑 READY/WAITING/BLOCKED/DONE；物理四队列/租约仅 PARALLEL_UNATTENDED | 大段报告正文；凭据；SINGLE_WRITER 伪造并行租约；以 REVERIFY 文件数冒充 Case 数 |
+| `execution-log.md` | 环境闸、授权引用、执行模式、预算、最小断点、逐 AC 状态/证据/缺陷、当前判定表与历史 Run 表（CURRENT/SUPERSEDED）、造数与恢复；coverage profile 启用时含 Run 主表、Run-Case 明细和 Case 当前状态；所有模式始终记录逻辑 READY/WAITING/BLOCKED/DONE；物理四队列/租约仅 PARALLEL_UNATTENDED | 大段报告正文；凭据；SINGLE_WRITER 伪造并行租约；以 REVERIFY 文件数冒充 Case 数 |
 | `defects.md` | 已定性表、待定性表、统计、风险接受清单、阻塞项、该轮新增十段式副本 | 无留痕关闭项；凭据 |
-| `final-report.md` | 报告状态、未触核验、总览/域/维度、缺陷、对账、残留、结论 | 与当前 interim 并存 |
-| `interim-report-<date>.md` | 未触/预算/证据缺口、补测任务单、已完成结论、final 暂缓原因 | 冒充产品已验收 |
+| `final-report.md` | 报告状态、结论可用性与图标计数、未触核验、总览/域/维度、缺陷、对账、当前判定表与历史 Run 表、残留、结论 | 与当前 interim 并存 |
+| `interim-report-<date>.md` | 结论可用性与图标计数、未触/预算/证据缺口、未关闭治理事件、补测任务单、已完成结论、final 暂缓原因 | 冒充产品已验收 |
 | `evidence/` | 判定同时刻截图/DOM/网络/机器响应/对账；失败时原始错误与结构化尝试记录 | 事后补拍冒充；无关个人数据 |
 | `imports/`、`exports/` | 原始文件及五要素清单 | 二次编辑冒充原件 |
 | `obs/contract.md` | 仅 PARALLEL_UNATTENDED：本文 §6.1 至 §6.4 的租约、物理队列、接管与收判包；§6.0 共享内核仍写 execution-log | 硬编码密钥；SINGLE_WRITER 创建此文件 |
@@ -100,7 +100,7 @@ UAT 身份前置=至少一条真实 persona 产品旅程有定性结论，DOC �
 
 | 顺序 | 条件 | 状态 | 文件 |
 |---:|---|---|---|
-| 1 | 任一 AC/Case PARTIAL；或任一 AC/Case OMITTED/BUDGET_EXHAUSTED；或 UI 主证/计划产物缺口；或计划 Case 映射/证据要件缺失、范围内孤儿证据被用作主证；或 ⏸️ 缺待定性/默认建议；或 P=O+S+G 不成立；或任一 S/G 缺稳定 ID、证据或合法映射 | INTERIM | `interim-report-<date>.md` |
+| 1 | 任一 AC/Case PARTIAL；或任一 AC/Case OMITTED/BUDGET_EXHAUSTED；或 UI 主证/计划产物缺口；或计划 Case 映射/证据要件缺失、范围内孤儿证据被用作主证；或 ⏸️ 缺待定性/默认建议；或未关闭 ❓/⚠️/🚫 治理事件或回测未更新当前判定；或 P=O+S+G 不成立；或任一 S/G 缺稳定 ID、证据或合法映射 | INTERIM | `interim-report-<date>.md` |
 | 2 | 不满足 INTERIM，且任一 AC/Case 存在合法外部 BLOCKED、未裁定 ⏸️或控件 S/G；BLOCKED 全为合法外部归因或获接受 DEFERRED；⏸️ 要件齐；S/G 逐项有同类合法映射 | FINAL-WITH-GAPS | `final-report.md`，头部声明全部 BLOCKED/⏸️/S/G 缺口 |
 | 3 | 不满足前两类；AC/Case 两层均 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0、UI PASS=0 时主证覆盖率=N/A+理由，UI PASS>0 时对应入口主证=100%、计划产物完整、S+G=0 且 O=P | FINAL | `final-report.md` |
 
@@ -108,6 +108,7 @@ UAT 身份前置=至少一条真实 persona 产品旅程有定性结论，DOC �
 - 自主模式全项有证据且无缺口可 FINAL；有未裁定 ⏸️、外部 BLOCKED 或合法控件缺口时不得 FINAL。只有 ⏸️ 或 S/G、没有 BLOCKED 也可 FINAL-WITH-GAPS；完全没有缺口时禁止 WITH-GAPS。
 - INTERIM 可签发并 CLOSED；补测和签收受后续任务管理，不阻止本轮结束。
 - FINAL-WITH-GAPS 头部必须有缺口数、归因分布、影响、解除条件；DEFERRED 另附接受人。
+- 报告头部必须有 `结论可用性=CONCLUSION_USABLE|RETEST_REQUIRED` 与 12 图标计数；INTERIM 不得标 CONCLUSION_USABLE（判定顺序与当前判定字段见 §4.6）。
 
 ### 4.4 补测状态机
 
@@ -123,6 +124,7 @@ BLOCKED → 归因审计
 - OMITTED-PENDING 不得进入 FINAL 系；可以带补测任务单进入 INTERIM 并 CLOSED。
 - 补测任务单字段：AC、前置、预计耗时、负责人、期限、状态、触发器或 N/A；启用 coverage profile 时另带 Cell/Case，复验沿用原 Case 并新建 Run。
 - UNREACHABLE 防伪抽查只复现有证据的路径；观测通道失效不得要求伪造截图。
+- 回测/补测完成即按 §4.6 更新当前判定；只追加 Run 不更新当前判定=回测闭环未完成，按 INTERIM 口径处理。
 
 ### 4.5 覆盖格、子用例与复验归格
 
@@ -133,9 +135,32 @@ BLOCKED → 归因审计
 3. **状态适配证据**：✅/❌/PARTIAL/⏸️ 必须有实际 Run-Case 和对应主证；⏭️ 可以无产品执行 Run但须有存在性/通道证据；BLOCKED 可以 Run=N/A，以归因证明和解除条件闭合，DEFERRED/OMITTED 不伪造执行 Run。Evidence 引用 Run×Case×assertion，重复复用也逐断言登记。
 4. **AC 聚合**：Case 聚合自身全部断言，AC 聚合所有主/次关联计划断言；次断言失败必须阻止对应 AC ✅。展示优先级为 ❌→PARTIAL→⏸️→BLOCKED→⏭️→全 ✅才 ✅，混合通过+外部阻塞保持 BLOCKED 而非 PARTIAL；MIXED 必须附完整 cause 集合/断言链接，缺明细保守 INTERIM，含 BUDGET/OMITTED 必 INTERIM，其余残余状态仍留台账并参与报告。
 5. **引用决定分类**：凡被计划 Run-Case、Case 状态、AC 判定、报告主证表或覆盖分子引用的证据均须归格，改标 UNMAPPED_OBSERVATION 或撤销声明不能豁免。只有 EXPLORATORY、Case/AC/Cell=N/A 且无任何计划引用的观察才合法 UNMAPPED_OBSERVATION；普通无引用附件记 UNREFERENCED_ARTIFACT，不机械改变三态但也零 credit。被计划引用后自动转待归格，映射不全为孤儿、零 credit，充作主证则 INTERIM。复杂/高风险 BLOCKED 必须挂 Cell/Case/AC、归因、解除条件和残余风险。
-6. **CLOSED 与三态**：CLOSED 只要求 AC/Case 均终态或归因、判定登记、缺口记录和保底报告签发，证据完整性不另作 CLOSED 前置。仍 READY 的 Case 先续跑，无法续跑则转有归因 BLOCKED。三态同时检查计划 AC 与计划 Case：PARTIAL、OMITTED/BUDGET、映射/主证要件缺失→INTERIM；合法外部 BLOCKED/要件齐的 ⏸️→WITH-GAPS；两层均 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0且证据完整才 FINAL。执行期新发现设计缺 Cell 时登记生成缺陷并尽量映射，无法修复则 INTERIM+CLOSED。
+6. **CLOSED 与三态**：CLOSED 只要求 AC/Case 均终态或归因、判定登记、缺口记录和保底报告签发，证据完整性不另作 CLOSED 前置。仍 READY 的 Case 先续跑，无法续跑则转有归因 BLOCKED。三态同时检查计划 AC 与计划 Case：PARTIAL、OMITTED/BUDGET、映射/主证要件缺失、未关闭 ❓/⚠️/🚫 治理事件或回测未更新当前判定→INTERIM；合法外部 BLOCKED/要件齐的 ⏸️→WITH-GAPS；两层均 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0且证据完整才 FINAL。执行期新发现设计缺 Cell 时登记生成缺陷并尽量映射，无法修复则 INTERIM+CLOSED。
 
 历史 profile、Run 和证据只作独立治理 crosswalk/复验索引，不自动成为本轮证据；每轮重新执行并计算本轮指标，禁止跨轮拼接。
+
+### 4.6 当前判定与历史 Run 替代链
+
+图标只是展示，`status_code` 是判据；字典全文见 `icon-governance.md`。每次有效 Run 完成后立即更新当前判定，不等报告签发：
+
+| 字段 | 必填 | 口径 |
+|---|---|---|
+| `current_run_id` | 是 | 最新完整 FULL 基线 Run；无完整基线时为最新 PARTIAL Run |
+| `current_verdict` | 是 | PASS/FAIL/PARTIAL/HOLD_DECISION/GATE_BLOCKED/SKIP_EVIDENCED/WAITING；执行层 verdict 可写 `BLOCKED=<归因>`，与 GATE_BLOCKED 同码 |
+| `observed_at`、`evidence_ref` | 是 | 判定时刻与入口主证；SKIP_EVIDENCED 用存在性证据 |
+| `attribution` | GATE_BLOCKED 必填 | 六类归因之一 |
+| `retest_reason` | 回测时必填 | FIX_VERIFICATION/EVIDENCE_COMPLETION/REGRESSION/DECISION_REQUIRED/OTHER |
+| `supersedes_run_id` | 新基线替代旧基线时必填 | 被替代的上一基线 Run；较晚 PARTIAL 不写此字段 |
+| `history_status` | 是 | CURRENT；每个 AC/Case 只有一条 |
+
+规则：
+
+1. 新完整 FULL Run 取代旧基线时写 `supersedes_run_id`；旧基线在历史 Run 表标 `history_status: SUPERSEDED` 并写 `superseded_by_run_id`，Run、证据与判定不删除、不改写。
+2. 较晚 PARTIAL Run 只补充或降级当前判定（部分 ✅不整体翻绿，部分 ❌必须覆盖旧 ✅），不建立替代链、不冒充新基线。
+3. 每个 AC/Case 同时只有一条 `CURRENT`；报告、覆盖率分子与三态判定只读 `CURRENT`，历史 report 只作审计/索引。
+4. 回测 Run 未写 `supersedes_run_id`，或当前判定缺 `current_run_id`/证据，视为回测闭环未完成，按映射/证据要件缺失进入 INTERIM。
+5. 结论可用性按顺序取首个命中：任一 ◐、活动 👀、未关闭 ❓/⚠️/🚫、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、⛔ OMITTED/BUDGET_EXHAUSTED 为 RETEST_REQUIRED（报告 INTERIM）；任一 ⏸️ 缺待定性/默认建议或 ⛔ 缺六类归因为 RETEST_REQUIRED；否则 FINAL/FINAL-WITH-GAPS 为 CONCLUSION_USABLE。RETEST_REQUIRED 泛指需要补证、裁定或回测之一，不等于必须重跑。
+6. 回测决策：❌ 修复后必须回测；◐ 必须补证/补跑；⏸️ 先裁定、不默认回测；⛔ 解除后回测；👀 等收判不回测；✅/⏭️ 默认不回测；❓/⚠️ 先澄清/修订；🚫 先处理治理事件。
 
 ## 5 场景、主证与产物闸
 
@@ -167,9 +192,9 @@ BLOCKED → 归因审计
 
 ### 5.3 报告内容 15 项
 
-1. 系统/版本/环境/执行时间、角色账户矩阵（不含凭据）。
+1. 系统/版本/环境/执行时间、角色账户矩阵（不含凭据）；报告头部的运行状态、结论可用性与 12 图标计数。
 2. 每场景 persona、目标、完成情况、用户感受、关键证据。
-3. 每 AC 终态及入口主证。
+3. 每 AC 终态及入口主证；当前判定表（§4.6 字段）与历史 Run 表（SUPERSEDED 保留审计）。
 4. BLOCKED 清单：归因、证明、解除条件、影响。
 5. 补测审计：OMITTED、预算耗尽、已补测、残余 PENDING 及任务单。
 6. L1/L2/L3、计划 B 点执行率、方法覆盖回执。
@@ -259,3 +284,7 @@ WAITING 解除未判→READY，收判完成→DONE，失败/超时→BLOCKED；�
 | 事后补截图当判定证据 | 标事后补证，不升级原判定 |
 | 跨树裸文件名引用 | 使用可达相对路径并标树外 |
 | 为凑四件套创建常驻巡逻 | 无长窗时第四件写 N/A |
+| 回测只追加 Run、不更新当前判定 | 新基线写 supersedes_run_id，旧基线标 SUPERSEDED；报告只读 CURRENT |
+| 复制上一轮报告结论拼成本轮结论 | 报告由当前判定生成；历史 report 只作审计 |
+| 报告状态列保留 ○ | 未执行必须转 ⛔/⏭️/移出范围 |
+| 把需求四桶的 ⏸️ 桶位或矩阵 ✅/❌/🚫 记号当状态图标统计 | 只统计状态列与登记表 |

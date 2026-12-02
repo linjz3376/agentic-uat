@@ -3,7 +3,7 @@ name: simulated-user-acceptance
 description: "Use when executing simulated user acceptance (UAT), persona-based end-to-end journeys, or organizing acceptance evidence and reports. Enforces entry fidelity: human GUI/TUI/CLI/API stays UI, while MACHINE is reserved for actual machine/external-system callers. Internal interfaces remain auxiliary. Execution runs on a bounded interaction control flow (fresh-perception contract, authoritative-layer verification, progress-proof retry ladder, intent binding, hard budget). Covers browser/Playwright/manual UI, scenario-first execution with risk priority, UI-primary evidence, L1/L2/L3 coverage, boundary derivation, blocked-attribution auditing with retest pull-up and bounded recovery, three-state reporting, artifact-tree gates, and machine-computed coverage metrics."
 license: MIT
 metadata:
-  version: "3.9.0"
+  version: "3.9.1"
   author: "linjz"
   platforms: "linux, macos, windows"
   category: [qa, uat, execution]
@@ -160,6 +160,9 @@ metadata:
 - BLOCKED 六类：UNREACHABLE/UNAUTHORIZED/OBSERVABILITY_BLOCKED/DEFERRED/BUDGET_EXHAUSTED/OMITTED。N/A 有存在性证据时改 ⏭️。
 - UNREACHABLE 的有限证明=两次无进展+换层+一次可行换路径或排除依据+单项预算+原始记录；不要求换人或无限穷尽。
 - OMITTED 先补预算内且不依赖外部条件的项；不能补则任务单+INTERIM，可 CLOSED。OMITTED-PENDING 只阻止 FINAL 系。
+- **图标分层**：报告 AC/Case 状态只用 `✅ ❌ ◐ ⏭️ ⏸️ ⛔ 👀 ❓ ⚠️ 🚫 📝 🔧`，不得保留 `○`（未执行必须转 ⛔/⏭️/移出范围）；执行中发现任务书缺陷记 ⚠️、判据不清记 ❓、禁止动作或越权记 🚫，三者未关闭时报告不得 FINAL 系（INTERIM 可 CLOSED，治理事件进补测任务单）。字典见 `reference/icon-governance.md`。
+- **当前判定实时落地**：每次有效 Run 完成即更新 `current_judgment`（current_run_id/current_verdict/observed_at/evidence_ref/attribution）；回测的新完整基线写 `supersedes_run_id`，旧基线标 `SUPERSEDED` 保留审计并退出当前判定；较晚 PARTIAL 只补充或降级，不建立替代链；每个 AC/Case 只有一条 `CURRENT`，报告只读 `CURRENT`，不得用历史报告拼接结论。
+- **回测决策**：❌ 修复后必须回测；◐ 必须补证/补跑；⏸️ 先裁定、不默认回测；⛔ 解除后回测；👀 等收判不回测；✅/⏭️ 默认不回测；❓/⚠️ 先澄清/修订；🚫 先处理治理事件。
 
 ## 5 自检（格式问题不得阻止保底报告）
 
@@ -178,6 +181,7 @@ metadata:
 | 22 | 中断动作三问与错误后 60 秒禁令齐 |
 | 23 | 判定·登记原子化，未登记判定清单为空 |
 | 24 | 启用 profile 时必需 Cell 全有主 Case；Run-ID 唯一、Run×Case 联合键唯一；同 Case 以最新完整 FULL Run-Case 作基线，部分 ✅不翻绿、部分 ❌必覆盖旧 ✅，AC 聚合主/次断言；计划 Case 全闭合，计划引用证据归格且改标签不豁免，BLOCKED/⏭️ 可按证据类型无执行 Run；无固定 Case 数或跨轮 credit |
+| 25 | 报告状态列无 `○`；当前判定每行有 current_run_id/current_verdict/observed_at/evidence_ref/attribution，GATE_BLOCKED 带六类归因；回测新完整基线写 supersedes_run_id，旧基线标 SUPERSEDED 且不被读取，较晚 PARTIAL 不冒充基线；每个 AC/Case 只有一条 CURRENT；头部结论可用性与条目状态一致，未关闭 ❓/⚠️/🚫 不得 FINAL 系 |
 
 ## 6 报告：先用户结论，后审计证据
 
@@ -185,7 +189,8 @@ metadata:
 - 第二节为用户语言缺陷与残余风险；第三节才是需求覆盖率、UI 主证覆盖率、未触率、按需 Cell/Case 派生度量、页面/控件矩阵、TECH-OBS 和产物清单。
 - DOC 审计独立出 coverage-audit 报告，不进入 UAT FINAL/WITH-GAPS。
 - **三态共同前置**：所有计划产品 AC 均为 DONE 或六类 BLOCKED；启用 coverage profile 时计划 Case 也全部终态/归因闭合。SINGLE_WRITER 另核逻辑四态已落 execution-log、无待续/可执行独立项，不创建并行写者契约；PARALLEL_UNATTENDED 另核 READY=0、WAITING=0、DONE+BLOCKED=产品 AC 总数。
-- 三态仍按 INTERIM→FINAL-WITH-GAPS→FINAL 判定：任一 AC/Case PARTIAL、OMITTED/BUDGET_EXHAUSTED、主证/计划产物/控件要件缺口、计划 Case 映射/证据要件缺失或范围内孤儿证据被用作主证先 INTERIM；任一 AC/Case 存在合法外部 BLOCKED、未裁定 ⏸️或合法 S/G 才 WITH-GAPS；AC/Case 两层均 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0且无其他缺口才 FINAL；UI PASS=0 时主证覆盖率=N/A+理由，UI PASS>0 时对应主证必须 100%。❌ 不阻止 FINAL，全项有证据的 ❌ 也可 FINAL。
+- 三态仍按 INTERIM→FINAL-WITH-GAPS→FINAL 判定：任一 AC/Case PARTIAL、OMITTED/BUDGET_EXHAUSTED、主证/计划产物/控件要件缺口、计划 Case 映射/证据要件缺失、范围内孤儿证据被用作主证、未关闭 ❓/⚠️/🚫 治理事件或回测未更新当前判定先 INTERIM；任一 AC/Case 存在合法外部 BLOCKED、未裁定 ⏸️或合法 S/G 才 WITH-GAPS；AC/Case 两层均 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0且无其他缺口才 FINAL；UI PASS=0 时主证覆盖率=N/A+理由，UI PASS>0 时对应主证必须 100%。❌ 不阻止 FINAL，全项有证据的 ❌ 也可 FINAL。
+- 报告头部写运行状态、`结论可用性=CONCLUSION_USABLE|RETEST_REQUIRED` 与 12 图标计数 `✅/❌/◐/⏭️/⏸️/⛔/👀/❓/⚠️/🚫/📝/🔧`：任一 ◐、活动 👀、未关闭 ❓/⚠️/🚫、孤儿主证、映射/证据要件缺失、⛔ OMITTED/BUDGET_EXHAUSTED，或 ⏸️/⛔ 缺要件均为 RETEST_REQUIRED；只有 FINAL/FINAL-WITH-GAPS 且无上述缺口才 CONCLUSION_USABLE，`❌` 有完整证据仍是可用结论。
 - 任何写树、命名、断链或预算问题仍须出保底报告：关键旅程结论、用户缺陷、逐 AC 状态、已有证据、偏差与下一步。不得写未授权目录。
 - 收口分执行结束、报告签发、风险接受、经验回灌；前两项完成即 CLOSED，后两项未答复不撤销报告。经验无项目写授权时只留建议。
 
@@ -194,6 +199,7 @@ metadata:
 - `reference/gui-tui-cli.md`：人类 GUI/TUI/CLI/API 与真机器入口边界。
 - `reference/boundary-derivation.md`、`method-coverage.md`：旅程深度、风险档、异常恢复和技术观察。
 - `reference/defect-classification.md`：用户语言缺陷、分类和 P 级。
-- `reference/artifact-conventions.md`：报告产物；§4.5 为按需 Cell/Case/Run 与复验归格；§6.0 为所有模式共享的自主长任务内核，§6.1–6.4 的租约/CAS/fencing、物理队列、接管与收判包仅用于 PARALLEL_UNATTENDED。
+- `reference/artifact-conventions.md`：报告产物；§4.5 为按需 Cell/Case/Run 与复验归格，§4.6 为当前判定与历史 Run 替代链；§6.0 为所有模式共享的自主长任务内核，§6.1–6.4 的租约/CAS/fencing、物理队列、接管与收判包仅用于 PARALLEL_UNATTENDED。
+- `reference/icon-governance.md`：图标字典、执行就绪、结论可用性、回测决策与当前判定/SUPERSEDED 替代链（ACG 主本的逐字镜像）。
 - `reference/tool-selection.md`、`runbook.md`：真实入口驱动能力与失效降级。
 - 生成侧分工：ACG `references/skill-interface.md`；任务书运行时不得依赖该指针。

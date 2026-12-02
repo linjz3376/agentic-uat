@@ -23,6 +23,7 @@
 | 覆盖公式与组合身份 | ACG `coverage-metrics.md` | 任务书内联公式及按需 Cell/Case；SUA 以 Run 主表/Run-Case 明细和当前有效 Run 归格执行，不另定义分子分母，不以场景/复验数替代 Case |
 | 缺陷分类与 BLOCKED 六类归因 | SUA | 项目台账持状态；报告签发不等待缺陷修复 |
 | 执行契约与写者接管 schema | SUA `artifact-conventions.md` | ACG 内联字段骨架，运行时值由执行者填 |
+| 图标字典、执行就绪、结论可用性与当前判定链 | ACG `icon-governance.md` 主本 | SUA `reference/icon-governance.md` 为逐字镜像；任务书 8 图标/报告 12 图标；六值执行就绪由生成侧签发，当前判定与 SUPERSEDED 替代链由执行侧落地，报告只读 CURRENT |
 | 经验回灌 | ACG 下轮吸收合法事实 | 未获项目文档写授权时只留建议，不阻塞 CLOSED |
 
 ## 3 静态快照协议
@@ -62,3 +63,5 @@
 | 技能研发治理进入常驻生成 | 仅 maintainer-guide，不参与任务生成 |
 | 操作者未签署导致永不收口 | 执行关闭与风险接受分层 |
 | 场景/复验数量掩盖组合缺口 | ACG Cell/Case 设计闭格；SUA Run/证据归格，孤儿证据零 credit |
+| 回测只追加历史或用历史报告拼接当前结论 | icon-governance §9：新基线写 supersedes_run_id，旧基线标 SUPERSEDED，报告只读 CURRENT |
+| 任务书预写 ⏸️ 或报告保留 ○ | 图标分层：⏸️ 只在执行后，○ 只在任务书；需求四桶桶位不是状态图标 |

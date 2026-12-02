@@ -10,8 +10,8 @@
 
 Agentic UAT is a two-skill methodology package for AI-agent-era user acceptance testing:
 
-- **acceptance-contract-governance** (v1.9.0) turns an intent such as "test feature X thoroughly" into a self-contained, executable acceptance-instruction document. It provides AC-ID-based verification points with real entry paths (`[UI]`/`[MACHINE]`), scenario modeling, four live sources of test basis (PRD cross-cut, defect ledger, live UI/endpoint reconnaissance, and eleven-dimension depth analysis), machine-checkable coverage metrics, and a final-report gate.
-- **simulated-user-acceptance** (v3.9.0) executes that document as real users: persona-based end-to-end journeys, bounded interaction control, UI-primary evidence, L1/L2/L3 coverage, blocked-attribution auditing (`UNREACHABLE`/`UNAUTHORIZED`/`OBSERVABILITY_BLOCKED`/`DEFERRED`/`BUDGET_EXHAUSTED`/`OMITTED`), three-state reporting (`FINAL`/`FINAL-WITH-GAPS`/`INTERIM`), and artifact-tree gates.
+- **acceptance-contract-governance** (v1.9.1) turns an intent such as "test feature X thoroughly" into a self-contained, executable acceptance-instruction document. It provides AC-ID-based verification points with real entry paths (`[UI]`/`[MACHINE]`), scenario modeling, four live sources of test basis (PRD cross-cut, defect ledger, live UI/endpoint reconnaissance, and eleven-dimension depth analysis), machine-checkable coverage metrics, and a final-report gate. Every task book carries a six-value readiness verdict in its header and uses a governed icon set (8 pre-execution icons only), so a reader can tell at a glance whether it can be executed directly.
+- **simulated-user-acceptance** (v3.9.1) executes that document as real users: persona-based end-to-end journeys, bounded interaction control, UI-primary evidence, L1/L2/L3 coverage, blocked-attribution auditing (`UNREACHABLE`/`UNAUTHORIZED`/`OBSERVABILITY_BLOCKED`/`DEFERRED`/`BUDGET_EXHAUSTED`/`OMITTED`), three-state reporting (`FINAL`/`FINAL-WITH-GAPS`/`INTERIM`), and artifact-tree gates. Every retest updates the current judgment immediately and marks the replaced run `SUPERSEDED` (kept for audit, excluded from the current conclusion), and the report header states whether the conclusion is usable or a retest is required.
 
 **What it is not**: this is not a framework for testing agent harnesses, and it is not a unit-test generator. It is a methodology for letting AI agents perform user acceptance testing while humans retain judgment.
 
@@ -132,8 +132,8 @@ LICENSE   MIT license
 ```
 
 - Bundle package version: **1.1.0**
-- acceptance-contract-governance: **1.9.0** ([changelog](skills/acceptance-contract-governance/references/changelog.md))
-- simulated-user-acceptance: **3.9.0** ([changelog](skills/simulated-user-acceptance/reference/changelog.md))
+- acceptance-contract-governance: **1.9.1** ([changelog](skills/acceptance-contract-governance/references/changelog.md))
+- simulated-user-acceptance: **3.9.1** ([changelog](skills/simulated-user-acceptance/reference/changelog.md))
 
 The package semver tracks the bundle. Each skill maintains its own version history in its changelog.
 
@@ -147,8 +147,8 @@ MIT © linjz. See [LICENSE](LICENSE).
 
 Agentic UAT 是面向 AI 智能体时代的用户验收测试双技能方法学包：
 
-- **acceptance-contract-governance**（v1.9.0）把「重点测 XX」转换为自包含、可直接执行的验收任务书：带真实入口（`[UI]`/`[MACHINE]`）的 AC-ID 验收点、场景建模、测试依据（test basis）四活源（PRD 横切、缺陷台账、现行 UI/端点侦察、十一维深度分析）、机验覆盖度量与收官闸。
-- **simulated-user-acceptance**（v3.9.0）以真实用户身份执行任务书：persona 端到端旅程、有界交互控制、UI 主证、L1/L2/L3 覆盖、受阻归因审计（`UNREACHABLE`/`UNAUTHORIZED`/`OBSERVABILITY_BLOCKED`/`DEFERRED`/`BUDGET_EXHAUSTED`/`OMITTED`）、三态报告（`FINAL`/`FINAL-WITH-GAPS`/`INTERIM`）与产物树闸门。
+- **acceptance-contract-governance**（v1.9.1）把「重点测 XX」转换为自包含、可直接执行的验收任务书：带真实入口（`[UI]`/`[MACHINE]`）的 AC-ID 验收点、场景建模、测试依据（test basis）四活源（PRD 横切、缺陷台账、现行 UI/端点侦察、十一维深度分析）、机验覆盖度量与收官闸。每份任务书头部带六值执行就绪结论，并只使用受控的 8 个执行前图标，读者一眼即可判断能否直接开测。
+- **simulated-user-acceptance**（v3.9.1）以真实用户身份执行任务书：persona 端到端旅程、有界交互控制、UI 主证、L1/L2/L3 覆盖、受阻归因审计（`UNREACHABLE`/`UNAUTHORIZED`/`OBSERVABILITY_BLOCKED`/`DEFERRED`/`BUDGET_EXHAUSTED`/`OMITTED`）、三态报告（`FINAL`/`FINAL-WITH-GAPS`/`INTERIM`）与产物树闸门。每次回测都即时更新当前判定，并把被替代的 Run 标为 `SUPERSEDED`（保留审计、退出当前结论）；报告头部写明结论可用还是需要回测。
 
 **不是什么**：不是用于搭建测试智能体的框架，也不是单元测试生成器；它是让 AI 执行体完成用户验收测试、由人类保留裁判权的方法学。
 
@@ -269,8 +269,8 @@ LICENSE   MIT 许可证
 ```
 
 - 整包版本：**1.1.0**
-- acceptance-contract-governance：**1.9.0**（[变更记录](skills/acceptance-contract-governance/references/changelog.md)）
-- simulated-user-acceptance：**3.9.0**（[变更记录](skills/simulated-user-acceptance/reference/changelog.md)）
+- acceptance-contract-governance：**1.9.1**（[变更记录](skills/acceptance-contract-governance/references/changelog.md)）
+- simulated-user-acceptance：**3.9.1**（[变更记录](skills/simulated-user-acceptance/reference/changelog.md)）
 
 整包按语义化版本（semver）演进，两个技能分别在各自变更记录中维护独立版本历史。
 

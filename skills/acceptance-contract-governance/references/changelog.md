@@ -7,6 +7,10 @@
 
 > 条目格式（2026-11-23 owner 裁定）：一律 `## 版本号 标题` 标题级，全文统一——禁止 bullet/粗体 bullet 等混排形态。标题一律「版本号+批名」短形态，叙事性内容（立法经过/owner 引语/删除阀）一律下沉正文，禁止入题。
 
+## 1.9.1 图标、执行就绪与当前判定批
+
+新增 `references/icon-governance.md`（主本；SUA 携带逐字镜像）：任务书 AC 状态列只用 `○ ⏭️ ⛔ 🚫 ❓ ⚠️ 📝 🔧`，报告只用 `✅ ❌ ◐ ⏭️ ⏸️ ⛔ 👀 ❓ ⚠️ 🚫 📝 🔧`；任务书头部六值执行就绪（READY_TO_EXECUTE/PARTIAL_READY/NEEDS_CLARIFICATION/REVISION_REQUIRED/PROHIBITED/GATE_BLOCKED）与图标计数，报告头部两值结论可用性（CONCLUSION_USABLE/RETEST_REQUIRED）与 12 图标计数。⏸️ 只在执行后：源冲突在任务书期为 ○+冲突登记，需求四桶 ⏸️ 桶位与业务矩阵 ✅/❌/🚫 预期记号不是状态图标，实测后落 ⏸️；provenance/source-reconciliation/coverage-metrics 同步口径。回测实时落地当前判定：新完整基线写 supersedes_run_id，旧基线标 SUPERSEDED 保留审计并退出当前判定，较晚 PARTIAL 只补充或降级、不建立替代链，报告只读 CURRENT；双模板新增含 attribution 的当前判定表与历史 Run 表（无回测时后者写 N/A），coverage §3.4 补指针。登记表增 closure 字段（N/A 即未关闭），执行前置 🔧 未完成按 ⛔ 计入就绪判定；治理标记 5 值只进登记表与 governance_flags，不落 current_verdict。未关闭 ❓/⚠️/🚫 治理事件与回测未更新当前判定进入既有 INTERIM 口径（收官闸、§21、双模板、coverage、SUA 三态行同步），报告头扩展为含结论可用性与图标计数，报告三态不变。新增 self-check §26 与正反样例（18 行逐输入负例：17 项负例 + 1 项桶位不误报对照），skill-interface/pitfalls/maintainer-guide/project-skeleton/pollution-taxonomy 同步登记，过期标题「补充标准 7/8/9」更正为 7 至 11。替代「任务书期 AC 标 ⏸️」「回测只追加历史、当前判定隐含」两条旧口径；执行环境原生提供 CURRENT/SUPERSEDED 判定链与机验时 §26 第 6 至 7 项进退役评审。frontmatter description/routing 不变。
+
 ## 1.9.0 业务组合覆盖归格批
 
 新增按需 coverage profile：任一 AC 有联合条件、判定表/状态转换、高风险组合、场景重排或跨场景/复验归格即启用，禁止拆 AC 绕过；仅全任务无触发才整书 N/A，独立 AC 以隐式单格简并。以当前 test basis 冻结维度、约束、Cell 和 Case，Case 固定一个主 Cell+主 AC，D1 至 D11 与业务条件轴正交；关键档/高风险边界与拒绝格强制，普通项继续风险抽样。执行采用 Run 主表+Run-Case 明细+Case 状态表，同 Case 以最新完整 FULL Run-Case 作基线，部分 ✅不翻绿、部分 ❌必覆盖旧 ✅，REVERIFY 以 reverify_of 核身份，AC 聚合主/次全部断言，MIXED 保留完整 cause 集合；计划引用决定孤儿证据，换标签不豁免，BLOCKED/⏭️ 可按证据类型无执行 Run。新增唯一 Case 派生度量、混合状态与 AC/Case 双集合三态，证据完整性不额外阻止 INTERIM+CLOSED。新增履约还款、权限治理、用户办单三个设计夹具、一个执行夹具及 15 项逐输入负例，核心不携带行业 schema 键或固定数量目标。替代以 AC/场景/REVERIFY 数量推断组合覆盖，基础三度量和报告三态不变；等效机读契约完整承载同等映射时进退役评审。
