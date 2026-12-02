@@ -46,7 +46,7 @@
         "templates/task-instruction.md"
       ],
       "name": "acceptance-contract-governance",
-      "version": "1.9.1"
+      "version": "1.9.2"
     },
     {
       "files": [

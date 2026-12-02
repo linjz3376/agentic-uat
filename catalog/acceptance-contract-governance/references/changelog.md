@@ -7,6 +7,10 @@
 
 > 条目格式（2026-11-23 owner 裁定）：一律 `## 版本号 标题` 标题级，全文统一——禁止 bullet/粗体 bullet 等混排形态。标题一律「版本号+批名」短形态，叙事性内容（立法经过/owner 引语/删除阀）一律下沉正文，禁止入题。
 
+## 1.9.2 表格行内代码竖线转义批
+
+self-check-gates §1 计数口径表的两个单元格里，行内代码含未转义竖线（区间终点正则与主表行形态示例）：GFM 先按未转义竖线切单元格、再解析行内代码，渲染时该行被切成多余列。按 GFM 规范改为 `\|` 转义，渲染结果与正则语义不变。结构审计器的切分模型同步改为 GFM 真实行为（此前把行内代码内竖线视为受保护，属机验盲区），夹具正例改为转义形式并新增裸竖线负例；维护规程补「表格单元内字面竖线必须转义」。仅展示与审计模型纠偏，不改变执行语义；SUA 无同类实例，版本不动。
+
 ## 1.9.1 图标、执行就绪与当前判定批
 
 新增 `references/icon-governance.md`（主本；SUA 携带逐字镜像）：任务书 AC 状态列只用 `○ ⏭️ ⛔ 🚫 ❓ ⚠️ 📝 🔧`，报告只用 `✅ ❌ ◐ ⏭️ ⏸️ ⛔ 👀 ❓ ⚠️ 🚫 📝 🔧`；任务书头部六值执行就绪（READY_TO_EXECUTE/PARTIAL_READY/NEEDS_CLARIFICATION/REVISION_REQUIRED/PROHIBITED/GATE_BLOCKED）与图标计数，报告头部两值结论可用性（CONCLUSION_USABLE/RETEST_REQUIRED）与 12 图标计数。⏸️ 只在执行后：源冲突在任务书期为 ○+冲突登记，需求四桶 ⏸️ 桶位与业务矩阵 ✅/❌/🚫 预期记号不是状态图标，实测后落 ⏸️；provenance/source-reconciliation/coverage-metrics 同步口径。回测实时落地当前判定：新完整基线写 supersedes_run_id，旧基线标 SUPERSEDED 保留审计并退出当前判定，较晚 PARTIAL 只补充或降级、不建立替代链，报告只读 CURRENT；双模板新增含 attribution 的当前判定表与历史 Run 表（无回测时后者写 N/A），coverage §3.4 补指针。登记表增 closure 字段（N/A 即未关闭），执行前置 🔧 未完成按 ⛔ 计入就绪判定；治理标记 5 值只进登记表与 governance_flags，不落 current_verdict。未关闭 ❓/⚠️/🚫 治理事件与回测未更新当前判定进入既有 INTERIM 口径（收官闸、§21、双模板、coverage、SUA 三态行同步），报告头扩展为含结论可用性与图标计数，报告三态不变。新增 self-check §26 与正反样例（18 行逐输入负例：17 项负例 + 1 项桶位不误报对照），skill-interface/pitfalls/maintainer-guide/project-skeleton/pollution-taxonomy 同步登记，过期标题「补充标准 7/8/9」更正为 7 至 11。替代「任务书期 AC 标 ⏸️」「回测只追加历史、当前判定隐含」两条旧口径；执行环境原生提供 CURRENT/SUPERSEDED 判定链与机验时 §26 第 6 至 7 项进退役评审。frontmatter description/routing 不变。
