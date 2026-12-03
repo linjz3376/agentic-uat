@@ -11,6 +11,11 @@
 - 任一技能的内容修订（含单侧小修）都在同一批次内**双步进**两技能版本，并在两份 changelog 置顶条目互注对应版本（「与 SUA x.y.z 同步」/「与 ACG x.y.z 同步」）；禁止单侧独走造成后两位脱钩。
 - 版本落点清单，每次发布全部更新：两个 `SKILL.md` frontmatter `metadata.version`、两份 changelog 置顶条目号、README 中英文版本行、`catalog/index.json`、`catalog/` 镜像。
 
+## 常驻体量闸（2026-12-03 改定）
+
+- 技能 `SKILL.md` 正文行数与 frontmatter 字段级限制（`name`、`description` 字符数）的口径在全局 AGENTS.md「文档治理通则·体量闸」，由主校验器机验；本仓库不复制数字，避免双源。
+- frontmatter 书写格式是 GitHub 渲染与路由评测（train 与 held-out）的既定结果，不为例行瘦身改写；改 `description`/`routing` 须先跑路由回归。
+
 ## 提交
 
 - 提交信息沿用既有形态：`acg <版本> + sua <版本>: <批名>`。
