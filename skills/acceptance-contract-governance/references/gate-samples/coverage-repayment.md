@@ -39,7 +39,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | RUN-REP-001 | INITIAL | N/A | CASE-REP-P01 | AC-REP-001 | CELL-REP-P01 | ✅ | 2026-11-26T09:00Z | E-REP-001 | 计入 P01；AC-REP-001 其他 Case 仍须独立完成 |
 | RUN-REP-002 | REVERIFY | RUN-REP-001 | CASE-REP-P01 | AC-REP-001 | CELL-REP-P01 | ✅ | 2026-11-26T09:10Z | E-REP-002 | 复用普通 P01，不新增 Case；两个 Run 的 credit 按唯一 Case 聚合 |
-| RUN-REP-003 | INITIAL | N/A | CASE-REP-M06 | AC-REP-008 | CELL-REP-M06 | BLOCKED=UNAUTHORIZED | 2026-11-26T09:20Z | E-REP-003 | 解除条件=获得外部审批执行窗口；未验审批后自动扣款与提前结清副作用，保留高风险残余并不计执行覆盖；已在对账卡批量请求 #1，E-REP-003 含请求时间戳 |
+| RUN-REP-003 | INITIAL | N/A | CASE-REP-M06 | AC-REP-008 | CELL-REP-M06 | BLOCKED=UNAUTHORIZED | 2026-11-26T09:20Z | E-REP-003 | 解除条件=获得外部审批执行窗口；未验审批后自动扣款与提前结清副作用，保留高风险残余并不计执行覆盖；已在对账卡异步请求 #1，E-REP-003 含请求时间戳 |
 | RUN-REP-X01 | EXPLORATORY | N/A | N/A | N/A | N/A | OBS | 2026-11-26T09:30Z | E-REP-X01 | UNMAPPED_OBSERVATION；新候选先评审，不计计划覆盖 |
 
 对账：必需 Cell=12、计划 Case=12、每格至少一个主 Case，必需格归格率=12/12。P01 至 P06 只是普通组合 Pairwise 样本；M01 至 M06 不被 Pairwise 抽样替代。执行指标只能由完整 Run 台账计算，场景改名或 REVERIFY 文件增多均不改变上述设计分母。

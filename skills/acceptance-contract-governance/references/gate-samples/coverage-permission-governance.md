@@ -39,6 +39,6 @@
 |---|---|---|---|---|---|---|---|---|---|
 | RUN-PRM-001 | INITIAL | N/A | CASE-PRM-M04 | AC-PRM-004 | CELL-PRM-M04 | ✅ | 2026-11-26T10:00Z | E-PRM-001 | 跨租户拒绝主证只归 M04；不得扩展为所有权限组合通过 |
 | RUN-PRM-002 | REVERIFY | RUN-PRM-001 | CASE-PRM-M04 | AC-PRM-004 | CELL-PRM-M04 | ✅ | 2026-11-26T10:10Z | E-PRM-002 | 复用 M04；复验不新增权限拒绝格，credit 按唯一 Case 聚合 |
-| RUN-PRM-003 | INITIAL | N/A | CASE-PRM-M05 | AC-PRM-005 | CELL-PRM-M05 | BLOCKED=UNAUTHORIZED | 2026-11-26T10:20Z | E-PRM-003 | 解除=获得撤权测试授权及可恢复账号；未验旧会话越权风险，保留计划 Case 分母，若 AC 仍 BLOCKED 另计基础未触率分子；已在对账卡批量请求 #2，E-PRM-003 含请求时间戳 |
+| RUN-PRM-003 | INITIAL | N/A | CASE-PRM-M05 | AC-PRM-005 | CELL-PRM-M05 | BLOCKED=UNAUTHORIZED | 2026-11-26T10:20Z | E-PRM-003 | 解除=获得撤权测试授权及可恢复账号；未验旧会话越权风险，保留计划 Case 分母，若 AC 仍 BLOCKED 另计基础未触率分子；已在对账卡异步请求 #2，E-PRM-003 含请求时间戳 |
 
 对账：必需 Cell=12、计划 Case=12、必需格归格率=12/12。P02、M01 的拒绝可由 member 跨成员限制完全解释，故不叠加归档次 AC；归档规则由 P03、M03 等可区分 Case 承接。管理员证据不得替代 member 或 integrationClient 的对应入口主证。完整执行指标由 Run 台账派生，本节选不虚构。

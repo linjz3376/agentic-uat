@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|---|---|---|
 | <AC-ID> | PLANNED | ○ | continue | null | null | null | null | N/A |
 | <AC-ID> | SKIP_EVIDENCED | ⏭️ | none | null | null | <存在性证据> | null | N/A |
-| <AC-ID> | GATE_BLOCKED | ⛔ | unblock | <owner> | <解除条件> | <对账卡批量请求 #n 时间戳或明示禁止原文> | UNAUTHORIZED | N/A |
+| <AC-ID> | GATE_BLOCKED | ⛔ | unblock | <owner> | <解除条件> | <对账卡异步请求 #n 时间戳或明示禁止原文> | UNAUTHORIZED | N/A |
 
 任务书 AC 状态列不含 `✅/❌/◐/⏸️/👀`。
 
@@ -37,11 +37,11 @@
 
 ## 当前判定
 
-| AC-ID | Case-ID | current_run_id | current_verdict | observed_at | evidence_ref | attribution | retest_reason | supersedes_run_id | history_status |
-|---|---|---|---|---|---|---|---|---|---|
-| <AC-ID> | <Case-ID-A> | RUN-009 | PASS | 2026-01-02T00:00Z | E-009 | N/A | FIX_VERIFICATION | RUN-008 | CURRENT |
-| <AC-ID> | <Case-ID-B> | RUN-004 | GATE_BLOCKED | 2026-01-01T00:00Z | E-004 | UNAUTHORIZED | N/A | N/A | CURRENT |
-| <AC-ID> | <Case-ID-C> | RUN-006 | HOLD_DECISION | 2026-01-01T00:00Z | E-006 | N/A | DECISION_REQUIRED | N/A | CURRENT |
+| AC-ID | Case-ID | current_run_id | current_verdict | observed_at | evidence_ref | attribution | retest_reason | supersedes_run_id | supplemental_run_ids | history_status |
+|---|---|---|---|---|---|---|---|---|---|---|
+| <AC-ID> | <Case-ID-A> | RUN-009 | PASS | 2026-01-02T00:00Z | E-009 | N/A | FIX_VERIFICATION | RUN-008 | N/A | CURRENT |
+| <AC-ID> | <Case-ID-B> | RUN-004 | GATE_BLOCKED | 2026-01-01T00:00Z | E-004 | UNAUTHORIZED | N/A | N/A | N/A | CURRENT |
+| <AC-ID> | <Case-ID-C> | RUN-006 | HOLD_DECISION | 2026-01-01T00:00Z | E-006 | N/A | DECISION_REQUIRED | N/A | N/A | CURRENT |
 
 ## 历史 Run
 
@@ -49,4 +49,4 @@
 |---|---|---|---|---|---|---|
 | RUN-008 | <Case-ID-A> | FAIL | 2026-01-01T00:00Z | E-008 | SUPERSEDED | RUN-009 |
 
-报告只读取 `history_status: CURRENT` 的记录；RUN-008 保留审计但不参与当前结论。HOLD_DECISION 要件齐（裁定责任人与默认建议见待定性缺陷），合法外部 GATE_BLOCKED=UNAUTHORIZED（E-004 为开局对账卡批量请求的时间戳记录，超时未答复）使报告为 FINAL-WITH-GAPS；无 ◐、活动 👀 或未关闭治理事件，结论可用性为 CONCLUSION_USABLE。
+报告只读取 `history_status: CURRENT` 的记录；RUN-008 保留审计但不参与当前结论。HOLD_DECISION 要件齐（裁定责任人与默认建议见待定性缺陷），合法外部 GATE_BLOCKED=UNAUTHORIZED（E-004 为开局对账卡异步请求的时间戳记录，未答复）使报告为 FINAL-WITH-GAPS；无 ◐、活动 👀 或未关闭治理事件，结论可用性为 CONCLUSION_USABLE。

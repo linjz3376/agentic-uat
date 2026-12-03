@@ -240,7 +240,7 @@ OMITTED
 
 | 顺序 | 条件 | 结论可用性 |
 |---:|---|---|
-| 1 | 任一 `◐`、活动 `👀`、未关闭 `❓/⚠️/🚫`、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、`⛔` 归因为 OMITTED/BUDGET_EXHAUSTED | `RETEST_REQUIRED`，报告状态为 INTERIM |
+| 1 | 任一 `◐`、活动 `👀`、未关闭 `❓/⚠️/🚫`、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、`⛔` 归因为 OMITTED/BUDGET_EXHAUSTED、复测后未重签或报告与当前判定表/台账不一致 | `RETEST_REQUIRED`，报告状态为 INTERIM |
 | 2 | 任一 `⏸️` 缺待定性/默认建议，或 `⛔` 缺六类归因 | `RETEST_REQUIRED` |
 | 3 | 无上述缺口，且报告状态为 FINAL 或 FINAL-WITH-GAPS | `CONCLUSION_USABLE` |
 
@@ -290,6 +290,7 @@ current_judgment:
 - 每个 AC/Case 同时只能有一条 `history_status: CURRENT` 记录；
 - 报告只读取 `history_status: CURRENT` 的记录；历史 report 只作审计/索引，不参与当前覆盖率、当前结论或三态判定；
 - 回测 Run 未写 `supersedes_run_id`，或当前判定缺 `current_run_id`/证据，视为回测闭环未完成，按映射/证据要件缺失进入 INTERIM。
+- 复测回写四件套必须同回合完成：当前判定、复现记录复测段、台账状态、报告重签头（`重签=时间｜覆盖 Run｜变化`）；报告逐 AC 状态 == 当前判定表 == 台账状态。复测后未重签或任一不一致=报告失效，结论可用性为 RETEST_REQUIRED。
 
 ### 9.3 历史 Run 表
 
@@ -381,6 +382,7 @@ governance_flags:
 - 旧基线 Run 必须标记 `SUPERSEDED`，不得被当前报告读取；每个 AC/Case 只有一条 `CURRENT`。
 - 回测 Run 必须写 `supersedes_run_id`。
 - 报告必须由当前判定生成，不得手工拼接历史结论。
+- 有复测时头部必须有重签头；逐 AC 状态 == 当前判定表 == 台账状态。
 - 头部必须有 `结论可用性`，且与条目状态一致（INTERIM 不得标 CONCLUSION_USABLE）。
 
 ## 12. 示例
@@ -405,7 +407,7 @@ governance_flags:
 
 <AC-ID> ✅ PASS，current_run=<Run-ID>，主证=<Evidence-ID>
 <AC-ID> ⏭️ SKIP_EVIDENCED，不计产品验证
-<AC-ID> ⛔ GATE_BLOCKED，归因=UNAUTHORIZED（已批量请求未答复），可 WITH-GAPS
+<AC-ID> ⛔ GATE_BLOCKED，归因=UNAUTHORIZED（已异步请求未答复），可 WITH-GAPS
 <AC-ID> 🚫 PROHIBITED，治理事件，已移出执行范围
 <AC-ID> ⏸️ HOLD_DECISION，已实测，待产品裁定
 ```
