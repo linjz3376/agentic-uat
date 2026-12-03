@@ -3,7 +3,7 @@ name: simulated-user-acceptance
 description: "Use when executing simulated user acceptance (UAT), persona-based end-to-end journeys, or organizing acceptance evidence and reports. Enforces entry fidelity: human GUI/TUI/CLI/API stays UI, while MACHINE is reserved for actual machine/external-system callers. Internal interfaces remain auxiliary. Execution runs on a bounded interaction control flow (fresh-perception contract, authoritative-layer verification, progress-proof retry ladder, intent binding, hard budget). Covers browser/Playwright/manual UI, scenario-first execution with risk priority, UI-primary evidence, L1/L2/L3 coverage, boundary derivation, blocked-attribution auditing with retest pull-up and bounded recovery, three-state reporting, artifact-tree gates, and machine-computed coverage metrics."
 license: MIT
 metadata:
-  version: "3.12.3"
+  version: "3.12.4"
   author: "linjz"
   platforms: "linux, macos, windows"
   category: [qa, uat, execution]
@@ -90,7 +90,7 @@ metadata:
 | SINGLE_WRITER（默认） | 单写者自主执行，**短任务与长任务同权** | 逻辑 READY/WAITING/BLOCKED/DONE、当前步骤、下一动作、解除条件、一次性收判、超时、预算、副作用对账、证据和最小断点 |
 | PARALLEL_UNATTENDED | 实际存在并行写者或外部接管 | 另带 artifact §6 的写者租约、CAS、fencingToken、分片归并与触发器迁移 |
 
-单写者长窗可在同一任务范围与授权内原地 `RUNNING⇄WAITING` 续跑，**不重新生成任务书、不重复请示、不升级成并行模式**。文档轻量=按需展开字段，不是删除能力。租约/CAS/fencingToken 只与 PARALLEL_UNATTENDED 绑定，不再与长任务绑定。
+单写者长窗可在同一任务范围与授权内原地 `RUNNING⇄WAITING` 续跑，**不重新生成任务书、不重复请示、不升级成并行模式**。文档轻量=按需展开字段，不是删除能力。租约/CAS/fencingToken 只与 PARALLEL_UNATTENDED 绑定，不与长任务绑定。
 
 所有模式共用：阻塞作用域=`ACTION / AC / SCENARIO / DOMAIN / GLOBAL`，默认取保护安全与证据的最小一级；预算含全局/场景/AC/路径上限，至少预留 10% 或一个完整收判回合（取较大者）用于断点和报告。局部预算耗尽只冻结相关范围，全局耗尽转 BUDGET_EXHAUSTED 后必须出报告。
 
@@ -114,7 +114,7 @@ metadata:
 
 启动指令要求按任务书执行即 L1 生效（环境以任务书头部为准，启动指令另点环境时以指令为准）；列举禁止只禁止所列项，未列的 L1 照常；对具名 L2 项的显式授予视为当轮专项确认；沉默对 L1 无影响（依据是任务书）、对 L2 为不执行该动作但按默认替代继续并记已请求未答复、对 L3 为禁止。禁止命令即签、沉默即 GO——这两条恒只约束 L2/L3（泛化的开始测试指令不授予 L2/L3）；占位符、空值和执行者自填不算对 L2/L3 的授权。临场只问三个问题：在本轮对象内吗、可逆或可清场吗、在 L1 清单里吗。
 
-**零中断原则**：进入 RUNNING 后，任何请示、确认、裁定、授权都不得中断执行——需要操作者决定的事项一律异步请求（附默认替代与不答复后果）后继续；WAITING 只保留给系统事件（长窗回调、异步任务、一次性收判），不再用于等待操作者；会让执行停下的只有 L3 动作、全局安全 NO_GO、全局预算耗尽。
+**零中断原则**：进入 RUNNING 后，任何请示、确认、裁定、授权都不得中断执行——需要操作者决定的事项一律异步请求（附默认替代与不答复后果）后继续；WAITING 只保留给系统事件（长窗回调、异步任务、一次性收判），不用于等待操作者；会让执行停下的只有 L3 动作、全局安全 NO_GO、全局预算耗尽。
 
 **开局授权对账卡（无卡不进 RUNNING）**：进入 RUNNING 前输出并落 execution-log——L1 已授予清单、L2 已预授予清单、L2 异步请求清单（对象/范围/默认替代/不答复后果）、L3 清单、启动指令叠加的禁止、上轮聊天保底报告（无/有及来源，先记后补落盘；补落盘后追加新增条目数或「顺延」）、异议窗口（首个回合结束前可撤销 L1 或预授予中任一项）。输出后立即执行 L1、预授予项与 L2 默认替代；异步请求不等待、不登记 WAITING，答复到达后的回合再消费，迟发项聚合通知不逐条打断。任务书 §2.1 若为旧的逐项签署口径，卡中注明「按现行三层授权解释」并列出将按 L1 执行的动作，立即按 L1 执行，窗口内被撤销则停该动作并清场，不得因旧措辞退回只读。
 

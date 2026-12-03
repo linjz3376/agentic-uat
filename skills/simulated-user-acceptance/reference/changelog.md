@@ -7,6 +7,10 @@
 
 > 条目格式（2026-11-23 owner 裁定）：一律 `## 版本号 标题` 标题级，全文统一——禁止 bullet/粗体 bullet 等混排形态。标题一律「版本号+批名」短形态，叙事性内容（立法经过/owner 引语/删除阀）一律下沉正文，禁止入题。
 
+## 3.12.4 系统文件台账清理批
+
+与 ACG 1.12.4 同步。按同一规则清理：SKILL.md 与 authorization-and-autonomy 的「不再用于等待操作者」「不再与长任务绑定」改为现在时规则，UNAUTHORIZED 必备证明改为完整列举；runbook 三处实证括注改为适用条件或删除，投递层红线去「通用化」出处标记；tool-selection 去实例实证，能力表列名「踏坑实证」改「已知失效形态」、两格事故叙事改为一般化失效形态，选型示例去出处与检索时点，删除阀登记改为「适用边界与失效条件」；artifact-conventions 去「防双源」目的旁白。领域术语、样例夹具数据与公开生态工具名不动；frontmatter 除版本号外不动。
+
 ## 3.12.3 常驻文件注记清理批
 
 与 ACG 1.12.3 同步。清除 SKILL.md §5 指针与 artifact-conventions §5.5 标题中的迁移注记；条文无其他变化。frontmatter description/routing 不变。
