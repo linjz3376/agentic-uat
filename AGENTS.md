@@ -11,7 +11,7 @@
 - 任一技能的内容修订（含单侧小修）都在同一批次内双步进两技能版本，并在两份 changelog 置顶条目互注对应版本（「与 SUA x.y.z 同步」/「与 ACG x.y.z 同步」）。
 - 版本落点每次全部更新：两个 `SKILL.md` frontmatter `metadata.version`、两份 changelog 置顶条目号、README 中英文版本行、`catalog/index.json`、`catalog/` 镜像。
 
-## 常驻文件
+## 系统文件
 
 - `SKILL.md` 正文行数与 frontmatter 字段限制按全局 AGENTS.md「文档治理通则」执行。
 - frontmatter 书写格式不为压缩行数改写；改 `description` 或 `routing` 前先跑路由回归（train 与 held-out）。
