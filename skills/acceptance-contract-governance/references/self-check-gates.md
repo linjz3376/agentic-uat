@@ -550,7 +550,7 @@ grep -nE 'ACTION|AC|SCENARIO|DOMAIN|GLOBAL|READY|WAITING|BUDGET_EXHAUSTED|OBSERV
 
 **预算与合法终态**：闭环缺口在执行侧属于报告完整性/交接缺口，按既有 INTERIM 保底处理，不阻止签发；漏承接在生成侧为返工项。
 
-## 30. 交付前核对清单（SKILL.md「Verification Checklist」逐项全文；随常驻体量闸迁入，内容零改动）
+## 30. 交付前核对清单（SKILL.md「Verification Checklist」的逐项全文）
 
 交付指令文档前逐项核对（**以下任何命令/正则都是可选示例，不是执行前提；技能本体不依赖 Python/Node/Shell。任何 agent 可用自己的阅读与推理完成同等核验**；凡含 grep 正则的闸：执行前先用一正一负两个样例文件活体测一次模式——显示层转义会骗人，可疑反斜杠用字节级复核；模式测不过=闸失效，先修闸再自验）：
 

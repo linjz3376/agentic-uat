@@ -7,6 +7,10 @@
 
 > 条目格式（2026-11-23 owner 裁定）：一律 `## 版本号 标题` 标题级，全文统一——禁止 bullet/粗体 bullet 等混排形态。标题一律「版本号+批名」短形态，叙事性内容（立法经过/owner 引语/删除阀）一律下沉正文，禁止入题。
 
+## 3.12.3 常驻文件注记清理批
+
+与 ACG 1.12.3 同步。清除 SKILL.md §5 指针与 artifact-conventions §5.5 标题中的迁移注记；条文无其他变化。frontmatter description/routing 不变。
+
 ## 3.12.2 常驻体量闸合规批
 
 与 ACG 1.12.2 同步。按同一通则，SKILL.md 由 222 行降至 204 行：§5 自检表（#1 至 #28）全文迁入 `reference/artifact-conventions.md` §5.5「执行自检表」，SKILL.md §5 留一行指针，§7 参考指针补 §5.5；闭环校验器改从 §5.5 解析自检号，各子校验器把迁出区块拼回常驻视图后既有断言不变。frontmatter description/routing 不变。

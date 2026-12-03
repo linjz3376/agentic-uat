@@ -3,7 +3,7 @@ name: acceptance-contract-governance
 description: "Use when 交付物是测试验收文档：验收点表（AC-ID 化）、测试任务书（块级/全域）、验收契约及其覆盖对账（test basis 四活源、需求归宿四桶）、验收契约治理（29119-3 拆分、历史污染清理）。范围路由：模块名→块级任务书；全项目/全域/全流程→全域轮。"
 license: MIT
 metadata:
-  version: "1.12.2"
+  version: "1.12.3"
   author: "linjz"
   platforms: "linux, macos, windows"
   tags: [qa, uat, acceptance, contract, test-plan, governance]
@@ -205,7 +205,7 @@ metadata:
 
 ## Verification Checklist
 
-交付指令文档前逐项核对 `references/self-check-gates.md` §30「交付前核对清单」（G1 至 G7 逐项全文随常驻体量闸迁入，内容零改动）。两档分治：**P1 必过**＝G1 六条可执行性主标准、G2 自包含与安全红线、G3 场景与 UI 主证、G4 四活源与对账、G5 计数与收官、G6 任意 Agent 可执行——影响判定正确性/自包含/安全/计数的硬闸，缺一返工；**P2 偏离标注**＝G7 深度与密度基准——低于基线时如实标注偏离原因（不粉饰），不标注且低于基线=返工。建议顺序 G1→G6 全过后再核 G7；任何命令/正则都是可选示例，技能本体不依赖 Python/Node/Shell。
+交付指令文档前逐项核对 `references/self-check-gates.md` §30「交付前核对清单」。两档分治：**P1 必过**＝G1 六条可执行性主标准、G2 自包含与安全红线、G3 场景与 UI 主证、G4 四活源与对账、G5 计数与收官、G6 任意 Agent 可执行——影响判定正确性/自包含/安全/计数的硬闸，缺一返工；**P2 偏离标注**＝G7 深度与密度基准——低于基线时如实标注偏离原因（不粉饰），不标注且低于基线=返工。建议顺序 G1→G6 全过后再核 G7；任何命令/正则都是可选示例，技能本体不依赖 Python/Node/Shell。
 
 ## 版本历史
 

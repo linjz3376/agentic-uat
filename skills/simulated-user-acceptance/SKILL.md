@@ -3,7 +3,7 @@ name: simulated-user-acceptance
 description: "Use when executing simulated user acceptance (UAT), persona-based end-to-end journeys, or organizing acceptance evidence and reports. Enforces entry fidelity: human GUI/TUI/CLI/API stays UI, while MACHINE is reserved for actual machine/external-system callers. Internal interfaces remain auxiliary. Execution runs on a bounded interaction control flow (fresh-perception contract, authoritative-layer verification, progress-proof retry ladder, intent binding, hard budget). Covers browser/Playwright/manual UI, scenario-first execution with risk priority, UI-primary evidence, L1/L2/L3 coverage, boundary derivation, blocked-attribution auditing with retest pull-up and bounded recovery, three-state reporting, artifact-tree gates, and machine-computed coverage metrics."
 license: MIT
 metadata:
-  version: "3.12.2"
+  version: "3.12.3"
   author: "linjz"
   platforms: "linux, macos, windows"
   category: [qa, uat, execution]
@@ -176,7 +176,7 @@ metadata:
 
 ## 5 自检（格式问题不得阻止保底报告）
 
-逐项核对 `reference/artifact-conventions.md` §5.5「执行自检表」（#1 至 #28 全文随常驻体量闸迁入，内容零改动）；格式缺口只降 INTERIM，不阻止保底报告。
+逐项核对 `reference/artifact-conventions.md` §5.5「执行自检表」；格式缺口只降 INTERIM，不阻止保底报告。
 
 ## 6 报告：先用户结论，后审计证据
 

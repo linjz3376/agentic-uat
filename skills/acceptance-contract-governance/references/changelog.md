@@ -8,6 +8,10 @@
 
 > 条目格式（2026-11-23 owner 裁定）：一律 `## 版本号 标题` 标题级，全文统一——禁止 bullet/粗体 bullet 等混排形态。标题一律「版本号+批名」短形态，叙事性内容（立法经过/owner 引语/删除阀）一律下沉正文，禁止入题。
 
+## 1.12.3 常驻文件注记清理批
+
+与 SUA 3.12.3 同步。清除 SKILL.md 指针与 self-check-gates §30、pollution-taxonomy「治理模式四步」标题中的迁移注记（「随常驻体量闸迁入，内容零改动」）；条文无其他变化。frontmatter description/routing 不变。
+
 ## 1.12.2 常驻体量闸合规批
 
 与 SUA 3.12.2 同步。按仓库 AGENTS.md 文档治理通则「常驻文件约 200 行为界，超界即拆」，SKILL.md 由 296 行降至 212 行，内容零改动迁入已有容器：Verification Checklist 的 G1 至 G7 逐项清单全文迁入 `references/self-check-gates.md` §30「交付前核对清单」，SKILL.md 留两档分治摘要与一行指针；治理模式（辅）四步与角色边界迁入 `references/pollution-taxonomy.md`「治理模式四步」；交付物六条主标准的逐条判据本就在 `references/executable-standards.md`，SKILL.md 只留摘要。不新建文件；主校验器与各子校验器把迁出区块拼回常驻视图后，既有断言不变。frontmatter description/routing 不变。
