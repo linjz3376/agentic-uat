@@ -14,6 +14,7 @@
         "references/gate-samples/negative-authorization-autonomy.md",
         "references/gate-samples/negative-book.md",
         "references/gate-samples/negative-coverage-mapping.md",
+        "references/gate-samples/negative-deliverable-closure.md",
         "references/gate-samples/negative-execution-book.md",
         "references/gate-samples/negative-focus-book.md",
         "references/gate-samples/negative-icon-governance.md",
@@ -25,6 +26,7 @@
         "references/gate-samples/positive-authorization-autonomy.md",
         "references/gate-samples/positive-book.md",
         "references/gate-samples/positive-coverage-ledger.md",
+        "references/gate-samples/positive-deliverable-closure.md",
         "references/gate-samples/positive-execution-book.md",
         "references/gate-samples/positive-focus-book.md",
         "references/gate-samples/positive-focus-report.md",
@@ -50,7 +52,7 @@
         "templates/task-instruction.md"
       ],
       "name": "acceptance-contract-governance",
-      "version": "1.11.0"
+      "version": "1.12.0"
     },
     {
       "files": [
@@ -67,7 +69,7 @@
         "SKILL.md"
       ],
       "name": "simulated-user-acceptance",
-      "version": "3.11.0"
+      "version": "3.12.0"
     }
   ]
 }
