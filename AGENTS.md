@@ -13,7 +13,7 @@
 
 ## 常驻体量闸（2026-12-03 改定）
 
-- 技能 `SKILL.md` 正文行数与 frontmatter 字段级限制（`name`、`description` 字符数）的口径在全局 AGENTS.md「文档治理通则·体量闸」，由主校验器机验；本仓库不复制数字，避免双源。
+- 技能 `SKILL.md` 正文行数与 frontmatter 字段级限制（`name`、`description` 字符数）的口径在全局 AGENTS.md「文档治理通则·体量闸」，由主校验器机验；正文行数上限是 owner 经验值，本仓库不复制数字，避免双源。
 - frontmatter 书写格式是 GitHub 渲染与路由评测（train 与 held-out）的既定结果，不为例行瘦身改写；改 `description`/`routing` 须先跑路由回归。
 
 ## 提交
