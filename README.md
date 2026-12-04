@@ -86,12 +86,12 @@ Choose one of three equivalent installation routes.
 
 **Route A — HTTP catalog (native, zero copy)**
 
-Add the catalog URL to `opencode.json(c)`. This release is pinned to `v1.1.0`:
+Add the catalog URL to `opencode.json(c)`. This release is pinned to `v1.1.1`:
 
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
-  "skills": ["https://cdn.jsdelivr.net/gh/linjz3376/agentic-uat@v1.1.0/catalog/"]
+  "skills": ["https://cdn.jsdelivr.net/gh/linjz3376/agentic-uat@v1.1.1/catalog/"]
 }
 ```
 
@@ -100,14 +100,14 @@ Add the catalog URL to `opencode.json(c)`. This release is pinned to `v1.1.0`:
 Windows Command Prompt:
 
 ```bat
-npm i -g @linjz/agentic-uat@1.1.0
+npm i -g @linjz/agentic-uat@1.1.1
 xcopy /E /I "%APPDATA%\npm\node_modules\@linjz\agentic-uat\skills\*" "%USERPROFILE%\.config\opencode\skills\"
 ```
 
 macOS / Linux:
 
 ```sh
-npm i -g @linjz/agentic-uat@1.1.0
+npm i -g @linjz/agentic-uat@1.1.1
 mkdir -p ~/.config/opencode/skills
 cp -R "$(npm root -g)/@linjz/agentic-uat/skills/." ~/.config/opencode/skills/
 ```
@@ -115,7 +115,7 @@ cp -R "$(npm root -g)/@linjz/agentic-uat/skills/." ~/.config/opencode/skills/
 **Route C — git**
 
 ```sh
-git clone --branch v1.1.0 --depth 1 https://github.com/linjz3376/agentic-uat
+git clone --branch v1.1.1 --depth 1 https://github.com/linjz3376/agentic-uat
 # Add this to opencode.json(c):
 # "skills": ["/absolute/path/to/agentic-uat/skills"]
 ```
@@ -131,7 +131,7 @@ README.md Complete English and Chinese documentation
 LICENSE   MIT license
 ```
 
-- Bundle package version: **1.1.0**
+- Bundle package version: **1.1.1**
 - acceptance-contract-governance: **1.13.0** ([changelog](skills/acceptance-contract-governance/references/changelog.md))
 - simulated-user-acceptance: **3.13.0** ([changelog](skills/simulated-user-acceptance/reference/changelog.md))
 
@@ -223,12 +223,12 @@ Agentic UAT 是面向 AI 智能体时代的用户验收测试双技能方法学�
 
 **方式 A：HTTP catalog（原生零拷贝）**
 
-在 `opencode.json(c)` 中加入 catalog 地址。本发布固定为 `v1.1.0`：
+在 `opencode.json(c)` 中加入 catalog 地址。本发布固定为 `v1.1.1`：
 
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
-  "skills": ["https://cdn.jsdelivr.net/gh/linjz3376/agentic-uat@v1.1.0/catalog/"]
+  "skills": ["https://cdn.jsdelivr.net/gh/linjz3376/agentic-uat@v1.1.1/catalog/"]
 }
 ```
 
@@ -237,14 +237,14 @@ Agentic UAT 是面向 AI 智能体时代的用户验收测试双技能方法学�
 Windows 命令提示符：
 
 ```bat
-npm i -g @linjz/agentic-uat@1.1.0
+npm i -g @linjz/agentic-uat@1.1.1
 xcopy /E /I "%APPDATA%\npm\node_modules\@linjz\agentic-uat\skills\*" "%USERPROFILE%\.config\opencode\skills\"
 ```
 
 macOS / Linux：
 
 ```sh
-npm i -g @linjz/agentic-uat@1.1.0
+npm i -g @linjz/agentic-uat@1.1.1
 mkdir -p ~/.config/opencode/skills
 cp -R "$(npm root -g)/@linjz/agentic-uat/skills/." ~/.config/opencode/skills/
 ```
@@ -252,7 +252,7 @@ cp -R "$(npm root -g)/@linjz/agentic-uat/skills/." ~/.config/opencode/skills/
 **方式 C：git**
 
 ```sh
-git clone --branch v1.1.0 --depth 1 https://github.com/linjz3376/agentic-uat
+git clone --branch v1.1.1 --depth 1 https://github.com/linjz3376/agentic-uat
 # 在 opencode.json(c) 中加入：
 # "skills": ["/absolute/path/to/agentic-uat/skills"]
 ```
@@ -268,7 +268,7 @@ README.md 可独立阅读的中英文完整文档
 LICENSE   MIT 许可证
 ```
 
-- 整包版本：**1.1.0**
+- 整包版本：**1.1.1**
 - acceptance-contract-governance：**1.13.0**（[变更记录](skills/acceptance-contract-governance/references/changelog.md)）
 - simulated-user-acceptance：**3.13.0**（[变更记录](skills/simulated-user-acceptance/reference/changelog.md)）
 
