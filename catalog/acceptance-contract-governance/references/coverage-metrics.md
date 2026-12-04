@@ -72,7 +72,7 @@ AUDIT 条目不进入本节四桶，独立报告已核/未核数；MIXED 先拆�
 | Cell-ID | 一个经约束裁剪后的有效条件组合；含来源、风险、选择方式、计划/候选归宿。语义或预期改变时新建并留 crosswalk | 只作设计覆盖格，不直接算执行通过 |
 | Case-ID | 一个可执行子用例；固定 **1 个主 Cell+1 个主 AC**，另有数据/前置/步骤/预期。可有次 Cell/次 AC，但须逐断言映射 | 每个唯一 Case 只计一次执行子用例；次关联不重复计数 |
 | S-ID | 真实 persona 连续旅程及步骤映射 | 不是组合覆盖主键；场景重排只改映射，不改 Cell/Case/AC |
-| Run-ID | Run 主表一行一次实际执行，含 run_kind、reverify_of、环境、判据哈希和时间；Run-ID 唯一，不写跨 Case 总 verdict | REVERIFY 链接原 Run，复用原 Case/AC并新建本轮 Run，不生成新设计覆盖 |
+| Run-ID | Run 主表一行一次实际执行，含 run_kind、reverify_of、retest_outcome、环境、判据哈希和时间；Run-ID 唯一，不写跨 Case 总 verdict | REVERIFY 链接原 Run，复用原 Case/AC并新建本轮 Run，不生成新设计覆盖 |
 | Run-Case 明细 | 一行一个 `Run-ID×Case-ID`，含主 AC/主 Cell、逐断言 verdict 和证据；联合键唯一 | 允许一个 Run 多 Case，但每个 Case 独立判定；无产品执行的 ⏭️/BLOCKED 可在 Case 状态表以 Run=N/A 闭合 |
 | Evidence | 引用 Run-Case 联合键及 assertion；无产品执行的 ⏭️/BLOCKED 引用 Case 状态记录和归因/存在性证明 | 无有效映射不得提供覆盖 credit；文件数量不等于 Case 数 |
 
@@ -90,11 +90,11 @@ ID 建议采用 `CELL-/CASE-/RUN-<域>-<序号>` 等稳定键，Case/Cell 不嵌
 
 ### 执行、复验与阻塞归格
 
-- **Run 主表**：一行一次执行，`Run-ID | run_kind | reverify_of | environment | criteriaHash | observed_at`；Run-ID 唯一，run_kind 仅 INITIAL/REVERIFY/EXPLORATORY，不写跨 Case 总 verdict。
+- **Run 主表**：一行一次执行，`Run-ID | run_kind | reverify_of | retest_outcome | environment | criteriaHash | observed_at`；Run-ID 唯一，run_kind 仅 INITIAL/REVERIFY/EXPLORATORY，不写跨 Case 总 verdict；`retest_outcome` 复测 Run 必填（PASS/STILL_FAIL/PARTIAL/NO_REPRO/INVALID，非复测为 null）。
 - **Run-Case 明细**：一行一个 `Run-ID×Case-ID`，联合键唯一，记录主 AC/主 Cell、`AC-ID#assertion=verdict` 集合和证据；一个 Run 可服务多个 Case，但每个 Case 独立 verdict/evidence，禁止单行多值 Case 或共享一个总判定。Evidence 引用联合键+assertion，重复复用也须逐断言登记。
-- **Case 状态表**：`Case-ID | currentRun-ID/N/A | current verdict | proof/解除条件`。✅/❌/PARTIAL/⏸️ 必须有实际 Run-Case 和对应主证；⏭️ 可以无产品执行 Run但须有存在性/通道证据；BLOCKED 可以 Run=N/A，以归因证明和解除条件闭合，DEFERRED/OMITTED 不得被迫伪造执行 Run。
-- **当前有效 Run 与部分复验**：同一冻结 Case、同环境和判据哈希下，以本轮 observed_at 最新且映射/主证要件完整的 **FULL Run-Case** 作为当前基线；用于整体替换基线的复验必须覆盖该 Case 全部计划断言。较晚 PARTIAL Run-Case 只补充或降级当前断言，部分 ✅不得把旧 ❌整体翻绿，但任何有效部分 ❌必须覆盖旧 ✅并阻止对应 Case/AC ✅，其他 PARTIAL/⏸️/BLOCKED 也按优先级进入报告。Case 状态指针保留最新完整基线 Run，后续部分 Run-Case 和断言明细全部入台账；无完整基线时部分 ✅只能形成 PARTIAL，不得伪装完整通过。所有 Run 保留，INITIAL❌→FULL REVERIFY✅可取后者，INITIAL❌→PARTIAL ✅仍取 ❌，INITIAL✅→FULL/PARTIAL ❌均取 ❌；无效新 Run 只记缺口，不能任意挑选旧结论。
-- **REVERIFY 身份**：`reverify_of` 指向原 Run；每条新 Run-Case 必须与原 Run 中同 Case 明细的 AC/Cell 一致，原 Run 可含其他 Case，复验可选子集但不得改变身份。跨轮原 Run 只作身份索引，当前判定和 credit 只来自本轮有效 Run。
+- **Case 状态表**：`Case-ID | currentRun-ID/N/A | current verdict | proof/解除条件`。✅/❌/PARTIAL/⏸️ 必须有实际 Run-Case 和对应主证（跨轮未复现的复验例外：新轮当前判定记 ❌，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，本轮 `retest_outcome=NO_REPRO` 的复测 Run 是本轮实测依据，旧轮证据只经台账 RR 条目引用归格、不计本轮执行覆盖分子；引用旧轮 ✅/❌ 结论而不在本轮执行才是跨轮拼接）；⏭️ 可以无产品执行 Run但须有存在性/通道证据；BLOCKED 可以 Run=N/A，以归因证明和解除条件闭合，DEFERRED/OMITTED 不得被迫伪造执行 Run。
+- **当前有效 Run 与部分复验**：同一冻结 Case、同环境和判据哈希下，以本轮 observed_at 最新且映射/主证要件完整的 **FULL 有效 Run-Case** 作为当前基线（`retest_outcome` 为 `NO_REPRO`/`INVALID` 的复测 Run 不参与基线选择）；用于整体替换基线的复验必须覆盖该 Case 全部计划断言。较晚 PARTIAL Run-Case 只补充或降级当前断言，部分 ✅不得把旧 ❌整体翻绿，但任何有效部分 ❌必须覆盖旧 ✅并阻止对应 Case/AC ✅，其他 PARTIAL/⏸️/BLOCKED 也按优先级进入报告。Case 状态指针保留最新完整基线 Run，后续部分 Run-Case 和断言明细全部入台账；无完整基线时部分 ✅只能形成 PARTIAL，不得伪装完整通过。所有 Run 保留，INITIAL❌→FULL REVERIFY✅可取后者，INITIAL❌→PARTIAL ✅仍取 ❌，INITIAL✅→FULL/PARTIAL ❌均取 ❌；无效新 Run 只记缺口，不能任意挑选旧结论。
+- **REVERIFY 身份**：`reverify_of` 指向原 Run；每条新 Run-Case 必须与原 Run 中同 Case 明细的 AC/Cell 一致，原 Run 可含其他 Case，复验可选子集但不得改变身份。跨轮原 Run 只作身份索引，当前判定和 credit 只来自本轮有效 Run（跨轮未复现的复验例外：新轮当前判定记 ❌，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，本轮 `retest_outcome=NO_REPRO` 的复测 Run 是本轮实测依据，旧轮证据只经台账 RR 条目引用归格、不计本轮执行覆盖分子；引用旧轮 ✅/❌ 结论而不在本轮执行才是跨轮拼接）。
 - **证据与次关联**：证据可复用，但每次复用须映射到相同事实支持的断言；多条件同时命中时，次 AC 只有在结果能区分其独立贡献或另有独立可观察断言时才可挂接，若结果已能由主条件完全解释，只归主因，不得叠加次规则 credit。改 S-ID、报告目录或文件名均不改变 Case 身份。
 - **引用决定证据分类**：凡被计划 Run-Case、Case 状态、AC 判定、报告主证表或覆盖分子引用的证据，均为计划关联证据，必须完整归格；事后改标 `UNMAPPED_OBSERVATION` 或撤销声明不能豁免。只有 run_kind=EXPLORATORY、Case/AC/Cell=N/A 且无任何计划引用的观察，才是合法 UNMAPPED_OBSERVATION；非 EXPLORATORY 且完全无计划引用的普通附件记 UNREFERENCED_ARTIFACT，也不得提供 credit，但同样不机械改变三态。任何附件一旦被计划引用即自动重归待归格证据，映射不全为孤儿、零 credit，充作主证则 INTERIM。
 - **阻塞与探索**：已点名的复杂/高风险分支必须有 Cell/AC/Case 或合法 EXCLUDED 依据；BLOCKED 挂在具体 Case，保留归因、解除条件和残余风险。探索发现属于当前范围且确认需要新增覆盖时，转生成侧评审并列探索转化债务，未转化前不得宣称该域覆盖完整；候选未选项不冒充 OMITTED。
@@ -113,7 +113,7 @@ Case 先聚合自身全部计划断言，AC 再聚合所有以它为**主或次 
 | 无上述，任一 ⏭️ | ⏭️ | 可闭合并可按原三态 FINAL，但不计执行覆盖，不宣称领域验证完整 |
 | 全部相关计划断言均 ✅ | ✅ | 只有这一情形允许 AC ✅；次断言失败或未闭合不得豁免 |
 
-报告三态同时检查**计划 AC 与计划 Case 两个集合**：任一 PARTIAL、OMITTED/BUDGET_EXHAUSTED、映射/主证要件缺口、未关闭 ❓/⚠️/🚫 治理事件或回测未更新当前判定、L1 动作被记 UNAUTHORIZED（执行偏离）或 L2 未请求即记、复测后未完成回写四件套或报告与当前判定表/台账不一致→INTERIM；未裁定 ⏸️ 要件缺失→INTERIM，要件齐→WITH-GAPS；任一合法外部 BLOCKED（UNAUTHORIZED 须附请求时间戳或明示禁止）→WITH-GAPS。❌/⏭️ 不单独阻止 FINAL，但任一 AC 或 Case 的残余 BLOCKED/⏸️ 都不能被另一层 ✅ 吞掉；FINAL 要求两层 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0且证据要件完整。基础未触率仍只按原 AC 公式计算。
+报告三态同时检查**计划 AC 与计划 Case 两个集合**：任一 PARTIAL、OMITTED/BUDGET_EXHAUSTED、轮次交付门禁任一项未过、映射/主证要件缺口、未关闭 ❓/⚠️/🚫 治理事件或回测未更新当前判定、L1 动作被记 UNAUTHORIZED（执行偏离）或 L2 未请求即记、复测后未完成回写四件套或报告与当前判定表/台账不一致→INTERIM；未裁定 ⏸️ 要件缺失→INTERIM，要件齐→WITH-GAPS；任一合法外部 BLOCKED（UNAUTHORIZED 须附请求时间戳或明示禁止）→WITH-GAPS。❌/⏭️ 不单独阻止 FINAL，但任一 AC 或 Case 的残余 BLOCKED/⏸️ 都不能被另一层 ✅ 吞掉；FINAL 要求两层 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0且证据要件完整。基础未触率仍只按原 AC 公式计算。
 
 ### 派生度量（不与基础三度量混用）
 
@@ -155,11 +155,13 @@ Case 先聚合自身全部计划断言，AC 再聚合所有以它为**主或次 
 
 报告头部必须含两值 `结论可用性=<CONCLUSION_USABLE|RETEST_REQUIRED>`，并附 12 图标计数：`✅/❌/◐/⏭️/⏸️/⛔/👀/❓/⚠️/🚫/📝/🔧`。按顺序取首个命中：
 
-1. 任一 `◐ PARTIAL`、活动 `👀 WAITING`、未关闭 `❓/⚠️/🚫`、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、`⛔` OMITTED/BUDGET_EXHAUSTED、复测后未重签或报告与当前判定表/台账不一致 → `RETEST_REQUIRED`，报告状态按既有规则为 INTERIM。
+1. 任一 `◐ PARTIAL`、活动 `👀 WAITING`、未关闭 `❓/⚠️/🚫`、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、`⛔` OMITTED/BUDGET_EXHAUSTED、复测后未重签或报告与当前判定表/台账不一致，或报告状态为 INTERIM（含仅因轮次交付门禁未过） → `RETEST_REQUIRED`，报告状态按既有规则为 INTERIM。
 2. 任一 `⏸️ HOLD_DECISION` 缺待定性/默认建议，或 `⛔` 缺六类归因 → `RETEST_REQUIRED`。
 3. 无上述缺口，且报告状态为 FINAL 或 FINAL-WITH-GAPS → `CONCLUSION_USABLE`。`❌` 有完整证据时仍为可用结论，不因为产品失败而要求回测。
 
-回测（REVERIFY）必须实时落地：判定同时刻新建 Run，`run_kind=REVERIFY`、`reverify_of` 指向原 Run，Run-Case 明细逐断言写入。Case 当前判定按最新完整 FULL 基线更新：新基线写 `supersedes_run_id`，旧基线标 `history_status: SUPERSEDED` 并写 `superseded_by_run_id`；较晚 PARTIAL 只补充或降级当前判定，不建立替代链。历史 Run、证据和旧判定只追加保留、不删除不改写，但只有 `CURRENT` 记录参与当前覆盖率、当前结论和三态判定。字段与判定链见 `icon-governance.md` §9。
+回测（REVERIFY）必须实时落地：判定同时刻新建 Run，`run_kind=REVERIFY`、`reverify_of` 指向原 Run，Run-Case 明细逐断言写入。Case 当前判定按最新完整 FULL 有效基线更新（`retest_outcome` 为 `NO_REPRO` 或 `INVALID` 的复测 Run 不参与基线选择）：新基线写 `supersedes_run_id`，旧基线标 `history_status: SUPERSEDED` 并写 `superseded_by_run_id`；较晚 PARTIAL 只补充或降级当前判定，不建立替代链。历史 Run、证据和旧判定只追加保留、不删除不改写，但只有 `CURRENT` 记录参与当前覆盖率、当前结论和三态判定。字段与判定链见 `icon-governance.md` §9。复测成立须过有效性前置（原复现记录可得且前置可重建、复测构建已记录、变更依据可得），「未复现」不建立替代链、不翻绿。
+
+报告头部同时含派生的 `轮次闭合状态=<UNCLOSED|GAPPED|COMPLETE>`（icon-governance §8.4）：INTERIM 或 RETEST_REQUIRED 为未闭合、FINAL-WITH-GAPS 为带缺口闭合、FINAL 为已闭合。该字段不新增报告状态，不参与任何覆盖度量的分子分母；未闭合不得标记完成。
 
 ## 4. 反 gaming 与禁用口径
 

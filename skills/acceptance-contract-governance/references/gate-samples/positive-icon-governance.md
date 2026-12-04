@@ -33,15 +33,18 @@
 ```text
 报告状态: FINAL-WITH-GAPS
 结论可用性: CONCLUSION_USABLE
+轮次门禁: 通过 10/未过 0
+轮次闭合状态: GAPPED
+输入: <task-book-ID>@<criteria-hash>
 ```
 
 ## 当前判定
 
-| AC-ID | Case-ID | current_run_id | current_verdict | observed_at | evidence_ref | attribution | retest_reason | supersedes_run_id | supplemental_run_ids | history_status |
-|---|---|---|---|---|---|---|---|---|---|---|
-| <AC-ID> | <Case-ID-A> | RUN-009 | PASS | 2026-01-02T00:00Z | E-009 | N/A | FIX_VERIFICATION | RUN-008 | N/A | CURRENT |
-| <AC-ID> | <Case-ID-B> | RUN-004 | GATE_BLOCKED | 2026-01-01T00:00Z | E-004 | UNAUTHORIZED | N/A | N/A | N/A | CURRENT |
-| <AC-ID> | <Case-ID-C> | RUN-006 | HOLD_DECISION | 2026-01-01T00:00Z | E-006 | N/A | DECISION_REQUIRED | N/A | N/A | CURRENT |
+| AC-ID | Case-ID | current_run_id | current_verdict | observed_at | evidence_ref | attribution | retest_reason | retest_outcome | supersedes_run_id | supplemental_run_ids | history_status |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| <AC-ID> | <Case-ID-A> | RUN-009 | PASS | 2026-01-02T00:00Z | E-009 | N/A | FIX_VERIFICATION | PASS | RUN-008 | N/A | CURRENT |
+| <AC-ID> | <Case-ID-B> | RUN-004 | GATE_BLOCKED | 2026-01-01T00:00Z | E-004 | UNAUTHORIZED | N/A | N/A | N/A | N/A | CURRENT |
+| <AC-ID> | <Case-ID-C> | RUN-006 | HOLD_DECISION | 2026-01-01T00:00Z | E-006 | N/A | DECISION_REQUIRED | STILL_FAIL | N/A | N/A | CURRENT |
 
 ## 历史 Run
 

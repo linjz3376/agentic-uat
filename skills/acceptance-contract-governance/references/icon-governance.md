@@ -240,11 +240,29 @@ OMITTED
 
 | 顺序 | 条件 | 结论可用性 |
 |---:|---|---|
-| 1 | 任一 `◐`、活动 `👀`、未关闭 `❓/⚠️/🚫`、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、`⛔` 归因为 OMITTED/BUDGET_EXHAUSTED、复测后未重签或报告与当前判定表/台账不一致 | `RETEST_REQUIRED`，报告状态为 INTERIM |
+| 1 | 任一 `◐`、活动 `👀`、未关闭 `❓/⚠️/🚫`、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、`⛔` 归因为 OMITTED/BUDGET_EXHAUSTED、复测后未重签或报告与当前判定表/台账不一致，或报告状态为 INTERIM（含仅因轮次交付门禁未过） | `RETEST_REQUIRED`，报告状态为 INTERIM |
 | 2 | 任一 `⏸️` 缺待定性/默认建议，或 `⛔` 缺六类归因 | `RETEST_REQUIRED` |
 | 3 | 无上述缺口，且报告状态为 FINAL 或 FINAL-WITH-GAPS | `CONCLUSION_USABLE` |
 
 `❌` 有完整证据时仍是可用结论，不因产品失败要求回测。`RETEST_REQUIRED` 泛指需要补证、裁定或回测之一，不等于必须重跑。头部同时附 12 图标计数：`✅/❌/◐/⏭️/⏸️/⛔/👀/❓/⚠️/🚫/📝/🔧`。
+
+### 8.4 轮次闭合状态口径
+
+报告头部必须写三值 `轮次闭合状态`，由报告状态与结论可用性派生，不得手工改写：
+
+```text
+轮次闭合状态=<UNCLOSED|GAPPED|COMPLETE>
+```
+
+| 报告状态 | 结论可用性 | 轮次闭合状态 | 含义 |
+|---|---|---|---|
+| INTERIM | RETEST_REQUIRED | `UNCLOSED` | 未闭合：运行状态可为 CLOSED，但不得标记完成、已验收或已交付完成 |
+| FINAL-WITH-GAPS | CONCLUSION_USABLE | `GAPPED` | 带缺口闭合：可独立验收，验收须同时对缺口清单作出接受或退回 |
+| FINAL | CONCLUSION_USABLE | `COMPLETE` | 已闭合：可独立验收 |
+| 未签发报告，或仅有聊天版保底（恒 INTERIM） | — | `UNCLOSED` | 无落盘报告即未闭合；聊天版只作临时结论 |
+| 其他组合（FINAL 系 + RETEST_REQUIRED、INTERIM + CONCLUSION_USABLE 等） | — | `UNCLOSED` | 按 §8.3 不应出现的非法组合；出现即报告失效并降 INTERIM |
+
+运行状态 `CLOSED` 是执行生命周期标记，不是闭合状态；`CLOSED` 与 `UNCLOSED` 可以并存。`UNCLOSED` 的对外表述统一为「已收口·未闭合」并列未闭合项与关闭事件；未闭合项只含阻止结论可用的项（PARTIAL、OMITTED/BUDGET_EXHAUSTED、证据缺口、门禁未过项），缺口清单与跨轮待办中的外部关闭类条目另列、不计入；`GAPPED` 附缺口清单，`COMPLETE` 写「无未闭合项」。头部同时写 `轮次门禁=通过 N/未过 M（未过项 ID）`（门禁十项见 SUA artifact-conventions §5.6），门禁、报告状态与闭合状态三者不一致=报告失效。本字段不新增报告状态，也不是图标；重签后必须重算。
 
 ## 9. 回测决策与当前判定
 
@@ -270,12 +288,13 @@ OMITTED
 current_judgment:
   ac_id: <AC-ID>
   case_id: <Case-ID>
-  current_run_id: <最新完整 FULL 基线 Run-ID；无完整基线时为最新 PARTIAL Run-ID>
+  current_run_id: <最新完整 FULL 有效基线 Run-ID；无完整基线时为最新 PARTIAL Run-ID>
   current_verdict: PASS | FAIL | PARTIAL | HOLD_DECISION | GATE_BLOCKED | SKIP_EVIDENCED | WAITING
   observed_at: <ISO-8601>
   evidence_ref: <Evidence-ID>
   attribution: <GATE_BLOCKED 时六类归因之一，否则 null>
   retest_reason: FIX_VERIFICATION | EVIDENCE_COMPLETION | REGRESSION | DECISION_REQUIRED | OTHER
+  retest_outcome: PASS | STILL_FAIL | PARTIAL | NO_REPRO | INVALID | null（非复测 Run 为 null）
   supersedes_run_id: <被替代的上一基线 Run-ID | null>
   supplemental_run_ids: [<较晚 PARTIAL Run-ID，只补充或降级当前判定>]
   history_status: CURRENT
@@ -283,14 +302,17 @@ current_judgment:
 
 规则：
 
-- `current_run_id` 必须是最新完整 FULL 基线 Run；无完整基线时才是最新 PARTIAL Run；
+- `current_run_id` 必须是最新完整 FULL 有效基线 Run（`retest_outcome` 为 `NO_REPRO`/`INVALID` 的复测 Run 不参与基线选择）；无完整基线时才是最新 PARTIAL Run；
 - `current_verdict` 必须来自该 Run 的实际判定，并按既有规则被较晚 PARTIAL 补充或降级（部分 ✅不整体翻绿，部分 ❌必须覆盖旧 ✅）；
 - 只有新的完整 FULL Run 取代旧基线时才写 `supersedes_run_id`；较晚 PARTIAL 只进 `supplemental_run_ids`，不建立替代关系；
 - 被 `supersedes_run_id` 指向的旧基线 Run 标 `history_status: SUPERSEDED` 并写 `superseded_by_run_id`，不得删除、覆盖或改写其 Run、证据与判定；
 - 每个 AC/Case 同时只能有一条 `history_status: CURRENT` 记录；
+- 复测 Run 必须登记 `retest_outcome`；`NO_REPRO`（同构建且无变更依据而结果为预期）与 `INVALID`（复测有效性前置不成立：原记录不可得、前置不可重建或复测构建未记录）的 Run 不参与基线选择、不写 `current_run_id`、不建立替代链、不落 `supplemental_run_ids`，当前判定保持原基线；只有复测有效性成立且 `retest_outcome` 不属于上述两值的完整 FULL Run（下称有效 Run）才成为新基线。未登记 `retest_outcome` 的复测 Run 不得作为基线。`retest_outcome` 的 PARTIAL 指结论「部分通过」，与 Run 的 assertionCoverage=PARTIAL（断言覆盖不全）是两个轴；非修复验证的复测（补证、回归、解除后复验）同样按观察结果登记 PASS/STILL_FAIL/INVALID。跨轮未复现时，新轮当前判定的 `current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引（跨轮未复现的复验例外：新轮当前判定记 ❌，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，本轮 `retest_outcome=NO_REPRO` 的复测 Run 是本轮实测依据，旧轮证据只经台账 RR 条目引用归格、不计本轮执行覆盖分子；引用旧轮 ✅/❌ 结论而不在本轮执行才是跨轮拼接）；
+- 「唯一 CURRENT」与下一条的读取规则在本轮报告根内成立：跨轮复验在新轮建立自己的当前判定，旧轮记录保留为身份索引、不回改；
 - 报告只读取 `history_status: CURRENT` 的记录；历史 report 只作审计/索引，不参与当前覆盖率、当前结论或三态判定；
-- 回测 Run 未写 `supersedes_run_id`，或当前判定缺 `current_run_id`/证据，视为回测闭环未完成，按映射/证据要件缺失进入 INTERIM。
+- 回测 Run 未写 `supersedes_run_id`，或当前判定缺 `current_run_id`/证据，视为回测闭环未完成，按映射/证据要件缺失进入 INTERIM（`retest_outcome` 为 `NO_REPRO` 或 `INVALID` 的 Run 不成为基线，不适用本条）。
 - 复测回写四件套必须同回合完成：当前判定、复现记录复测段、台账状态、报告重签头（`重签=时间｜覆盖 Run｜变化`）；报告逐 AC 状态 == 当前判定表 == 台账状态。复测后未重签或任一不一致=报告失效，结论可用性为 RETEST_REQUIRED。
+- ❌ 的修复验证复测成立须过有效性前置（原复现记录可得且前置可重建、复测构建已记录、变更依据可得；⛔ 解除后复验与 ◐ 补证不适用本前置）；「未复现」与前置不可重建不建立替代链、不翻绿。重签重算头部（报告状态、结论可用性、图标计数、轮次门禁、轮次闭合状态）；一致性闸（报告逐 AC 状态 == 当前判定表 == 台账状态）按本轮报告根内、以本轮签发时刻的台账状态核对。重签只在同一状态族内原地更新；跨状态族按重新签发处理（新状态族文件名，旧版本移入 appendix 并留指针）；重签只发生在本轮收口前，已收口轮次的报告根冻结。头部与条目状态不一致=报告失效。
 
 ### 9.3 历史 Run 表
 
@@ -335,6 +357,7 @@ owner: string | null
 due_or_trigger: string | null
 evidence_ref: string | null
 attribution: UNREACHABLE | UNAUTHORIZED | OBSERVABILITY_BLOCKED | DEFERRED | BUDGET_EXHAUSTED | OMITTED | null
+retest_outcome: PASS | STILL_FAIL | PARTIAL | NO_REPRO | INVALID | null（复测 Run 必填，其余为 null）
 closure: N/A | <已澄清/已修订/已移出范围 + 日期>
 governance_flags:
   - NEEDS_CLARIFICATION
@@ -342,6 +365,7 @@ governance_flags:
   - PROHIBITED
   - NOTE
   - TECH_OBS
+report_header: 报告状态 | 结论可用性 | 轮次闭合状态 | 轮次门禁（报告级字段，不进 AC/Case 状态列）
 ```
 
 规则：
@@ -352,6 +376,7 @@ governance_flags:
 - 治理标记不落 `current_verdict`：受其影响的 AC 按 `HOLD_DECISION`（已实测、标准冲突或不清）或 `GATE_BLOCKED`（未能执行；`🚫` 对应归因 UNAUTHORIZED）落当前判定，标记本身进 `governance_flags` 与 12 图标计数。
 - `intervention` 在任务书登记表只用 none/continue/clarify/revise/authorize/unblock/tech-followup；decide/watch 仅报告层。
 - `GATE_BLOCKED` 必须有 `attribution`；执行层 Run/Case verdict 允许写作 `BLOCKED=<归因>`，两者同码。
+- 复测 Run 必须有 `retest_outcome`；`NO_REPRO` 与 `INVALID` 不得成为基线。
 - `SKIP_EVIDENCED` 必须有 `evidence_ref`。
 - `HOLD_DECISION` 必须有 `owner` 和 `due_or_trigger`。
 - `NEEDS_CLARIFICATION` / `REVISION_REQUIRED` / `PROHIBITED` 未关闭时，报告不得为 FINAL 系。
@@ -380,10 +405,14 @@ governance_flags:
 - 启动指令或红线明示禁止的 L2 动作记 `⛔` 并附原文（可 WITH-GAPS）；`🚫` 只用于任务书含恒定禁止项或执行中发现越权，二者不混用。
 - 当前判定必须有 `current_run_id` 和证据。
 - 旧基线 Run 必须标记 `SUPERSEDED`，不得被当前报告读取；每个 AC/Case 只有一条 `CURRENT`。
-- 回测 Run 必须写 `supersedes_run_id`。
+- **回测 Run 必须写 `supersedes_run_id`**（有效复测 Run：`retest_outcome` 不属于 `NO_REPRO`/`INVALID`；较晚 PARTIAL 复测 Run 与未复现复测不适用）。
 - 报告必须由当前判定生成，不得手工拼接历史结论。
 - 有复测时头部必须有重签头；逐 AC 状态 == 当前判定表 == 台账状态。
+- `NO_REPRO` 或 `INVALID` 的复测 Run 被用作 `current_run_id`、建立替代链或落 `supplemental_run_ids`=报告失效。
+- 一致性闸与唯一 CURRENT 按本轮报告根内核对，不得拿旧轮冻结报告与新轮台账相比；旧轮记录只作身份索引。
+- 重签未重算头部、跨状态族重签仍沿用旧文件名、或对已收口轮次重签=报告失效。
 - 头部必须有 `结论可用性`，且与条目状态一致（INTERIM 不得标 CONCLUSION_USABLE）。
+- 头部必须有 `轮次闭合状态` 与 `轮次门禁`，闭合状态与报告状态、结论可用性按 §8.4 一致；`UNCLOSED` 不得在任何对外表述中标记为完成。
 
 ## 12. 示例
 
@@ -424,6 +453,7 @@ current_judgment:
   evidence_ref: E-009
   attribution: null
   retest_reason: FIX_VERIFICATION
+  retest_outcome: PASS
   supersedes_run_id: RUN-008
   supplemental_run_ids: []
   history_status: CURRENT
@@ -472,8 +502,9 @@ history_run:
 
 执行就绪六值：READY_TO_EXECUTE / PARTIAL_READY / NEEDS_CLARIFICATION / REVISION_REQUIRED / PROHIBITED / GATE_BLOCKED
 结论可用性两值：CONCLUSION_USABLE / RETEST_REQUIRED
+轮次闭合状态三值：UNCLOSED / GAPPED / COMPLETE（未闭合不得标记完成）
 
 ❓ 要澄清，⚠️ 要修订，🚫 不得做，⛔ 要解锁，
 ⏸️ 要裁定，👀 要收判，◐ 要补证，⏭️ 只核证据。
-回测：当前判定实时覆盖，旧基线标 SUPERSEDED，不删除、不参与当前判定。
+回测：当前判定实时覆盖，旧基线标 SUPERSEDED，不删除、不参与当前判定；NO_REPRO/INVALID 的复测 Run 不成基线。
 ```

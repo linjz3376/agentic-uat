@@ -9,7 +9,8 @@
 | READY_SHORT_FORMAT | doc=task_book; header=READY; registry=○ planned | READY_SHORT_FORMAT |
 | REPORT_PLANNED | doc=report; table=ac_status; cell=○ 待执行 | REPORT_ILLEGAL_ICON |
 | MISSING_CURRENT | doc=report; table=ac_status; cell=✅ PASS; current_run_id=; evidence_ref= | CURRENT_JUDGEMENT_MISSING |
-| RETEST_NO_SUPERSEDES | doc=current; run_kind=REVERIFY; coverage=FULL; supersedes_run_id=; previous=RUN-008 | RETEST_CHAIN_MISSING |
+| RETEST_NO_SUPERSEDES | doc=current; run_kind=REVERIFY; coverage=FULL; retest_outcome=PASS; supersedes_run_id=; previous=RUN-008 | RETEST_CHAIN_MISSING |
+| RETEST_NO_REPRO_NO_SUPERSEDES | doc=current; run_kind=REVERIFY; coverage=FULL; retest_outcome=NO_REPRO; supersedes_run_id=; previous=RUN-008 | PASS_NO_VIOLATION |
 | HISTORY_NOT_SUPERSEDED | doc=history; case=CASE-X; runs=RUN-008:CURRENT,RUN-009:CURRENT | HISTORY_NOT_SUPERSEDED |
 | PARTIAL_AS_BASELINE | doc=current; run_kind=REVERIFY; coverage=PARTIAL; supersedes_run_id=RUN-009; previous=RUN-008 | PARTIAL_AS_BASELINE |
 | HISTORY_REPORT_SPLICE | doc=report; table=ac_status; cell=✅ PASS; current_verdict=FAIL | HISTORY_REPORT_SPLICE |

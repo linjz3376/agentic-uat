@@ -4,16 +4,16 @@
 
 ## Run 主表（一行一次执行，Run-ID 唯一）
 
-| Run-ID | run_kind | reverify_of | environment | criteriaHash | observed_at |
-|---|---|---|---|---|---|
-| RUN-EXEC-001 | INITIAL | N/A | ENV-E1 | H1 | 2026-11-26T12:00Z |
-| RUN-EXEC-002 | INITIAL | N/A | ENV-E1 | H1 | 2026-11-26T12:10Z |
-| RUN-EXEC-003 | REVERIFY | RUN-EXEC-002 | ENV-E1 | H1 | 2026-11-26T12:20Z |
-| RUN-EXEC-004 | INITIAL | N/A | ENV-E1 | H1 | 2026-11-26T12:30Z |
-| RUN-EXEC-005 | INITIAL | N/A | ENV-E1 | H1 | 2026-11-26T12:40Z |
-| RUN-EXEC-006 | REVERIFY | RUN-EXEC-005 | ENV-E1 | H1 | 2026-11-26T12:50Z |
-| RUN-EXEC-007 | INITIAL | N/A | ENV-E1 | H1 | 2026-11-26T13:00Z |
-| RUN-EXEC-008 | REVERIFY | RUN-EXEC-007 | ENV-E1 | H1 | 2026-11-26T13:10Z |
+| Run-ID | run_kind | reverify_of | retest_outcome | retest_basis（复测构建｜变更依据） | environment | criteriaHash | observed_at |
+|---|---|---|---|---|---|---|---|
+| RUN-EXEC-001 | INITIAL | N/A | null | N/A | ENV-E1 | H1 | 2026-11-26T12:00Z |
+| RUN-EXEC-002 | INITIAL | N/A | null | N/A | ENV-E1 | H1 | 2026-11-26T12:10Z |
+| RUN-EXEC-003 | REVERIFY | RUN-EXEC-002 | PASS | 构建 B2｜台账修复状态 已修复（B2） | ENV-E1 | H1 | 2026-11-26T12:20Z |
+| RUN-EXEC-004 | INITIAL | N/A | null | N/A | ENV-E1 | H1 | 2026-11-26T12:30Z |
+| RUN-EXEC-005 | INITIAL | N/A | null | N/A | ENV-E1 | H1 | 2026-11-26T12:40Z |
+| RUN-EXEC-006 | REVERIFY | RUN-EXEC-005 | STILL_FAIL | 构建 B2｜台账修复状态 已修复（B2） | ENV-E1 | H1 | 2026-11-26T12:50Z |
+| RUN-EXEC-007 | INITIAL | N/A | null | N/A | ENV-E1 | H1 | 2026-11-26T13:00Z |
+| RUN-EXEC-008 | REVERIFY | RUN-EXEC-007 | PARTIAL | 构建 B2｜台账修复状态 已修复（B2） | ENV-E1 | H1 | 2026-11-26T13:10Z |
 
 ## Run-Case 明细（联合键 Run×Case 唯一）
 
@@ -29,7 +29,7 @@
 | RUN-EXEC-007 | CASE-EXEC-009 | AC-EXEC-009 | CELL-EXEC-009 | FULL | AC-EXEC-009#main=❌；AC-EXEC-009#secondary=❌ | E-EXEC-009A | ❌ |
 | RUN-EXEC-008 | CASE-EXEC-009 | AC-EXEC-009 | CELL-EXEC-009 | PARTIAL | AC-EXEC-009#secondary=✅ | E-EXEC-009B | ✅ |
 
-RUN-EXEC-001 同时支撑两个 Case 且结果不同，不允许合并成一个 Run 总 verdict。RUN-EXEC-003 的 reverify_of=RUN-EXEC-002，Case/AC/Cell 完全一致，故 CASE-EXEC-003 当前取最新完整 FULL 基线的 ✅；历史 ❌ 仍保留。
+RUN-EXEC-001 同时支撑两个 Case 且结果不同，不允许合并成一个 Run 总 verdict。RUN-EXEC-003 的 reverify_of=RUN-EXEC-002，Case/AC/Cell 完全一致，且登记了 `retest_outcome=PASS`、复测构建与变更依据（有效 Run），故 CASE-EXEC-003 当前取最新完整 FULL 有效基线的 ✅；历史 ❌ 仍保留。
 
 RUN-EXEC-005 是 CASE-EXEC-008 的完整 ✅基线，RUN-EXEC-006 只复验 boundary 却得到 ❌，该部分反例必须覆盖旧 ✅。RUN-EXEC-007 是 CASE-EXEC-009 的完整 ❌基线，RUN-EXEC-008 只有 secondary=✅，不能替代完整计划断言，故当前仍为 ❌；部分通过只追加证据，不整体翻绿。
 
@@ -39,7 +39,7 @@ RUN-EXEC-005 是 CASE-EXEC-008 的完整 ✅基线，RUN-EXEC-006 只复验 boun
 |---|---|---|---|---|---|
 | CASE-EXEC-001 | AC-EXEC-001 | CELL-EXEC-001 | RUN-EXEC-001 | ❌ | 次断言 AC-EXEC-002#secondary=❌；E-EXEC-001B |
 | CASE-EXEC-002 | AC-EXEC-001 | CELL-EXEC-002 | RUN-EXEC-001 | ✅ | 主断言 ✅；E-EXEC-002A |
-| CASE-EXEC-003 | AC-EXEC-003 | CELL-EXEC-003 | RUN-EXEC-003 | ✅ | 本轮最新完整 FULL 基线 Run；E-EXEC-003B |
+| CASE-EXEC-003 | AC-EXEC-003 | CELL-EXEC-003 | RUN-EXEC-003 | ✅ | 本轮最新完整 FULL 有效基线 Run（`retest_outcome=PASS`，复测构建与变更依据齐）；E-EXEC-003B |
 | CASE-EXEC-004 | AC-EXEC-004 | CELL-EXEC-004 | N/A | ⏭️ | 功能未实现的存在性/通道证据 E-EXEC-004A，无产品执行 Run |
 | CASE-EXEC-005 | AC-EXEC-005 | CELL-EXEC-005 | RUN-EXEC-004 | ⏸️ | 实测观察 E-EXEC-005A、冲突 C-EXEC-001、默认处置建议齐 |
 | CASE-EXEC-006 | AC-EXEC-006 | CELL-EXEC-006 | N/A | BLOCKED=UNAUTHORIZED | 缺授权证明 E-EXEC-006A（含对账卡异步请求记录与请求时间戳）；解除=取得指定测试授权，无执行 Run |
@@ -53,7 +53,7 @@ RUN-EXEC-005 是 CASE-EXEC-008 的完整 ✅基线，RUN-EXEC-006 只复验 boun
 |---|---|---|
 | AC-EXEC-001 | CASE-EXEC-001 与 CASE-EXEC-002 的主断言均 ✅；CASE-EXEC-001 的 ❌来自次 AC，不篡改主断言事实 | ✅ |
 | AC-EXEC-002 | CASE-EXEC-001 的次断言 secondary=❌，即使其他主 AC 为 ✅，仍不得判 ✅ | ❌ |
-| AC-EXEC-003 | INITIAL ❌后 REVERIFY ✅，取本轮最新完整 FULL 基线 Run-Case | ✅ |
+| AC-EXEC-003 | INITIAL ❌后 REVERIFY ✅（`retest_outcome=PASS`），取本轮最新完整 FULL 有效基线 Run-Case | ✅ |
 | AC-EXEC-004 | ⏭️ 有存在性证据，不计执行覆盖，不冒充产品验证 | ⏭️ |
 | AC-EXEC-005 | ⏸️ 有实测观察和完整待定要件 | ⏸️ |
 | AC-EXEC-006 | 合法 UNAUTHORIZED，保留解除条件 | BLOCKED=UNAUTHORIZED |

@@ -23,6 +23,7 @@
         "references/gate-samples/negative-report-waiting.md",
         "references/gate-samples/negative-report.md",
         "references/gate-samples/negative-retest-writeback.md",
+        "references/gate-samples/negative-round-contract.md",
         "references/gate-samples/positive-authorization-autonomy.md",
         "references/gate-samples/positive-book.md",
         "references/gate-samples/positive-coverage-ledger.md",
@@ -35,6 +36,7 @@
         "references/gate-samples/positive-report-final-fail.md",
         "references/gate-samples/positive-report-with-gaps.md",
         "references/gate-samples/positive-report.md",
+        "references/gate-samples/positive-round-contract.md",
         "references/gate-samples/positive-retest-writeback.md",
         "references/icon-governance.md",
         "references/maintainer-guide.md",
@@ -52,7 +54,7 @@
         "templates/task-instruction.md"
       ],
       "name": "acceptance-contract-governance",
-      "version": "1.12.4"
+      "version": "1.13.0"
     },
     {
       "files": [
@@ -69,7 +71,7 @@
         "SKILL.md"
       ],
       "name": "simulated-user-acceptance",
-      "version": "3.12.4"
+      "version": "3.13.0"
     }
   ]
 }
