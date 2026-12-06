@@ -13,7 +13,16 @@
 - 授权：三层——L1 任务书自带授权=只读导航、指定测试对象写入（前缀内）与报告根写入、清场本轮对象，启动即生效先干后记；L2 专项确认=优雅重启（具名对象+窗口+在途检查+恢复方式），不确认不执行；L3 恒定禁止=secrets 明文（仅提供方受控注入）、裸杀、共享删除；开局先出授权对账卡。
 - 阻塞：按 ACTION/AC/SCENARIO/DOMAIN/GLOBAL 取最小范围；凭据失效只移动相关 AC 至 BLOCKED，独立 READY 继续。
 - 有限归因：两次无进展后换层、换路径并达到单项预算，且有原始错误/时间戳/步骤记录，可判 UNREACHABLE；观测失败有原始错误或结构化尝试记录，可判 OBSERVABILITY_BLOCKED。
-- 预算：全局耗尽先把剩余 READY/WAITING 逐项转 BUDGET_EXHAUSTED，确认 READY=0、WAITING=0，再出 INTERIM 并 CLOSED。
+- 预算：成本护栏不是停止令，到达阈值只记检查点并继续；仅真实成本上限耗尽才把剩余 READY/WAITING 逐项转 BUDGET_EXHAUSTED（附消耗记录），确认 READY=0、WAITING=0，再出 INTERIM 并 CLOSED。
+- 批次表（默认一场景一批）：
+
+| 批次 ID | 场景 | 范围（S/AC/Case） | 进入条件 | 退出条件 | 判定点与产物 |
+|---|---|---|---|---|---|
+| B-01 | S1 归档 | S1；AC-DEMO-001；CASE-001 | 待发清单可达、授权对账卡已出 | AC/Case 终态或归因、判定入表、证据归格、cleanup_debt 更新、B-02 next_action 已写 | evidence/AC-DEMO-001/；execution-log#batch |
+| B-02 | S2 回调核对 | S2；AC-DEMO-002；CASE-002 | B-01 已退出 | 同上，并写下一批 next_action | evidence/AC-DEMO-002/；execution-log#batch |
+
+- driver：`type=external_trigger`；`resume_prompt=轮次 <ID>｜报告根 <path>｜execution-log <path>/execution-log.md｜读断点后继续，不重新规划、不重复授权、不重跑已判定项`；`cadence=每 30 分钟或上一回合结束事件`；`owner=宿主调度`；`fallback=PAUSED_AT_TURN 并报已暂停·未闭合`；PREFLIGHT 已创建并验证触发器（triggerId、下次触发时间、验证证据），失败即改 self_loop。
+- 持续推进：仍有 READY 批次且剩余项不全是系统事件 WAITING 时不得结束回合；回合只允许五种结束——「全部批次退出 / 仅剩系统事件 WAITING / 硬停止（L3 或通道不可用须全部剩余项受影响）/ 宿主强制中断 / driver 已物化并验证且下一回合触发已登记的调度续跑」，其余记 `EARLY_EXIT` 并降 INTERIM，未补救前不得 CLOSED。本样例按第 ⑤ 种结束回合：触发器已物化、下一回合触发已登记、七项字段齐，属合法调度续跑。
 - 迟发依赖：记录影响与解除条件，聚合通知，不打回整书。
 - Final-Report-Gate：FINAL、FINAL-WITH-GAPS、INTERIM 分支分别核验；格式失败仍签保底报告。
 - 状态反例：自主全 ✅ 且 READY=WAITING=0、无 ⏸️/BLOCKED/控件缺口→FINAL；任一 MACHINE PARTIAL→INTERIM；⏸️ 缺待定性/默认建议→INTERIM。
@@ -47,3 +56,5 @@
 | ART-REPORT-001 | §9 指定报告与 execution-log | 生成报告、日志与全义务对账表 | 已生成并可反查 | 指定产物齐 | final-report.md；execution-log#obligations | ✅ |
 | DONE-CRITERIA-001 | §5 完成准则 | 对账、三态判定、待办与收口回执 | 已逐项登记 | GAPPED，缺口 1 项；无未登记执行偏差 | execution-log#closure | ✅ |
 | CLEAN-001 | §2.5 清场义务 | 清理本轮测试票据并回读 | 测试票据已清理 | 无本轮残留 | cleanup-list.md#CLEAN-001 | ✅ |
+| BATCH-001 | §0.4 批次表 | B-01 退出后进入 B-02 | 前批终态/归因、判定入表、证据归格、cleanup_debt 更新后进入 B-02 | 批次串行，无等待操作者 | execution-log#batch | ✅ |
+| DRIVER-001 | §0.4 driver 行 | 按 external_trigger 续跑 | 每回合写七项 batch/state/next_action/resume/remaining_obligations/evidence_landed/cleanup_debt，触发器物化并验证后读断点续跑 | 无「请说继续」依赖，无 EARLY_EXIT | execution-log#driver | ✅ |

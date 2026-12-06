@@ -17,7 +17,7 @@
 |---|---|---|---|
 | 7 | 真实旅程完整 | 至少一条真实 persona 产品旅程；动机/起点/连续基本流/交接/最终结果齐；AC 挂靠与场景完成分开；禁止域批吞并全部 AC；异常恢复成对 | 只闭合矩阵；G-DOM 关联全部 AC；只有控件清单没有业务目标 |
 | 8 | 人类界面主证 | GUI 有截图/DOM，TUI/CLI 有终端读屏/输出，人类 API 有调用方可见响应+最终业务结果；对话框双路径；MACHINE 有真机器契约；DOC 独立审计 | 用内部 API 判人类界面；只验确认；DOC 冒充产品验证；事后补证 |
-| 9 | 所选执行模式冻结 | SINGLE_WRITER 默认含共享状态机/逻辑四态/长窗收判/超时/最小断点；PARALLEL_UNATTENDED 仅实际并行/接管时内联租约/CAS/fencing/分片归并；静态出处不作运行依赖 | SINGLE_WRITER 携带 CAS/fencing；PARALLEL_UNATTENDED 缺恢复；动态追随外部版本 |
+| 9 | 所选执行模式冻结 | SINGLE_WRITER 默认含共享状态机/逻辑四态/批次表/续跑 driver（含 resume_prompt 要件）/每回合七项收尾字段/持续推进义务与五种回合结束许可/长窗收判/超时/最小断点；PARALLEL_UNATTENDED 仅实际并行/接管时内联租约/CAS/fencing/分片归并；静态出处不作运行依赖 | SINGLE_WRITER 携带 CAS/fencing；PARALLEL_UNATTENDED 缺恢复；动态追随外部版本；缺批次表或 driver |
 | 10 | 组合覆盖可归格 | 按需展开 Cell/Case；Run 主表+Run-Case 明细粒度唯一，必需格全有 Case，复验复用 Case并以最新完整 Run 作基线，部分 ❌不得被旧 ✅吞没，AC 聚合主/次断言，计划引用证据归格 | 以 AC/场景/REVERIFY 数代替组合覆盖；孤儿证据计分；场景重排改 Case；Pairwise 冒充穷尽 |
 | 11 | 图标与当前判定可执行 | 任务书 AC 状态列只用 8 个预执行图标并写六值 `执行就绪`；报告只用 12 个执行后图标并写 `结论可用性` 与派生的 `轮次闭合状态`；当前判定来自最新完整基线 Run，回测写 `supersedes_run_id`，旧基线标 `SUPERSEDED`，报告只读 CURRENT | 任务书状态列出现 ⏸️/✅/❌/◐/👀；报告保留 ○；回测只追加历史不更新当前判定；用历史报告拼接当前结论 |
 

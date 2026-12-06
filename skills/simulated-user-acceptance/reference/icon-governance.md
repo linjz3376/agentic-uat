@@ -230,6 +230,8 @@ OMITTED
 
 `📝` 和 `🔧` 只是备注/技术观察，不构成测试结论。
 
+`PAUSED_AT_TURN` 是运行状态检查点（宿主强制中断或 driver 不可用），不是图标、不是终态；出现时三态只能 INTERIM、轮次闭合状态 UNCLOSED，**活动状态不得 CLOSED**，对外写「已暂停·未闭合」。见 artifact-conventions §6.5。
+
 ### 8.3 结论可用性口径
 
 报告头部必须写两值 `结论可用性`，按顺序取首个命中：
@@ -240,7 +242,7 @@ OMITTED
 
 | 顺序 | 条件 | 结论可用性 |
 |---:|---|---|
-| 1 | 任一 `◐`、活动 `👀`、未关闭 `❓/⚠️/🚫`、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、`⛔` 归因为 OMITTED/BUDGET_EXHAUSTED、复测后未重签或报告与当前判定表/台账不一致，或报告状态为 INTERIM（含仅因轮次交付门禁未过） | `RETEST_REQUIRED`，报告状态为 INTERIM |
+| 1 | 任一 `◐`、活动 `👀`、`PAUSED_AT_TURN` 待续、未关闭 `❓/⚠️/🚫`、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、`⛔` 归因为 OMITTED/BUDGET_EXHAUSTED、复测后未重签或报告与当前判定表/台账不一致，或报告状态为 INTERIM（含仅因轮次交付门禁未过） | `RETEST_REQUIRED`，报告状态为 INTERIM |
 | 2 | 任一 `⏸️` 缺待定性/默认建议，或 `⛔` 缺六类归因 | `RETEST_REQUIRED` |
 | 3 | 无上述缺口，且报告状态为 FINAL 或 FINAL-WITH-GAPS | `CONCLUSION_USABLE` |
 
@@ -262,7 +264,7 @@ OMITTED
 | 未签发报告，或仅有聊天版保底（恒 INTERIM） | — | `UNCLOSED` | 无落盘报告即未闭合；聊天版只作临时结论 |
 | 其他组合（FINAL 系 + RETEST_REQUIRED、INTERIM + CONCLUSION_USABLE 等） | — | `UNCLOSED` | 按 §8.3 不应出现的非法组合；出现即报告失效并降 INTERIM |
 
-运行状态 `CLOSED` 是执行生命周期标记，不是闭合状态；`CLOSED` 与 `UNCLOSED` 可以并存。`UNCLOSED` 的对外表述统一为「已收口·未闭合」并列未闭合项与关闭事件；未闭合项只含阻止结论可用的项（PARTIAL、OMITTED/BUDGET_EXHAUSTED、证据缺口、门禁未过项），缺口清单与跨轮待办中的外部关闭类条目另列、不计入；`GAPPED` 附缺口清单，`COMPLETE` 写「无未闭合项」。头部同时写 `轮次门禁=通过 N/未过 M（未过项 ID）`（门禁十项见 SUA artifact-conventions §5.6），门禁、报告状态与闭合状态三者不一致=报告失效。本字段不新增报告状态，也不是图标；重签后必须重算。
+运行状态 `CLOSED` 是执行生命周期标记，不是闭合状态；`CLOSED` 与 `UNCLOSED` 可以并存，但活动 `PAUSED_AT_TURN` 不得 CLOSED。`UNCLOSED` 的对外表述统一为「已收口·未闭合」并列未闭合项与关闭事件，活动 `PAUSED_AT_TURN` 例外，只写「已暂停·未闭合」；未闭合项只含阻止结论可用的项（PARTIAL、OMITTED/BUDGET_EXHAUSTED、证据缺口、门禁未过项），缺口清单与跨轮待办中的外部关闭类条目另列、不计入；`GAPPED` 附缺口清单，`COMPLETE` 写「无未闭合项」。头部同时写 `轮次门禁=通过 N/未过 M（未过项 ID）`（门禁十项见 SUA artifact-conventions §5.6），门禁、报告状态与闭合状态三者不一致=报告失效。本字段不新增报告状态，也不是图标；重签后必须重算。
 
 ## 9. 回测决策与当前判定
 

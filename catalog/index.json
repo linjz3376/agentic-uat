@@ -54,7 +54,7 @@
         "templates/task-instruction.md"
       ],
       "name": "acceptance-contract-governance",
-      "version": "1.13.1"
+      "version": "1.13.2"
     },
     {
       "files": [
@@ -71,7 +71,7 @@
         "SKILL.md"
       ],
       "name": "simulated-user-acceptance",
-      "version": "3.13.1"
+      "version": "3.13.2"
     }
   ]
 }
