@@ -65,4 +65,4 @@ RUN-EXEC-005 是 CASE-EXEC-008 的完整 ✅基线，RUN-EXEC-006 只复验 boun
 
 所有计划 AC/Case 均已终态或有归因 BLOCKED；无 PARTIAL、OMITTED、BUDGET_EXHAUSTED、孤儿主证或映射缺口。CASE-EXEC-006 为合法外部 BLOCKED，CASE-EXEC-007 为获接受 DEFERRED，AC-EXEC-005 为要件齐的 ⏸️，故 **FINAL-WITH-GAPS**。CASE-EXEC-001、AC-EXEC-002、CASE-EXEC-008、CASE-EXEC-009 的 ❌均不阻止该状态；CASE-EXEC-004 的 ⏭️不计执行覆盖且不宣称领域验证完整。
 
-执行覆盖率按唯一 Case 聚合，本例为 6/9：CASE-EXEC-003 的 INITIAL 与 REVERIFY 只计一个 Case，CASE-EXEC-008/009 的部分反例或部分通过分别按规则计入当前判定，不把 Run 数当 Case 数；CASE-EXEC-006/007 无执行 Run 也能闭合，但不计执行覆盖。CLOSED 只要求终态/归因、判定登记、缺口记录和保底报告签发，证据完整性不另作 CLOSED 前置。
+执行覆盖率按唯一 Case 聚合，本例为 6/9：CASE-EXEC-003 的 INITIAL 与 REVERIFY 只计一个 Case，CASE-EXEC-008/009 的部分反例或部分通过分别按规则计入当前判定，不把 Run 数当 Case 数；CASE-EXEC-006/007 无执行 Run 也能闭合，但不计执行覆盖。CLOSED=全义务已逐项对账（已执行、合法归因或如实登记执行偏差）+ AC/Case 终态或归因、判定登记、缺口记录和保底报告签发；全量对账不等于全部执行，证据完整性不另作 CLOSED 前置。

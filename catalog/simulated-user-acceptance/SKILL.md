@@ -3,7 +3,7 @@ name: simulated-user-acceptance
 description: "Use when executing simulated user acceptance (UAT), persona-based end-to-end journeys, or organizing acceptance evidence and reports. Enforces entry fidelity: human GUI/TUI/CLI/API stays UI, while MACHINE is reserved for actual machine/external-system callers. Internal interfaces remain auxiliary. Execution runs on a bounded interaction control flow (fresh-perception contract, authoritative-layer verification, progress-proof retry ladder, intent binding, hard budget). Covers browser/Playwright/manual UI, scenario-first execution with risk priority, UI-primary evidence, L1/L2/L3 coverage, boundary derivation, blocked-attribution auditing with retest pull-up and bounded recovery, three-state reporting, artifact-tree gates, and machine-computed coverage metrics."
 license: MIT
 metadata:
-  version: "3.13.0"
+  version: "3.13.1"
   author: "linjz"
   platforms: "linux, macos, windows"
   category: [qa, uat, execution]
@@ -126,6 +126,14 @@ metadata:
 
 ## 2 连续旅程与拟人操作
 
+### 任务书忠实执行闸
+
+进入 RUNNING 前，把任务书全部强制内容冻结为义务清单，不只是 AC/Case：每条 AC/Case 的指定前置、操作与主次断言；每个场景的基本流、适用备选/异常流、恢复与交接；G0/SBTM、独立 DOC AUDIT、环境与清场义务、指定产物和完成准则。每项以稳定义务 ID 建「原文锚→计划动作→实际动作→实际结果（产品入口或审计/交付）→证据→状态/偏差」映射，收口前全部已执行、合法归因或如实登记执行偏差；全量对账不等于全部执行，未执行且未合法归因不得进入 FINAL 系，存在执行偏差但未登记不得 CLOSED，无执行偏差时登记「无」。AC/Case 有状态不得代替全义务闭环。DOC 仍不进入产品 AC、场景或需求分子；其计划交付是否完成只影响交付门禁，不改判为产品验证。DOC-only 只做独立义务对账并写已核/未核+去向，不套 UAT 三态、RG 或轮次闭合状态。
+
+- **指定动态操作必须真实发生**：注入、构造、调用、点击、输入、触发、并发、切换、恢复等，必须留下实际动作及动作后的可观察结果。源码阅读、grep、日志语句、静态分支和实现存在性不得冒充动态执行；任务书本就要求静态核对的除外，但静态材料仍只作合法 DOC/预声明辅证，不升格为 persona 产品主证。等效替代须证明同入口、同前置、同动作语义、同断言与同证据强度并登记，否则按未执行。
+- **套件绿只证明其实际覆盖的断言**：必须逐断言核对并归格；只有套件名或总 PASS 数，不能覆盖任务书指定动作或缺失分支。生成期可在候选 Cell、Case、组合和输入层按风险抽样，并在进入 RUNNING 前冻结计划与残余风险；计划冻结后不得再以抽样为由跳过任何计划 Case、AC、场景流、旅程步骤或路由，高风险、安全、资金、不可逆项按任务书必做。
+- **失真不得收口为完成**：UAT 轮次中，任一强制义务未执行且未合法归因、无映射、OMITTED 未逐项举证，或被静态检查/外围响应/存量数据降格冒充已执行，均属执行偏离；相关 AC/Case 按实际降 PARTIAL/OMITTED，其他独立义务继续，报告为 INTERIM、结论可用性 RETEST_REQUIRED、轮次 UNCLOSED。合法外部 BLOCKED 表示指定动作未完成、未形成有效产品判定，不得记为已执行；归因尝试、观察和有限努力另行如实保留。
+
 ### 旅程完整性
 
 每个场景必须回答：persona 为什么开始、从什么状态开始、依次做什么、与谁/何物交接、最后看到什么、怎样算完成/失败/受阻。
@@ -149,14 +157,14 @@ metadata:
 - 页面/路由/控件清单属于审计覆盖，不代表业务旅程完成。控件 P 执行前锁定；获接受 DEFERRED 进 S，其余计划缺口进 G=P−O−S，并带稳定 control_id+证据+归因，禁止事后改列抽样或 S。
 - 当前路径连续两次无验证进展→换层重观察→换路径→达到单项预算后终止当前路径。随后保全证据、缩小作用域、写断点并选择下一独立旅程/READY 项。
 - 剩余阻塞全为会话内可获得的授权时，先按同因阻塞升级发一次聚合请求并按默认替代继续，不中断、不得直接 INTERIM；没有可执行项时才收判或报告；SINGLE_WRITER 无长窗时不得创建常驻巡逻。单写者遇长窗直接在同一任务书内登记 WAITING、解除条件、resumeAfter、超时和一次性收判，条件满足后回 READY；无触发能力或超时则转有归因 BLOCKED，继续其他独立项或出 INTERIM。**不重新生成、不重复授权、不切换并行模式。** PARALLEL_UNATTENDED 仅在真实并行/接管时按扩展契约处理，READY/WAITING 双空才 REPORTING。
-- CLOSED 只表示本轮 AC/Case 已终态或归因、判定与缺口已登记且报告已签发，不表示产品全通过、缺陷修复、风险接受或轮次已闭合（轮次闭合状态见 §6）；证据完整性影响三态，不另行阻止 INTERIM 保底和 CLOSED。聊天版保底报告也算签发，但其结论只作审计，不作为复测回写、本轮判定或加钻深度的依据；其中的待办与缺陷条目可在生成期承接、开局对账登记（artifact-conventions §5.4）。
+- CLOSED 只表示任务书义务已全量对账、本轮 AC/Case 已终态或归因、判定与缺口已登记且报告已签发，不表示任务书全部执行、产品全通过、缺陷修复、风险接受或轮次已闭合（轮次闭合状态见 §6）；证据完整性影响三态，不另行阻止 INTERIM 保底和 CLOSED。聊天版保底报告也算签发，但其结论只作审计，不作为复测回写、本轮判定或加钻深度的依据；其中的待办与缺陷条目可在生成期承接、开局对账登记（artifact-conventions §5.4）。
 
 ## 3 用户结果、证据与技术观察
 
 - 判定同时刻留证；人类 GUI 用截图/DOM，TUI/CLI 用终端读屏/输出，人类 API 用调用方可见响应及最终业务结果，MACHINE 用调用方契约证据。
 - 启用 coverage profile 时，Run 主表一行一次执行，Run-Case 明细一行一个 Run×Case并逐断言留证；同 Case 以本轮同环境同判据的最新完整 FULL 有效 Run-Case 作基线（`retest_outcome=NO_REPRO` 或 `INVALID` 的复测 Run 不参与基线选择）；较晚 PARTIAL 只补充或降级，部分 ✅不整体翻绿，部分 ❌必须覆盖旧 ✅并阻止 Case/AC ✅，无完整基线时部分 ✅只能 PARTIAL。REVERIFY 以 reverify_of 核身份。AC 聚合主/次所有计划断言，次失败不得判 AC ✅。
 - 凡被计划 Run-Case、Case 状态、AC 判定、报告主证或覆盖分子引用的证据均须归格，改标 UNMAPPED_OBSERVATION 不能豁免；只有 EXPLORATORY、Case/AC/Cell=N/A 且无任何计划引用的观察才合法 UNMAPPED_OBSERVATION；普通无引用附件记 UNREFERENCED_ARTIFACT，均不机械改变三态但也零 credit。⏭️ 可凭存在性证据、BLOCKED 可凭归因证明闭合，不强迫伪造产品执行 Run。
-- 证据降级链：截图→DOM→NET→TIME；无法观察产品结果记 OBSERVABILITY_BLOCKED，已见结果但缺主证最高 PARTIAL，事后补证不升级原判定。
+- 证据降级链：截图→DOM→NET→TIME；无法观察产品结果记 OBSERVABILITY_BLOCKED，已见结果但缺主证最高 PARTIAL，事后补证不升级原判定。UI PASS 的该形态主证（GUI=截图/DOM，TUI/CLI=终端读屏/输出，人类 API=调用方可见响应+最终业务结果）必须在判定时落入本轮 `evidence/` 并可反查；未归档一律 PARTIAL、不计 UI 主证覆盖，事后补证不升级原判定。
 - 标准冲突时实测照做、事实照取、相关 AC ⏸️，其他旅程继续；不临场改标准。
 - 覆盖 L1=旅程可用、覆盖 L2=内容与数据正确、覆盖 L3=边界/异常/恢复（与授权层 L1/L2/L3 不同义）；按适用性和风险档选择边界、Pairwise、状态矩阵与共享字段去重。
 - 每域技术巡检按适用性执行，但控制台/网络/日志/数据残留/内部状态只形成 **TECH-OBS** 技术观察。只有关联到 persona 的入口侧承诺失败，才形成 UAT ❌；无用户影响时不得单独形成拟人验收缺陷，也不推翻用户侧失败。
@@ -169,7 +177,7 @@ metadata:
 - BLOCKED 六类：UNREACHABLE/UNAUTHORIZED/OBSERVABILITY_BLOCKED/DEFERRED/BUDGET_EXHAUSTED/OMITTED。N/A 有存在性证据时改 ⏭️。
 - `BLOCKED=UNAUTHORIZED` 的必备证明=授权清单缺口、受影响对象、通道结论 + 已发出的异步请求与时间戳（或任务书/启动指令/红线的明示禁止）；L1 任务书自带授权的动作被记 UNAUTHORIZED=执行偏离，L2 未请求即记=举证不合格降 OMITTED。
 - UNREACHABLE 的有限证明=两次无进展+换层+一次可行换路径或排除依据+单项预算+原始记录；不要求换人或无限穷尽。
-- OMITTED 先补预算内且不依赖外部条件的项；不能补则任务单+INTERIM，可 CLOSED。OMITTED-PENDING 只阻止 FINAL 系。
+- OMITTED 逐项举证，不得批量归因：每项记录原操作、未做原因、补做尝试（未尝试则如实标执行偏离）与无法补做依据（条件和预算仍具备时写 N/A，不伪造外部阻碍）；仍能执行却未尝试=执行偏离。外部不可达、未授权、观测受限、已接受延期、预算耗尽分别改归对应六类，不得留在 OMITTED。先补不依赖外部条件的项，不能补则任务单+INTERIM，可 CLOSED；OMITTED-PENDING 只阻止 FINAL 系。
 - **图标分层**：报告 AC/Case 状态只用 `✅ ❌ ◐ ⏭️ ⏸️ ⛔ 👀 ❓ ⚠️ 🚫 📝 🔧`，不得保留 `○`（未执行必须转 ⛔/⏭️/移出范围）；执行中发现任务书缺陷记 ⚠️、判据不清记 ❓、禁止动作或越权记 🚫，三者未关闭时报告不得 FINAL 系（INTERIM 可 CLOSED，治理事件进补测任务单）。字典见 `reference/icon-governance.md`。
 - **当前判定实时落地**：每次有效 Run 完成即更新 `current_judgment`（current_run_id/current_verdict/observed_at/evidence_ref/attribution）；回测的新完整基线写 `supersedes_run_id`，旧基线标 `SUPERSEDED` 保留审计并退出当前判定；较晚 PARTIAL 只补充或降级，不建立替代链；每个 AC/Case 只有一条 `CURRENT`，报告只读 `CURRENT`，不得用历史报告拼接结论。
 - **回测决策**：❌ 修复后必须回测；◐ 必须补证/补跑；⏸️ 先裁定、不默认回测；⛔ 解除后回测；👀 等收判不回测；✅/⏭️ 默认不回测；❓/⚠️ 先澄清/修订；🚫 先处理治理事件。
@@ -184,10 +192,10 @@ metadata:
 ## 6 报告：先用户结论，后审计证据
 
 - 报告第一节固定为**关键旅程结论**，逐条写「persona｜业务目标｜实际连续路径｜完成/失败/受阻｜用户可见结果｜主证」。不新增旅程通过率 KPI，不用覆盖数字替代定性目标结论。
-- 第二节为用户语言缺陷与残余风险；第三节才是需求覆盖率、UI 主证覆盖率、未触率、按需 Cell/Case 派生度量、页面/控件矩阵、TECH-OBS 和产物清单。
+- 第二节为用户语言缺陷与残余风险；第三节先列任务书全义务对账表，或以同报告根 `execution-log#obligations` 的完整表锚（不得只写概括句），随后才是需求覆盖率、UI 主证覆盖率、未触率、按需 Cell/Case 派生度量、页面/控件矩阵、TECH-OBS 和产物清单。
 - DOC 审计独立出 coverage-audit 报告，不进入 UAT FINAL/WITH-GAPS。
-- **三态共同前置**：所有计划产品 AC 均为 DONE 或六类 BLOCKED；启用 coverage profile 时计划 Case 也全部终态/归因闭合。SINGLE_WRITER 另核逻辑四态已落 execution-log、无待续/可执行独立项，不创建并行写者契约；PARALLEL_UNATTENDED 另核 READY=0、WAITING=0、DONE+BLOCKED=产品 AC 总数。
-- 三态仍按 INTERIM→FINAL-WITH-GAPS→FINAL 判定：任一 AC/Case PARTIAL、OMITTED/BUDGET_EXHAUSTED、轮次交付门禁任一项未过、主证/计划产物/控件要件缺口、计划 Case 映射/证据要件缺失、范围内孤儿证据被用作主证、未关闭 ❓/⚠️/🚫 治理事件或回测未更新当前判定、L1 动作被记 UNAUTHORIZED（执行偏离）或 L2 未请求即记、复测后未完成回写四件套或报告与当前判定表/台账不一致先 INTERIM；任一 AC/Case 存在合法外部 BLOCKED（UNAUTHORIZED 须附请求时间戳或明示禁止）、未裁定 ⏸️或合法 S/G 才 WITH-GAPS；AC/Case 两层均 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0且无其他缺口才 FINAL；UI PASS=0 时主证覆盖率=N/A+理由，UI PASS>0 时对应主证必须 100%。❌ 不阻止 FINAL，全项有证据的 ❌ 也可 FINAL。
+- **三态共同前置**：任务书忠实执行闸的义务清单已全量对账，所有计划产品 AC 均为 DONE 或六类 BLOCKED；启用 coverage profile 时计划 Case 也全部终态/归因闭合。SINGLE_WRITER 另核逻辑四态已落 execution-log、无待续/可执行独立项，不创建并行写者契约；PARALLEL_UNATTENDED 另核 READY=0、WAITING=0、DONE+BLOCKED=产品 AC 总数。
+- 三态仍按 INTERIM→FINAL-WITH-GAPS→FINAL 判定：任一 AC/Case PARTIAL、OMITTED/BUDGET_EXHAUSTED、任务书强制义务未执行且未合法归因/无映射/被降格冒充已执行、轮次交付门禁任一项未过、主证/计划产物/控件要件缺口、计划 Case 映射/证据要件缺失、范围内孤儿证据被用作主证、未关闭 ❓/⚠️/🚫 治理事件或回测未更新当前判定、L1 动作被记 UNAUTHORIZED（执行偏离）或 L2 未请求即记、复测后未完成回写四件套或报告与当前判定表/台账不一致先 INTERIM；任一 AC/Case 存在合法外部 BLOCKED（UNAUTHORIZED 须附请求时间戳或明示禁止）、未裁定 ⏸️或合法 S/G 才 WITH-GAPS；AC/Case 两层均 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0且无其他缺口才 FINAL；UI PASS=0 时主证覆盖率=N/A+理由，UI PASS>0 时对应主证必须 100%。❌ 不阻止 FINAL，全项有证据的 ❌ 也可 FINAL。
 - 报告头部写运行状态、`结论可用性=CONCLUSION_USABLE|RETEST_REQUIRED` 与 12 图标计数 `✅/❌/◐/⏭️/⏸️/⛔/👀/❓/⚠️/🚫/📝/🔧`：任一 ◐、活动 👀、未关闭 ❓/⚠️/🚫、孤儿主证、映射/证据要件缺失、⛔ OMITTED/BUDGET_EXHAUSTED、复测后未重签或报告与当前判定表/台账不一致，或 ⏸️/⛔ 缺要件均为 RETEST_REQUIRED；只有 FINAL/FINAL-WITH-GAPS 且无上述缺口才 CONCLUSION_USABLE，`❌` 有完整证据仍是可用结论。
 - **轮次契约与闭合状态**：轮次以任务书为单位——**每次生成任务书即一轮的开始，任务书命名不同即不同轮次**（轮次 ID=任务书 ID，全局唯一、不复用）；执行中断按最小断点同轮续跑，收口后的补测与复验由新任务书开新轮。每轮是独立整体，具备七要素——输入（任务书 ID 与判据哈希、启动指令摘要、环境与构建、台账快照、承接的待办条目，进入 RUNNING 前冻结）、输出、交付物、验收门禁（轮次交付门禁十项，结果写报告头 `轮次门禁`）、证据、报告、闭合状态。报告头写 `轮次闭合状态=UNCLOSED|GAPPED|COMPLETE`，由报告状态与结论可用性派生：INTERIM 或 RETEST_REQUIRED 为未闭合，FINAL-WITH-GAPS 为带缺口闭合，FINAL 为已闭合。已闭合与带缺口闭合可独立验收（后者须同时接受缺口清单）；**未闭合不得标记完成**——运行状态可为 CLOSED，但对外只写「已收口·未闭合」并列未闭合项与关闭事件。每轮在轮次索引登记一行（轮次 ID、报告根、运行状态、闭合状态），供跨轮追溯。全文见 `reference/artifact-conventions.md` §5.6。
 - 任何写树、命名、断链或预算问题仍须出保底报告：关键旅程结论、用户缺陷、逐 AC 状态、已有证据、偏差与下一步。不得写未授权目录。报告根不可写且无任何获准位置可写时，聊天版还须自含完整字段的待办条目、未入台账缺陷的十段式条目与 execution-log 最小快照（artifact-conventions §5.4 保底报告规则）。

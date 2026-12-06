@@ -98,7 +98,7 @@ ID 建议采用 `CELL-/CASE-/RUN-<域>-<序号>` 等稳定键，Case/Cell 不嵌
 - **证据与次关联**：证据可复用，但每次复用须映射到相同事实支持的断言；多条件同时命中时，次 AC 只有在结果能区分其独立贡献或另有独立可观察断言时才可挂接，若结果已能由主条件完全解释，只归主因，不得叠加次规则 credit。改 S-ID、报告目录或文件名均不改变 Case 身份。
 - **引用决定证据分类**：凡被计划 Run-Case、Case 状态、AC 判定、报告主证表或覆盖分子引用的证据，均为计划关联证据，必须完整归格；事后改标 `UNMAPPED_OBSERVATION` 或撤销声明不能豁免。只有 run_kind=EXPLORATORY、Case/AC/Cell=N/A 且无任何计划引用的观察，才是合法 UNMAPPED_OBSERVATION；非 EXPLORATORY 且完全无计划引用的普通附件记 UNREFERENCED_ARTIFACT，也不得提供 credit，但同样不机械改变三态。任何附件一旦被计划引用即自动重归待归格证据，映射不全为孤儿、零 credit，充作主证则 INTERIM。
 - **阻塞与探索**：已点名的复杂/高风险分支必须有 Cell/AC/Case 或合法 EXCLUDED 依据；BLOCKED 挂在具体 Case，保留归因、解除条件和残余风险。探索发现属于当前范围且确认需要新增覆盖时，转生成侧评审并列探索转化债务，未转化前不得宣称该域覆盖完整；候选未选项不冒充 OMITTED。
-- **CLOSED 与报告解耦**：CLOSED 只要求 AC/Case 均终态或有归因 BLOCKED、判定登记完成、缺口已记录、保底报告已签发；证据完整性影响三态，不作为额外 CLOSED 条件。执行期新发现设计缺 Cell/Case 时登记生成缺陷，能映射则映射并归因，不能修复则 INTERIM+CLOSED，不制造无出口。仍 READY 的 Case 先续跑，无法续跑则转有归因 BLOCKED后再报告。
+- **CLOSED 与报告解耦**：CLOSED=全义务已逐项对账（已执行、合法归因或如实登记执行偏差）+ AC/Case 均终态或有归因 BLOCKED、判定登记完成、缺口已记录、保底报告已签发；全量对账不等于全部执行，证据完整性影响三态，不作为额外 CLOSED 条件。未对账，或存在执行偏差但未登记，不得 CLOSED；无执行偏差时登记「无」。执行期新发现设计缺 Cell/Case 时登记生成缺陷，能映射则映射并归因，不能修复则 INTERIM+CLOSED，不制造无出口。仍 READY 的 Case 先续跑，无法续跑则转有归因 BLOCKED后再报告。
 
 ### 当前断言与 AC 聚合
 

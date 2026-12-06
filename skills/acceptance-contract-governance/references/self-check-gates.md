@@ -381,13 +381,13 @@ Select-String -Path $DOC,$REPORT -Pattern '场景完成|场景级结论|按.*场
 | `positive-id-subletters.md` | §1–§3 收集 002/002A/002B 三个唯一 ID，无重号/悬空 |
 | `negative-id-reference.md` | 合法主表 002A+非法引用 002AB 必须输出 INVALID_ID |
 | `positive-coverage-ledger.md` | 按表头读设计期第 4 列，尾格不误当桶位 |
-| `positive-execution-book.md` + `positive-report-with-gaps.md` | §21–§23 通过；合法 FINAL-WITH-GAPS 不被误杀 |
+| `positive-execution-book.md` + `positive-report-with-gaps.md` | §21–§23、§32 通过；合法 FINAL-WITH-GAPS 与静态核对/Case 内抽样不被误杀 |
 | `negative-report-waiting.md` | 共同前置 WAITING=1，必须拒绝报告状态和 CLOSED |
 | `negative-focus-book.md` | §24 拦截 DOC 冒充 AC、人类 CLI 误 MACHINE、域批吞并、技术信号直判缺陷、SINGLE_WRITER 携带并行接管 schema |
 | `positive-focus-book.md` + `positive-focus-report.md` | 合法人类 CLI/API、真机器只读、独立 AUDIT、连续旅程、TECH-OBS 不误伤 |
 | `positive-report-final-fail.md` | 全项有证据、UI PASS=0、存在 ❌，仍可 FINAL |
 | `negative-parallel-missing-field.md` | PARALLEL_UNATTENDED 仅缺 reconciliationSource 也必须 FAIL |
-| `negative-execution-book.md` | §21–§23 命中动态指针、沉默授权、全绿停止、全局化局部故障和无保底报告 |
+| `negative-execution-book.md` | §21–§23 命中动态指针、沉默授权、全绿停止、全局化局部故障和无保底报告；§32 命中静态冒充动态、抽样跳旅程、批量 OMITTED、G0/DOC 漏做与主证未归档 |
 | `coverage-repayment.md` | §25：资金多维 Pairwise+高风险强制格、复验复用 Case、外部审批阻塞归格 |
 | `coverage-permission-governance.md` | §25：角色/资源/操作/租户组合、拒绝格不被抽样吞并、人类与机器入口分别留证 |
 | `coverage-user-order.md` | §25：常见用户办单的表单/代办/草稿/审批/幂等/通知状态归格（设计期） |
@@ -408,13 +408,13 @@ Select-String -Path $DOC,$REPORT -Pattern '场景完成|场景级结论|按.*场
 
 ## 21. 报告三态与保底闸（G5）
 
-先核 UAT 身份：至少一条真实 persona 产品旅程有定性结论，DOC/AUDIT 不参与。所有模式核每个计划产品 AC 为 DONE/合法 BLOCKED，启用 coverage profile 时计划 Case 也全部终态/归因闭合；SINGLE_WRITER 另核逻辑四态已落 execution-log、无待续/独立可执行项且不创建并行写者契约，PARALLEL_UNATTENDED 才核 READY=0、WAITING=0、DONE+BLOCKED=产品 AC 总数；仍 READY 的 Case 先续跑，无法续跑则转有归因 BLOCKED，不满足则不得进入任何三态，返回调度或按全局支路先转 BLOCKED。随后读报告头 `报告状态` 按分支校验，禁止只看文件名或统一要求未触=0：
+先核 UAT 身份：至少一条真实 persona 产品旅程有定性结论，DOC/AUDIT 不参与。所有模式先核全义务已逐项对账（已执行、合法归因或如实登记执行偏差），再核每个计划产品 AC 为 DONE/合法 BLOCKED，启用 coverage profile 时计划 Case 也全部终态/归因闭合；SINGLE_WRITER 另核逻辑四态已落 execution-log、无待续/独立可执行项且不创建并行写者契约，PARALLEL_UNATTENDED 才核 READY=0、WAITING=0、DONE+BLOCKED=产品 AC 总数；仍 READY 的 Case 先续跑，无法续跑则转有归因 BLOCKED，不满足则不得进入任何三态，返回调度或按全局支路先转 BLOCKED。随后读报告头 `报告状态` 按分支校验，禁止只看文件名或统一要求未触=0：
 
 | 状态 | 必须满足 |
 |---|---|
 | FINAL | AC/Case 两层均 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0；UI PASS=0 时 N/A+理由，UI PASS>0 时对应主证 100%；计划产物完整；S+G=0 且 O=P |
 | FINAL-WITH-GAPS | 不满足 INTERIM且任一 AC/Case 存在合法外部 BLOCKED、未裁定 ⏸️或控件 S/G；BLOCKED 有合法外部归因（UNAUTHORIZED 须附请求时间戳或明示禁止）或 DEFERRED 接受记录；⏸️ 要件齐；S/G 有稳定 ID+证据+合法映射；无缺口不得本态 |
-| INTERIM | 任一 AC/Case PARTIAL，或任一 AC/Case OMITTED/BUDGET_EXHAUSTED，或主证/计划产物缺口，或计划 Case 映射/证据要件缺失、范围内孤儿证据被用作主证，或 ⏸️ 要件缺失，或未关闭 ❓/⚠️/🚫 治理事件，或回测未更新当前判定（有效复测 Run 缺 current_run_id/证据或 supersedes 链；`retest_outcome` 为 `NO_REPRO`/`INVALID` 的 Run 不成为基线、不适用本项），或 L1 动作被记 UNAUTHORIZED（执行偏离）或 L2 未请求即记，或复测后未完成回写四件套或报告与当前判定表/台账不一致，或 P=O+S+G 不成立，或 S/G 缺稳定 ID/证据/合法映射，或轮次交付门禁任一项未过；允许 CLOSED |
+| INTERIM | 任一 AC/Case PARTIAL，或任一 AC/Case OMITTED/BUDGET_EXHAUSTED，或任一强制义务未执行且未合法归因、无映射、被静态检查/外围响应/存量数据冒充已执行，或主证/计划产物缺口，或计划 Case 映射/证据要件缺失、范围内孤儿证据被用作主证，或 ⏸️ 要件缺失，或未关闭 ❓/⚠️/🚫 治理事件，或回测未更新当前判定（有效复测 Run 缺 current_run_id/证据或 supersedes 链；`retest_outcome` 为 `NO_REPRO`/`INVALID` 的 Run 不成为基线、不适用本项），或 L1 动作被记 UNAUTHORIZED（执行偏离）或 L2 未请求即记，或复测后未完成回写四件套或报告与当前判定表/台账不一致，或 P=O+S+G 不成立，或 S/G 缺稳定 ID/证据/合法映射，或轮次交付门禁任一项未过；允许 CLOSED |
 
 报告头同时含 `轮次闭合状态`（icon-governance §8.4）：INTERIM 或 RETEST_REQUIRED 为 `UNCLOSED`（未闭合，不得标记完成）、FINAL-WITH-GAPS 为 `GAPPED`（带缺口闭合）、FINAL 为 `COMPLETE`（已闭合），以及 `轮次门禁` 逐项结果；三者与报告状态不一致=报告失效。
 
@@ -479,12 +479,12 @@ grep -nE 'ACTION|AC|SCENARIO|DOMAIN|GLOBAL|READY|WAITING|BUDGET_EXHAUSTED|OBSERV
 8. 凡被计划 Run-Case、Case 状态、AC 判定、报告主证表或覆盖分子引用的证据均须归格，改标 UNMAPPED_OBSERVATION/撤销声明不豁免。只有 EXPLORATORY、Case/AC/Cell=N/A 且无任何计划引用才合法 UNMAPPED_OBSERVATION；普通无引用附件记 UNREFERENCED_ARTIFACT，不机械改变三态但也零 credit。被引用后自动重归待归格，映射不全为孤儿、零 credit，充作主证则 INTERIM。
 9. 高风险 BLOCKED 挂 Cell/Case/AC、归因、证明、解除条件和残余风险；不得从计划 Case 执行覆盖率及闭合率分母删除，若聚合后对应 AC 仍 BLOCKED，另按基础公式计入未触率分子。BUDGET_EXHAUSTED/OMITTED 仍 INTERIM，合法外部阻塞可 WITH-GAPS。
 10. 计划 Case 闭合率=100%才满足报告共同前置，READY 先续跑或转有归因 BLOCKED。三态同时检查计划 AC 与计划 Case：PARTIAL、OMITTED/BUDGET、映射/主证要件缺失、未关闭 ❓/⚠️/🚫 治理事件或回测未更新当前判定、L1 动作被记 UNAUTHORIZED（执行偏离）或 L2 未请求即记、复测后未完成回写四件套或报告与当前判定表/台账不一致→INTERIM；合法外部 BLOCKED（UNAUTHORIZED 须附请求时间戳或明示禁止）/要件齐的 ⏸️→WITH-GAPS；两层均 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0且证据完整才 FINAL。
-11. CLOSED 只要求 AC/Case 终态或归因、判定登记、缺口记录和保底报告签发，证据完整性不另作 CLOSED 前置。执行期新发现设计缺 Cell 时登记生成缺陷并尽量映射，无法修复则 INTERIM+CLOSED，不制造无出口。
+11. CLOSED=全义务已逐项对账（已执行、合法归因或如实登记执行偏差）+ AC/Case 终态或归因、判定登记、缺口记录和保底报告签发；全量对账不等于全部执行，证据完整性不另作 CLOSED 前置。未对账，或存在执行偏差但未登记，不得 CLOSED；无执行偏差时登记「无」。执行期新发现设计缺 Cell 时登记生成缺陷并尽量映射，无法修复则 INTERIM+CLOSED，不制造无出口。
 12. 执行覆盖率按当前有效 Run-Case 的唯一 Case 计算，同 Case 多 Run 只计一次；孤儿证据、⏭️、BLOCKED 和历史证据不计。⏭️ 可 FINAL但不宣称领域验证完整，❌ 有验证不算未覆盖；探索转化债务未清不得宣称该域覆盖完整。
 
 **正反样例**：`coverage-repayment.md`、`coverage-permission-governance.md`、`coverage-user-order.md` 是**设计期夹具**，只证明第 1 至 3 项的维度、约束、Pairwise、强制格及身份映射，不以节选 Run 冒充 100%执行闭合；`coverage-execution-model.md` 是**执行期夹具**，证明第 4 至 12 项的一 Run 多 Case、一 AC 多 Case、次断言失败、复验时序、混合状态、无执行 Run 的合法闭合及 WITH-GAPS。`negative-coverage-mapping.md` 的 15 个缺陷锚必须逐输入输出对应错误，合法探索观察不得误报。
 
-**预算与合法终态**：计划内预算耗尽/可做未做按既有 BUDGET_EXHAUSTED/OMITTED；候选未选格只列残余风险，不冒充 OMITTED。每个计划 Case 以本轮终态或六类 BLOCKED 关闭，报告仍只使用 INTERIM/FINAL-WITH-GAPS/FINAL，不新增第四态；任何归格/格式问题不得阻止 INTERIM 保底和 CLOSED。
+**预算与合法终态**：计划内预算耗尽/可做未做按既有 BUDGET_EXHAUSTED/OMITTED；候选未选格只列残余风险，不冒充 OMITTED。每个计划 Case 以本轮终态或六类 BLOCKED 关闭，报告仍只使用 INTERIM/FINAL-WITH-GAPS/FINAL，不新增第四态；归格/格式缺口如实登记为执行偏差后不阻止 INTERIM 保底和 CLOSED，未对账，或存在执行偏差但未登记，不得 CLOSED；无执行偏差时登记「无」。
 
 ## 26. 图标、文档可执行性与当前判定
 
@@ -571,7 +571,7 @@ grep -nE 'ACTION|AC|SCENARIO|DOMAIN|GLOBAL|READY|WAITING|BUDGET_EXHAUSTED|OBSERV
 - [ ] AC-ID 无重号、无重排，追溯可反查
 - [ ] ⛔/⏭️/❓/⚠️/🚫 门槛链接与登记正确，任务书 AC 状态列无 ⏸️，无内嵌状态
 - [ ] 环境前置可 GO/PARTIAL/NO-GO 判定
-- [ ] 完成准则 checklist 完整
+- [ ] 完成准则 checklist 完整，含任务书全义务对账、真实动态操作、执行期抽样边界与 OMITTED 逐项举证（§32）
 - [ ] E2E 姿态与入口：产品 AC 仅用 `[UI]`/`[MACHINE]`；UI 包含人类 GUI/TUI/日常 CLI/API；MACHINE 必须有真实机器/外部系统契约和自身凭据，「无 UI/管理员/习惯 CLI」不成立；DOC 用 AUDIT-ID 且退出 AC/场景/需求分子/UAT 三态；无内部接口冒充入口；GUI 主界面可达却未做真实 GUI 事件=FAIL
 
 **G2 自包含与安全红线**
@@ -654,4 +654,23 @@ grep -nE 'ACTION|AC|SCENARIO|DOMAIN|GLOBAL|READY|WAITING|BUDGET_EXHAUSTED|OBSERV
 **预算与合法终态**：门禁核查计入报告预留预算；预算耗尽时至少出保底报告并记 UNCLOSED。合法终态只有三值：UNCLOSED（INTERIM，可 CLOSED，不得标记完成）、GAPPED（FINAL-WITH-GAPS）、COMPLETE（FINAL）；本闸不新增报告状态，格式问题不阻止保底报告。
 
 **适用边界与失效条件**：适用于一切 UAT 轮次；当执行环境原生提供按轮封装的交付包、轮次登记与闭合状态登记时，本闸第 1 至 5 项与轮次索引进退役评审。
+
+## 32. 任务书忠实执行与真实动态操作
+
+**作用域**：所有 UAT 任务书的完成准则与执行者手册，以及执行记录、证据、场景完成表和报告；DOC-only 只复用独立义务对账，不套本节的 UAT 三态、RG 或轮次闭合。生成期代表抽样与执行期逐项履行必须分开；AC/Case 有状态不等于任务书全部强制内容已执行。
+
+逐项核验：
+
+1. 进入 RUNNING 前有全义务清单：AC/Case 的指定前置、操作与主次断言；场景基本流、适用备选/异常流、恢复与交接；G0/SBTM、独立 DOC AUDIT、环境与清场义务、指定产物和完成准则。每项以稳定义务 ID 记录「原文锚→计划动作→实际动作→实际结果（产品入口或审计/交付）→证据→状态/偏差」，不得只凭 AC/Case 行数声称任务书完成。DOC 仍不进产品 AC、场景或需求分子，其计划交付缺口只影响交付门禁。
+2. 注入、构造、调用、点击、输入、触发、并发、切换、恢复等指定动态操作有真实动作和动作后可观察结果；源码阅读、grep、日志语句、静态分支、实现存在性、外围拦截响应或存量数据不得冒充。任务书本就要求静态核对的，可在合法 DOC/预声明辅证范围留静态证据，但不得升格为 persona 产品主证。
+3. 等效替代必须证明同入口、同前置、同动作语义、同断言与同证据强度并登记；否则按未执行。套件绿必须逐断言核对并归格，只有套件名或总 PASS 数不能覆盖指定动作或缺失分支。
+4. 生成期可在候选 Cell、Case、组合和输入层按风险抽样，并在进入 RUNNING 前冻结计划与残余风险；计划冻结后不得再以抽样为由跳过任何计划 Case、AC、场景流、旅程步骤或路由，高风险、安全、资金、不可逆项按任务书必做。
+5. OMITTED 逐项记录原操作、未做原因、补做尝试（未尝试则如实标执行偏离）与无法补做依据（条件和预算仍具备时写 N/A，不伪造外部阻碍），不得批量归因；外部不可达、未授权、观测受限、已接受延期、预算耗尽分别改归对应 BLOCKED 类。仍能执行却未尝试=执行偏离。
+6. UI PASS 的该形态主证（GUI=截图/DOM，TUI/CLI=终端读屏/输出，人类 API=调用方可见响应+最终业务结果）在判定时落入本轮 evidence/ 并可反查；未归档一律 PARTIAL、不计 UI 主证覆盖，事后补证不升级原判定。
+7. UAT 轮次中，任一强制义务未执行且未合法归因、无映射或被降格冒充已执行=INTERIM+RETEST_REQUIRED+UNCLOSED；其他独立义务继续。合法外部 BLOCKED 表示指定动作未完成、未形成有效产品判定，不得记为已执行；归因尝试、观察和有限努力另行如实保留，未关闭治理事件不得进 FINAL 系。DOC-only 不套上述后果，义务仅记已核/未核+去向，未核项进跨轮待办或显式 N/A+理由。
+8. 模型推演：①指定注入 resolve/reject/throw，实际只贴 then/catch 源码 → 未执行，不得 EXECUTED/✅；②指定两个大小附件，实际只读实现 → 未执行；③84 条 AC 中 34 条可做项未执行且批量 OMITTED、无逐项记录 → 执行偏离，不得收口为充分执行；④S1 只走列表/筛选/详情，未走新建→发布→下游取用 → 关键旅程未完成；⑤截图只在聊天里未落 evidence/ → UI PASS 降 PARTIAL；⑥合法 DOC/辅证项指定静态源码核对 → 静态证据合法但不升格产品主证；⑦Pairwise 只减少组合输入，但全部旅程步骤与必需 Cell 已执行 → 合法。
+
+**正反样例**：`positive-execution-book.md` 末尾「任务书忠实执行正例」展示合法静态核对、真实动态辅证与产品入口、生成期抽样并冻结、全义务对账与主证归格；`negative-execution-book.md` 末尾「任务书忠实执行负例」逐条拦截静态冒充动态、抽样跳旅程、批量 OMITTED、G0/DOC 漏做、主证未归档和外围响应冒充服务行为。任一漏拦或误伤合法静态核对=自检失效。
+
+**预算与合法终态**：本闸不要求全 PASS，合法外部 BLOCKED 与 ❌ 仍可进入相应报告状态；指定动作未完成须如实写未完成，归因尝试与有限努力另行保留，全部强制义务有执行、合法归因或执行偏差登记。格式与归格问题不阻止 INTERIM 保底报告，但未对账不得 CLOSED，也不得把轮次标为已闭合或把任务书声称为全部完成。
 
