@@ -1,9 +1,9 @@
 ---
 name: simulated-user-acceptance
-description: "Use when executing simulated user acceptance (UAT), persona-based end-to-end journeys, or organizing acceptance evidence and reports. Enforces entry fidelity: human GUI/TUI/CLI/API stays UI, while MACHINE is reserved for actual machine/external-system callers. Internal interfaces remain auxiliary. Execution runs on a bounded interaction control flow (fresh-perception contract, authoritative-layer verification, progress-proof retry ladder, intent binding, hard budget). Covers browser/Playwright/manual UI, scenario-first execution with risk priority, UI-primary evidence, L1/L2/L3 coverage, boundary derivation, blocked-attribution auditing with retest pull-up and bounded recovery, three-state reporting, artifact-tree gates, and machine-computed coverage metrics."
+description: "Use when 执行模拟用户验收（UAT）：代入用户角色模型（persona），从真实入口连续走完业务旅程，并按该入口可观察结果判定。人类 GUI/TUI/CLI/API 恒为 [UI]，MACHINE 仅用于真实机器/外部系统调用方，内部接口只作辅证。长链任务按场景分批（batch），任务书声明续跑驱动器（driver），持续推进义务与五种回合结束许可，EARLY_EXIT 与 PAUSED_AT_TURN 不得冒充收口，预算只触发检查点。覆盖任务书全义务对账、UI 主证归档、L1/L2/L3 覆盖、阻塞归因审计、复测回写与三态报告（INTERIM/FINAL-WITH-GAPS/FINAL）、轮次闭合状态。"
 license: MIT
 metadata:
-  version: "3.13.3"
+  version: "3.13.4"
   author: "linjz"
   platforms: "linux, macos, windows"
   category: [qa, uat, execution]
@@ -18,6 +18,10 @@ metadata:
       - 验证不同角色的权限边界
       - 按 UAT 任务书复验已修缺陷并回写台账
       - 未触项归因与三态收官
+      - execute this UAT task book and return results
+      - walk the flow as a real user and keep screenshots
+      - run the task book and report user-visible outcomes
+      - resume the acceptance run from the checkpoint
     cues:
       - 模拟用户
       - 真实用户
@@ -37,7 +41,16 @@ metadata:
       - 未触
       - 用户可见
       - 缺陷
-      - 任务书
+      - execute the task book
+      - execute this UAT task book
+      - run the task book
+      - run this task book
+      - resume the acceptance
+      - run the acceptance tests
+      - UAT report
+      - 跑一遍
+      - 执行这份任务书
+      - 复验
     negative_examples:
       # 生成/修订/治理路由归 acceptance-contract-governance——本技能只管执行
       - 生成一份测试任务书
@@ -46,6 +59,12 @@ metadata:
       - 修订任务书
       - 治理任务书
       - 验收契约体检
+      - generate a UAT task book
+      - generate a test task book
+      - revise the task book
+      - translate into English
+      - translate the task book into English
+      - 把任务书翻译成英文
       # 域外请求
       - 翻译成英文
 ---

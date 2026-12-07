@@ -1,9 +1,9 @@
 ---
 name: acceptance-contract-governance
-description: "Use when 交付物是测试验收文档：验收点表（AC-ID 化）、测试任务书（块级/全域）、验收契约及其覆盖对账（test basis 四活源、需求归宿四桶）、验收契约治理（29119-3 拆分、历史污染清理）。范围路由：模块名→块级任务书；全项目/全域/全流程→全域轮。"
+description: "Use when 交付物是测试验收文档（acceptance contract / test task book）：验收点表（AC-ID 化）、测试任务书（块级/全域）、验收契约及其覆盖对账（test basis 四活源、需求归宿四桶）、验收契约治理（29119-3 拆分、历史污染清理）。范围路由：模块名→块级任务书；全项目/全域/全流程→全域轮。"
 license: MIT
 metadata:
-  version: "1.13.3"
+  version: "1.13.4"
   author: "linjz"
   platforms: "linux, macos, windows"
   tags: [qa, uat, acceptance, contract, test-plan, governance]
@@ -18,6 +18,9 @@ metadata:
       - 修订现有任务书并补齐覆盖
       - 这份任务书的验收点够不够全
       - 验收契约体检与历史污染清理
+      - generate a UAT task book for this module
+      - generate a full-project acceptance task book
+      - review whether the acceptance points are complete
     cues:
       - 任务书
       - 任务指令
@@ -31,6 +34,19 @@ metadata:
       - 深度测试
       - 全面测试
       - 缺陷台账
+      - task book
+      - test task book
+      - acceptance contract
+      - generate a task book
+      - generate a UAT task book
+      - generate a full-project acceptance task book
+      - review the acceptance points
+      - review whether the acceptance points
+      - acceptance points
+      - acceptance tests
+      - test plan
+      - 全项目
+      - 验收任务书
     negative_examples:
       # 执行路由归 simulated-user-acceptance——本技能只管生成与治理
       #（执行这份任务书/跑一遍=eval 实证专证据，不可裁）
@@ -43,8 +59,14 @@ metadata:
       # 技能自身治理话题不注入（评审隔离）
       - 修订技能
       - 技能评审
+      - revise the skill
+      - execute the task book
+      - run the acceptance tests
       # 域外请求（翻译成英文=heldout 实证专证据，不可裁）
       - 翻译成英文
+      - translate into English
+      - translate the task book into English
+      - 把任务书翻译成英文
 ---
 
 # 验收契约与测试任务指令文档治理（Acceptance Contract Governance）

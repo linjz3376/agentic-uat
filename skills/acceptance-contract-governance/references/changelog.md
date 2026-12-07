@@ -8,6 +8,10 @@
 
 > 条目格式（2026-11-23 owner 裁定）：一律 `## 版本号 标题` 标题级，全文统一——禁止 bullet/粗体 bullet 等混排形态。标题一律「版本号+批名」短形态，叙事性内容（立法经过/owner 引语/删除阀）一律下沉正文，禁止入题。
 
+## 1.13.4 frontmatter 中文成段与路由双语批
+
+与 SUA 3.13.4 同步。description 补英文对象名 `acceptance contract / test task book`，保持中文成段；routing.examples 增英文原话样本（generate a UAT task book for this module / generate a full-project acceptance task book / review whether the acceptance points are complete），cues 增 task book、generate、review、acceptance points、test plan 与中文范围词 全项目、验收任务书，negative_examples 增 revise the skill、execute the task book、run the acceptance tests；name、tags、category、platforms 不动。路由回归用词面层可复核脚本：改动前 43 项 8 失败，改动后 57 项 0 失败，语义层命中需路由插件实测。SUA 同步 description 中文成段与双语样本。独立复核指出裸英文动词 cue 的域外误路由与回归断言不可证伪，同批修订：cue 改短语级、平票弃权、负例人工标注期望、留出集与探针零重叠；再修执行侧共享名词与非领域 cue，翻译类话术显式登记负例并加通用域外排除，最终 76 项 0 失败（probe 18），词面层对同名词语义域外请求的不可分性如实声明。正文与机读契约不变。
+
 ## 1.13.3 术语中文化与契约字面量保留批
 
 与 SUA 3.13.3 同步。落实「正文中文、机读契约英文」：新增 `references/terminology.md` 术语表（与执行侧逐字镜像），三档政策——保留英文的机读字面量、正文直接中文的叙述概念、定义处双语并置的专业术语（并置点在该术语被定义或赋予判据的位置，早于定义处的英文提及保持原样）；明确 persona 写作用户角色模型、不得与权限「角色」混用；Overview 增术语条，UAT 身份硬闸与成对组合（Pairwise）首现双语；frontmatter description/routing 不动，枚举值、字段名、文件名与校验锚点不译。SUA 同步术语表与正文首现双语。frontmatter description/routing 不变。
