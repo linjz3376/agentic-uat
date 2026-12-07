@@ -476,7 +476,7 @@ WAITING 解除未判→READY，收判完成→DONE，失败/超时→BLOCKED；�
 
 **批次生命周期**：进入批次前核对前置、授权、环境与数据基线；退出必须同时满足——本批 AC/Case 终态或合法归因、判定写入 `current_judgment`、证据归格、`cleanup_debt` 更新、执行日志写入下一批 `next_action`。前一批退出即进入下一批，不等待操作者确认；批次之间不重复授权、不重新规划。
 
-**driver 声明**（任务书 §0 或 §6 内联；缺省由执行侧按宿主能力选并在 execution-log 记录）：
+**续跑驱动器（driver）声明**（任务书 §0 或 §6 内联；缺省由执行侧按宿主能力选并在 execution-log 记录）：
 
 | 字段 | 取值与要求 |
 |---|---|
@@ -498,7 +498,7 @@ WAITING 解除未判→READY，收判完成→DONE，失败/超时→BLOCKED；�
 
 **PAUSED_AT_TURN**：是检查点不是终态，只允许由宿主强制中断或 driver 不可用引起。恢复时先读 execution-log 与权威状态，再按 `resume=` 续跑；报告中列未闭合项，对外只写「已暂停·未闭合」，不得写完成，也不得写「已收口·未闭合」。**活动 `PAUSED_AT_TURN` 不得 CLOSED、不得 FINAL 系**，三态只能 INTERIM；只有续跑解除该检查点后才可进入收口判定。
 
-**子代理 handoff**：宿主支持子代理时按批次分包，主执行者保留总台账与全义务对账。handoff 包字段固定：`batch_id`、`scope`（S/AC/Case）、`frozen_criteria_ref`（任务书 ID + 判据哈希）、`auth_snapshot`、`obligation_subset`、`evidence_dir`、`judgment_table`、`exit_condition`、`next_batch`。子代理只回结论、判定表与证据路径，不复制历史报告正文；主执行者合并时核证据可反查与判定一致。
+**子代理交接包（handoff）**：宿主支持子代理时按批次分包，主执行者保留总台账与全义务对账。handoff 包字段固定：`batch_id`、`scope`（S/AC/Case）、`frozen_criteria_ref`（任务书 ID + 判据哈希）、`auth_snapshot`、`obligation_subset`、`evidence_dir`、`judgment_table`、`exit_condition`、`next_batch`。子代理只回结论、判定表与证据路径，不复制历史报告正文；主执行者合并时核证据可反查与判定一致。
 
 **预算语义**：预算是成本护栏，不是停止令。到达阈值只触发检查点（记录消耗、聚合告知、继续）；局部超限只冻结相关范围；只有 L3、安全 NO_GO、操作者显式停止、宿主真实成本上限才停止。未实际耗尽不得以预算、时长或回合数收口；`BUDGET_EXHAUSTED` 必须附真实消耗记录与剩余项。
 

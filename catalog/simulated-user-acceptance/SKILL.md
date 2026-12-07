@@ -3,7 +3,7 @@ name: simulated-user-acceptance
 description: "Use when executing simulated user acceptance (UAT), persona-based end-to-end journeys, or organizing acceptance evidence and reports. Enforces entry fidelity: human GUI/TUI/CLI/API stays UI, while MACHINE is reserved for actual machine/external-system callers. Internal interfaces remain auxiliary. Execution runs on a bounded interaction control flow (fresh-perception contract, authoritative-layer verification, progress-proof retry ladder, intent binding, hard budget). Covers browser/Playwright/manual UI, scenario-first execution with risk priority, UI-primary evidence, L1/L2/L3 coverage, boundary derivation, blocked-attribution auditing with retest pull-up and bounded recovery, three-state reporting, artifact-tree gates, and machine-computed coverage metrics."
 license: MIT
 metadata:
-  version: "3.13.2"
+  version: "3.13.3"
   author: "linjz"
   platforms: "linux, macos, windows"
   category: [qa, uat, execution]
@@ -52,7 +52,7 @@ metadata:
 
 # 模拟用户验收（拟人验收）
 
-**唯一核心**：代入真实 persona，为其业务目标，从产品真实入口连续走完旅程，并按该入口可观察结果判定。状态机、授权、产物、指标和恢复机制只服务于这一目标，不得成为第二套验收对象。
+**唯一核心**：代入真实用户角色模型（persona），为其业务目标，从产品真实入口连续走完旅程，并按该入口可观察结果判定。状态机、授权、产物、指标和恢复机制只服务于这一目标，不得成为第二套验收对象。
 
 - 工具无关：人工、浏览器自动化、桌面交互皆可；无等价手段即按最小作用域阻塞并记偏离。
 - 安全边界冲突时停止相关动作、保全证据；不得把局部冲突扩大为无依据的全轮停摆。
@@ -92,7 +92,7 @@ metadata:
 
 单写者长窗可在同一任务范围与授权内原地 `RUNNING⇄WAITING` 续跑，**不重新生成任务书、不重复请示、不升级成并行模式**。文档轻量=按需展开字段，不是删除能力。租约/CAS/fencingToken 只与 PARALLEL_UNATTENDED 绑定，不与长任务绑定。
 
-**批次与驱动**：默认一个场景一个批次，批次有进入条件、退出条件、范围（S/AC/Case）、产物与判定点，串行推进，前一批退出即进入下一批，不等待操作者说「继续」。任务书须声明 driver（自循环 / 外部定时或事件触发 / 编排器）与自包含续跑口令；无可用 driver 时写 `turn_boundary=PAUSED_AT_TURN`，不得写成完成。批次切分、每回合收尾字段与 handoff 见 `reference/artifact-conventions.md` §6.5。
+**批次与驱动**：默认一个场景一个批次，批次有进入条件、退出条件、范围（S/AC/Case）、产物与判定点，串行推进，前一批退出即进入下一批，不等待操作者说「继续」。任务书须声明续跑驱动器（driver：自循环 / 外部定时或事件触发 / 编排器）与自包含续跑口令；无可用 driver 时写 `turn_boundary=PAUSED_AT_TURN`，不得写成完成。批次切分、每回合收尾字段与 handoff 见 `reference/artifact-conventions.md` §6.5。
 
 **回合内持续推进义务（长链核心）**：只要还有 READY 批次且剩余项不全是系统事件 WAITING，执行者不得结束回合。回合只允许五种结束：①全部批次退出或合法归因，进入 REPORTING/CLOSED；②剩余项全为系统事件 WAITING 且一次性收判已登记；③硬停止（L3、安全 NO_GO、操作者显式停止、宿主真实成本上限），L3 或通道不可用仅在全部剩余项均受影响时才可结束回合，否则按最小作用域阻塞并继续；④宿主强制中断（上下文压缩、会话被切断、通道不可用），此时写 `PAUSED_AT_TURN` 并留自包含 `resume=`；⑤driver 已物化并验证、下一回合触发已登记（trigger id、下次触发时间、七项收尾字段齐），按 `resume=` 调度续跑，未物化不得引用；⑤仅在本回合已推进全部可推进项且有真实进展时可用，相同 READY 项无新观察不得连续两次按⑤结束，活动调度续跑不得 CLOSED 或 FINAL 系。禁止以进度汇报、等待确认、篇幅或时长、预算阈值、「下次再做」结束回合；进度汇报必须与继续执行同回合发出。违反即记执行偏离 `EARLY_EXIT`，未补救（续跑完成并登记）前不得 CLOSED、报告不得进 FINAL 系、轮次 UNCLOSED，下一回合必须续跑；补救后可 CLOSED，报告仍 INTERIM。声明 `external_trigger` 时须在 PREFLIGHT 实际创建并验证触发器（记录触发器 ID、下次触发时间与验证证据），创建失败立即改 `self_loop` 继续，不得转入等待。
 
@@ -102,7 +102,7 @@ metadata:
 
 ## 1 开工：建立真实用户模型
 
-- **persona 卡**：角色/账户、业务动机、目标、已有知识、权限、使用习惯、真实入口、起止状态、预期可见结果。不得只写角色名。
+- **用户模型卡（persona 卡）**：角色/账户、业务动机、目标、已有知识、权限、使用习惯、真实入口、起止状态、预期可见结果。不得只写角色名。
 - **三表**：A 风险排序；B 6 至 10 条变异假设；C 场景三流。基本流必有，备选/异常按风险与真实用户路径设计，异常与恢复成对，无意义分支 N/A+可核理由。
 - **场景缺失降级**：登记生成缺陷，按 AC、角色与真实入口补最小连续旅程；仅判据真值不可知时挂起相关 AC，不因格式缺项全轮停跑。
 - **环境分级**：GO/PARTIAL/GLOBAL_NO_GO。角色、凭据、认证、版本或通道问题先映射受影响旅程；只有安全越界或全部剩余旅程共同失真才 GLOBAL_NO_GO。
@@ -146,7 +146,7 @@ metadata:
 
 - 每个 AC 挂靠真实旅程中的具体步骤；**AC 挂靠不能代替旅程完成判定**。
 - 禁止用 `G-DOM-<域>` 或「管理员场景」默认吞并该域全部 AC。域内按不同业务目标拆场景；同一目标共享旅程时须写出共同动机与连续基本流。
-- 场景完成表与 AC 矩阵分开对账：前者判用户目标，后者只判审计覆盖。启用 coverage profile 时，S-ID 只映射旅程步骤，场景重排不得改 Cell/Case/AC；场景数、AC 数和复验文件数均不代表组合覆盖。
+- 场景完成表与 AC 矩阵分开对账：前者判用户目标，后者只判审计覆盖。启用覆盖剖面（coverage profile）时，S-ID 只映射旅程步骤，场景重排不得改 Cell/Case/AC；场景数、AC 数和复验文件数均不代表组合覆盖。
 - 基本流之后执行适用的备选/异常流，并从同一真实入口验证恢复至异常前状态；高风险、权限、资金、不可逆项优先。
 
 ### 真实操作
@@ -163,7 +163,7 @@ metadata:
 - 页面/路由/控件清单属于审计覆盖，不代表业务旅程完成。控件 P 执行前锁定；获接受 DEFERRED 进 S，其余计划缺口进 G=P−O−S，并带稳定 control_id+证据+归因，禁止事后改列抽样或 S。
 - 当前路径连续两次无验证进展→换层重观察→换路径→达到单项预算后终止当前路径。随后保全证据、缩小作用域、写断点并选择下一独立旅程/READY 项。
 - 剩余阻塞全为会话内可获得的授权时，先按同因阻塞升级发一次聚合请求并按默认替代继续，不中断、不得直接 INTERIM；没有可执行项时才收判或报告。SINGLE_WRITER 按任务书 driver 与批次推进：无系统事件时直接进入下一批次，不创建无驱动的空转轮询。单写者遇长窗直接在同一任务书内登记 WAITING、解除条件、resumeAfter、超时和一次性收判，条件满足后回 READY；无触发能力或超时则转有归因 BLOCKED，继续其他独立项或出 INTERIM。**不重新生成、不重复授权、不切换并行模式。** PARALLEL_UNATTENDED 仅在真实并行/接管时按扩展契约处理，READY/WAITING 双空才 REPORTING。
-- **批次与交接**：批次默认=场景，含进入/退出条件、范围（S/AC/Case）、产物与判定点；批次退出即落 execution-log 并进入下一批，不等待操作者。宿主支持子代理时按批次分包，handoff 只传批次包并只回结论与证据路径（字段见 artifact §6.5）；主执行者保留总台账与全义务对账。
+- **批次与交接**：批次默认=场景，含进入/退出条件、范围（S/AC/Case）、产物与判定点；批次退出即落 execution-log 并进入下一批，不等待操作者。宿主支持子代理时按批次分包，交接包（handoff）只传批次包并只回结论与证据路径（字段见 artifact §6.5）；主执行者保留总台账与全义务对账。
 - CLOSED 只表示任务书义务已全量对账、本轮 AC/Case 已终态或归因、判定与缺口已登记且报告已签发，不表示任务书全部执行、产品全通过、缺陷修复、风险接受或轮次已闭合（轮次闭合状态见 §6）；证据完整性影响三态，不另行阻止 INTERIM 保底和 CLOSED。聊天版保底报告也算签发，但其结论只作审计，不作为复测回写、本轮判定或加钻深度的依据；其中的待办与缺陷条目可在生成期承接、开局对账登记（artifact-conventions §5.4）。
 
 ## 3 用户结果、证据与技术观察
@@ -219,5 +219,6 @@ metadata:
 - `reference/authorization-and-autonomy.md`：放权默认、零中断原则与阻塞式提问禁令、三层授权（L1 任务书自带授权/L2 专项确认与预授予、整档授予/L3 恒定禁止）、L2 默认替代路径、启动指令解释规则、执行前确认面与开局授权对账卡、异步同因升级、举证责任与决策权下放清单。
 - `reference/artifact-conventions.md`：报告产物；§4.5 为按需 Cell/Case/Run 与复验归格，§4.6 为当前判定与历史 Run 替代链，§4.7 为复测有效性、复测回写四件套与报告重签，§5.4 为交付物闭环矩阵与跨轮待办，§5.5 为执行自检表，§5.6 为轮次契约、交付门禁与闭合状态；§6.0 为所有模式共享的自主长任务内核，§6.1–6.4 的租约/CAS/fencing、物理队列、接管与收判包仅用于 PARALLEL_UNATTENDED。
 - `reference/icon-governance.md`：图标字典、执行就绪、结论可用性、轮次闭合状态、回测决策与当前判定/SUPERSEDED 替代链（ACG 主本的逐字镜像）。
+- `reference/terminology.md`：术语三档政策（保留英文 / 中文化 / 定义处双语）与推荐译名；persona 写作用户角色模型，不与权限「角色」混用。
 - `reference/tool-selection.md`、`runbook.md`：真实入口驱动能力、长链续跑与失效降级。
 - 生成侧分工：ACG `references/skill-interface.md`；任务书运行时不得依赖该指针。
