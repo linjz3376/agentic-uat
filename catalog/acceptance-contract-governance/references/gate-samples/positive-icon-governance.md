@@ -42,9 +42,9 @@
 
 | AC-ID | Case-ID | current_run_id | current_verdict | observed_at | evidence_ref | attribution | retest_reason | retest_outcome | supersedes_run_id | supplemental_run_ids | history_status | entry_form | evidence_kind | input_fidelity | action_origin | equivalence_ref |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| <AC-ID> | <Case-ID-A> | RUN-009 | PASS | 2026-01-02T00:00Z | E-009 | N/A | FIX_VERIFICATION | PASS | RUN-008 | N/A | CURRENT | GUI | PAGE | REAL_INPUT | REAL_UI_ACTION | N/A |
+| <AC-ID> | <Case-ID-A> | RUN-009 | PASS | 2026-01-02T00:00Z | E-009 | N/A | FIX_VERIFICATION | PASS | RUN-008 | N/A | CURRENT | GUI | PAGE | REAL_INPUT | REAL_ENTRY_ACTION | N/A |
 | <AC-ID> | <Case-ID-B> | RUN-004 | GATE_BLOCKED | 2026-01-01T00:00Z | E-004 | UNAUTHORIZED | N/A | N/A | N/A | N/A | CURRENT | GUI | ATTRIBUTION | N/A | N/A | N/A |
-| <AC-ID> | <Case-ID-C> | RUN-006 | HOLD_DECISION | 2026-01-01T00:00Z | E-006 | N/A | DECISION_REQUIRED | STILL_FAIL | N/A | N/A | CURRENT | GUI | PAGE | REAL_INPUT | REAL_UI_ACTION | N/A |
+| <AC-ID> | <Case-ID-C> | RUN-006 | HOLD_DECISION | 2026-01-01T00:00Z | E-006 | N/A | DECISION_REQUIRED | STILL_FAIL | N/A | N/A | CURRENT | GUI | PAGE | REAL_INPUT | REAL_ENTRY_ACTION | N/A |
 
 ## 历史 Run
 

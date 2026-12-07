@@ -261,7 +261,7 @@ Get-Content routes.txt -Encoding UTF8 | ForEach-Object {
 
 ## 14. 产品 AC 入口标签（仅 UI/MACHINE）
 
-产品 AC 主表每行操作列必须以 `[UI]` 或 `[MACHINE]` 开头且互斥；DOC/AUDIT 不得出现在 AC 主表。UI 包含人类 GUI/TUI/日常 CLI/API；MACHINE 必须另附真实机器/外部系统契约与自身凭据证明。
+产品 AC 主表每行操作列必须以 `[UI]` 或 `[MACHINE]` 开头且互斥；DOC/AUDIT 不得出现在 AC 主表。人类 GUI/TUI/CLI 界面与 HUMAN_API 的身份同归 [UI]；MACHINE 必须另附真实机器/外部系统契约与自身凭据证明。
 
 ```bash
 awk '/^#+ *3\. /{f=1;next} f && /^## (3\.5|4)([. ]|$)/{f=0} f' "$DOC" \
@@ -572,7 +572,7 @@ grep -nE 'ACTION|AC|SCENARIO|DOMAIN|GLOBAL|READY|WAITING|BUDGET_EXHAUSTED|OBSERV
 - [ ] ⛔/⏭️/❓/⚠️/🚫 门槛链接与登记正确，任务书 AC 状态列无 ⏸️，无内嵌状态
 - [ ] 环境前置可 GO/PARTIAL/NO-GO 判定
 - [ ] 完成准则 checklist 完整，含任务书全义务对账、真实动态操作、执行期抽样边界与 OMITTED 逐项举证（§32）
-- [ ] E2E 姿态与入口：产品 AC 仅用 `[UI]`/`[MACHINE]`；UI 包含人类 GUI/TUI/日常 CLI/API；MACHINE 必须有真实机器/外部系统契约和自身凭据，「无 UI/管理员/习惯 CLI」不成立；DOC 用 AUDIT-ID 且退出 AC/场景/需求分子/UAT 三态；无内部接口冒充入口；GUI 主界面可达却未做真实 GUI 事件=FAIL
+- [ ] E2E 姿态与入口：产品 AC 仅用 `[UI]`/`[MACHINE]`；人类 GUI/TUI/CLI 界面与 HUMAN_API 的身份同归 [UI]；MACHINE 必须有真实机器/外部系统契约和自身凭据，「无 UI/管理员/习惯 CLI」不成立；DOC 用 AUDIT-ID 且退出 AC/场景/需求分子/UAT 三态；无内部接口冒充入口；GUI 主界面可达却未做真实 GUI 事件=FAIL
 
 **G2 自包含与安全红线**
 - [ ] 零凭据明文，路径全为项目内相对路径或占位符
@@ -627,7 +627,7 @@ grep -nE 'ACTION|AC|SCENARIO|DOMAIN|GLOBAL|READY|WAITING|BUDGET_EXHAUSTED|OBSERV
 **G6 任意 Agent 可执行**
 - [ ] 任意 Agent 可执行：文档内嵌执行者手册（角色代入/工具要求/执行规程/判定纪律/降级路径），不依赖执行方拥有特定技能
 - [ ] 执行工具平台无关：不要求 OpenCode、特定浏览器驱动、固定凭据变量名或某个专用执行技能；工具要求写成可替代能力，缺工具时提供安全降级路径
-- [ ] 拟人纪律内嵌：真实 persona 从动机到最终结果连续走真实入口；人类 GUI/TUI/CLI/API 均属 UI，但 GUI 主界面可达时必须真实 GUI 事件，MACHINE 只给真机器调用方；源码/DB/日志仅辅证；多账户隔离；清场仅限本轮精确对象
+- [ ] 拟人纪律内嵌：真实 persona 从动机到最终结果连续走真实入口；人类 GUI/TUI/CLI 界面与 HUMAN_API 均归 [UI] 身份，但 GUI 主界面可达时必须真实 GUI 事件，MACHINE 只给真机器调用方；源码/DB/日志仅辅证；多账户隔离；清场仅限本轮精确对象
 - [ ] 多角色账户覆盖：按场景列出账户别名—角色/权限—用途映射；涉及多角色时分别用对应权限账户执行正反向旅程，验证跨角色边界；不得要求整轮只用一个账户，也不得用高权限账户代替低权限角色；仅单角色系统可声明单账户并给依据
 
 ### P2 偏离标注（低于基线=如实写偏离原因；不标注且低于基线=返工）
@@ -704,11 +704,11 @@ grep -nE 'ACTION|AC|SCENARIO|DOMAIN|GLOBAL|READY|WAITING|BUDGET_EXHAUSTED|OBSERV
 1. 入口举证卡入书：每 AC 一行，含 persona 日常入口形态、UI 可驱动性证据（分形态：GUI=路由/控件/可见结果/输入通道，TUI/CLI=终端读屏与命令回显，人类 API=调用方请求响应可见性，纯只读 GUI 写只读无写控件，MACHINE 写 N/A 并填理由列）、MACHINE 理由与「无 UI 或 UI 非该角色日常入口」举证、混合入口拆法、禁项核对。
 2. MACHINE 理由合法性：不得写「没有页面」「接口方便」「自动化省事」「GUI 跑不通」；必须是产品明确交付的机器调用方 + 自有凭据 + 公开契约。
 3. 混合入口拆分：配置/操作在 UI、判定在接口的**拆成两个 AC**（每 AC 只有一个互斥入口首令牌，不允许一个 AC 内两段不同入口）；配置 AC 标 `[UI]`，不得用接口代做；判定 AC 按调用方身份定级，人类调用方标 `[UI]` 人类 API 形态，机器调用方才标 `[MACHINE]`；不得先接口造配置再把整条记 MACHINE。
-4. 入口即判据：入口标识与界面形态随任务书冻结；执行期更改=新任务书开新轮；入口标错只登记 ⚠️ 并冻结该 AC，不得改标继续；入口不可驱动按六类归因（UNREACHABLE 须有限证明、UNAUTHORIZED、OBSERVABILITY_BLOCKED、获接受 DEFERRED、真实成本上限 BUDGET_EXHAUSTED），本可执行却未做=OMITTED/执行偏离；不换通道完成同一 AC；造数返回码不作通过依据；接口代做后补页面回显不算 UI 通过。
+4. 入口即判据：入口标识与入口形态随任务书冻结；执行期更改=新任务书开新轮；入口标错只登记 ⚠️ 并冻结该 AC，不得改标继续；入口不可驱动按六类归因（UNREACHABLE 须有限证明、UNAUTHORIZED、OBSERVABILITY_BLOCKED、获接受 DEFERRED、真实成本上限 BUDGET_EXHAUSTED），本可执行却未做=OMITTED/执行偏离；不换通道完成同一 AC；造数返回码不作通过依据；接口代做后补页面回显不算 UI 通过。
 5. 输入保真度：交互保真类断言（焦点、逐键、键盘、悬停、拖拽、对话框）必须真实输入事件；**公开 UI 驱动语义**须同时满足——作用于同一渲染控件、属驱动器对该控件公开的 UI 语义操作（如文件控件 set_input_files）、未直接调用组件内部方法/事件处理器/前端业务函数、继承等效替代五项证明（同入口、同前置、同动作语义、同断言、同证据强度）；直接调用组件内部方法不算 UI 操作，记执行偏离；`evaluate` 派发 DOM 合成事件不得作交互保真主证，其余用途登记降级。
 6. 证据同类：GUI 形态主证只能是页面截图/DOM 与页面文案，接口响应只进辅证；TUI/CLI 用终端读屏，人类 API 用调用方可见响应；MACHINE 只认调用方契约证据；证据类型与入口形态不匹配一律 PARTIAL 并登记，不得判通过。
-7. 机检一致性：逐 AC 核对入口标识、界面形态、证据类型、动作来源；`entry_form`、`evidence_kind`、`input_fidelity`、`action_origin`、`equivalence_ref` 随当前判定登记；GUI 配接口主证、MACHINE 配页面截图、合成事件充当交互保真主证、接口代做后补页面回显均判不合格。
-8. 模型推演：①UI 导入 AC 用 curl 调 import 接口 → 接口代 UI，改 ⛔；②UI 排序 AC 用 list 接口看字段 → 同上；③配置在明细树填值、判定在 query 接口 → 混合入口未拆成两个 AC；④GUI 跑不通就改标 MACHINE 或入口标错直接改标 → 执行期改判据，违规；⑤用驱动器对该文件控件公开语义操作 set_input_files、满足五项等效证明且页面行可见 → 可登记等价真实操作；⑥直接调用组件内部 upload 方法后截图 → 不算 UI 操作，记偏离；⑦evaluate 派发 DOM 事件后判焦点/逐键断言通过 → 输入保真不足，降 PARTIAL；⑧接口导入后补页面回显截图 → 动作来源不符，不得判通过。
+7. 机检一致性：逐 AC 核对入口标识、入口形态、证据类型、动作来源；`entry_form`、`evidence_kind`、`input_fidelity`、`action_origin`、`equivalence_ref` 随当前判定登记；GUI 配接口主证、MACHINE 配页面截图、合成事件充当交互保真主证、接口代做后补页面回显均判不合格。
+8. 模型推演：①UI 导入 AC 用 curl 调 import 接口 → 接口代 UI，改 ⛔；②UI 排序 AC 用 list 接口看字段 → 同上；③配置在明细树填值、判定在 query 接口 → 混合入口未拆成两个 AC；④GUI 跑不通就改标 MACHINE 或入口标错直接改标 → 执行期改判据，违规；⑤用驱动器对该文件控件公开语义操作 set_input_files、满足五项等效证明且页面行可见 → 可登记等价真实操作；⑥直接调用组件内部 upload 方法后截图 → 不算 UI 操作，记偏离；⑦evaluate 派发 DOM 事件后判焦点/逐键断言通过 → 输入保真不足，降 PARTIAL；⑧接口导入后补页面回显截图 → 动作来源不符，不得判通过；⑨人类运维用 curl 做验收 → 形态 HUMAN_API、身份 [UI]，不得标 MACHINE，也不得称作界面操作；⑩把 API 当作 UI 形态 → 形态错误，UI 仅含 GUI/TUI/CLI。
 
 **正反样例**：`positive-execution-book.md` 的入口举证与证据同类行展示合法形态；`negative-execution-book.md` 的「入口纪律负例」逐条拦截接口代 UI、混合入口不拆、执行期换入口、合成事件冒充真实输入。
 

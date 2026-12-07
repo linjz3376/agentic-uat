@@ -1,9 +1,9 @@
 ---
 name: simulated-user-acceptance
-description: "Use when 执行模拟用户验收（UAT）：代入用户角色模型（persona），从真实入口连续走完业务旅程，并按该入口可观察结果判定。人类 GUI/TUI/CLI/API 恒为 [UI]，MACHINE 仅用于真实机器/外部系统调用方，内部接口只作辅证。长链任务按场景分批（batch），任务书声明续跑驱动器（driver），持续推进义务与五种回合结束许可，EARLY_EXIT 与 PAUSED_AT_TURN 不得冒充收口，预算只触发检查点。覆盖任务书全义务对账、UI 主证归档、L1/L2/L3 覆盖、阻塞归因审计、复测回写与三态报告（INTERIM/FINAL-WITH-GAPS/FINAL）、轮次闭合状态。"
+description: "Use when 执行模拟用户验收（UAT）：代入用户角色模型（persona），从真实入口连续走完业务旅程，并按该入口可观察结果判定。人类 GUI/TUI/CLI 与 HUMAN_API 恒为 [UI]，MACHINE 仅用于真实机器/外部系统调用方，内部接口只作辅证。长链任务按场景分批（batch），任务书声明续跑驱动器（driver），持续推进义务与五种回合结束许可，EARLY_EXIT 与 PAUSED_AT_TURN 不得冒充收口，预算只触发检查点。覆盖任务书全义务对账、UI 主证归档、L1/L2/L3 覆盖、阻塞归因审计、复测回写与三态报告（INTERIM/FINAL-WITH-GAPS/FINAL）、轮次闭合状态。"
 license: MIT
 metadata:
-  version: "3.13.5"
+  version: "3.13.6"
   author: "linjz"
   platforms: "linux, macos, windows"
   category: [qa, uat, execution]
@@ -92,13 +92,14 @@ metadata:
 
 | 标识 | 仅适用于 | 主证 |
 |---|---|---|
-| `[UI]` | **人类 persona** 的产品交互界面：GUI、TUI，以及人类技术用户日常使用的 CLI/API | 页面截图/DOM、终端读屏/输出、调用方可见请求响应及最终用户结果 |
+| `[UI]` | **人类 persona** 的人机界面：GUI、TUI、CLI；人类技术用户的 API 调用是独立形态 `HUMAN_API`，**不是界面**，身份仍归本类 | GUI=页面截图/DOM；TUI/CLI=终端读屏/输出；HUMAN_API=调用方可见请求响应及最终用户结果 |
 | `[MACHINE]` | 产品明确交付的机器/外部系统调用方，使用自身凭据和公开调用契约 | 契约响应、业务错误码、关键字段、调用方状态；有状态变更时另核幂等与副作用 |
 | `[DOC]` | 非产品交互的独立审计 | 仅对账报告，不是 UAT AC |
 
-- 人类管理员、人类运维、人类开发者使用 CLI/API 时仍属 `[UI]`（人类界面），不得借 MACHINE 绕过拟人旅程。
-- **形态绑定**：`[UI]` 只判定「这是人类界面」，**不授予通道选择权**。persona 的日常界面形态（GUI / TUI / CLI / API）由任务书锁定，属于该 AC 判据的一部分；GUI 形态的 persona 不得改用 CLI/API 完成同一 AC，反之亦然。人类技术用户的 CLI/API 仍是 UI，但其主证是终端读屏或调用方可见结果，不能顶替 GUI 形态的页面主证。
-- **入口锁定**：AC 的入口标识与界面形态一经签发，执行期不得更改；改入口=改判据=由生成侧开新轮。入口标错只登记 ⚠️ 治理事件并冻结该 AC，不得执行期改标继续。入口不可驱动按六类归因落判：外部不可达 UNREACHABLE（须有限证明，不能只凭一次跑不通）、未授权 UNAUTHORIZED、观测失效 OBSERVABILITY_BLOCKED、获接受延期 DEFERRED、真实成本上限 BUDGET_EXHAUSTED；本可执行却未做=OMITTED/执行偏离，不得借 UNREACHABLE 包装。**不得换通道完成同一 AC**。造数可用接口，但造数返回码不得作为该 AC 的通过依据，须登记前缀与清场债务。
+- 人类管理员、人类运维、人类开发者使用 CLI/API 时仍属 `[UI]`（人类入口），不得借 MACHINE 绕过拟人旅程。
+- **API 不是 UI 形态**：GUI/TUI/CLI 是人机界面，API 是编程契约。归属看**调用方身份**而非传输协议——人类技术用户用 API，形态记 `HUMAN_API`、身份 `[UI]`；产品明确交付的机器调用方才记 `MACHINE_API`、身份 `[MACHINE]`。不得因为用了 API 就把人类操作改标 MACHINE，也不得把 API 调用称作界面操作。
+- **形态绑定**：`[UI]` 只判定「这是人类入口」，**不授予通道选择权**。persona 的日常入口形态（GUI / TUI / CLI / 人类 API）由任务书锁定，属于该 AC 判据的一部分；GUI 形态的 persona 不得改用 CLI/API 完成同一 AC，反之亦然。人类技术用户的 CLI 是界面、API 是 HUMAN_API，二者同归 [UI]，但其主证是终端读屏或调用方可见结果，不能顶替 GUI 形态的页面主证。
+- **入口锁定**：AC 的入口标识与入口形态一经签发，执行期不得更改；改入口=改判据=由生成侧开新轮。入口标错只登记 ⚠️ 治理事件并冻结该 AC，不得执行期改标继续。入口不可驱动按六类归因落判：外部不可达 UNREACHABLE（须有限证明，不能只凭一次跑不通）、未授权 UNAUTHORIZED、观测失效 OBSERVABILITY_BLOCKED、获接受延期 DEFERRED、真实成本上限 BUDGET_EXHAUSTED；本可执行却未做=OMITTED/执行偏离，不得借 UNREACHABLE 包装。**不得换通道完成同一 AC**。造数可用接口，但造数返回码不得作为该 AC 的通过依据，须登记前缀与清场债务。
 - 机器身份必须有真实产品契约，不能只因「没有页面」就成立。纯只读 MACHINE 不得为取证另造副作用。
 - 内部接口、DB、日志、源码永远不是 persona 产品入口，只能作预声明辅证或技术诊断。
 
@@ -238,7 +239,7 @@ metadata:
 
 ## 7 参考（按职责取用）
 
-- `reference/gui-tui-cli.md`：人类 GUI/TUI/CLI/API 与真机器入口边界。
+- `reference/gui-tui-cli.md`：人类 GUI/TUI/CLI/HUMAN_API 与真机器入口边界。
 - `reference/boundary-derivation.md`、`method-coverage.md`：旅程深度、风险档、异常恢复和技术观察。
 - `reference/defect-classification.md`：用户语言缺陷、分类和 P 级。
 - `reference/authorization-and-autonomy.md`：放权默认、零中断原则与阻塞式提问禁令、三层授权（L1 任务书自带授权/L2 专项确认与预授予、整档授予/L3 恒定禁止）、L2 默认替代路径、启动指令解释规则、执行前确认面与开局授权对账卡、异步同因升级、举证责任与决策权下放清单。

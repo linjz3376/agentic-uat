@@ -87,6 +87,9 @@
 | Pairwise | 成对组合（Pairwise） | Pairwise | 组合抽样方法名 |
 | single writer | 单写者 | 单写者 | 模式枚举仍写 SINGLE_WRITER |
 | simulated user | 模拟用户 | 模拟用户 | 技能名保留英文 |
+| UI | 人机界面（GUI/TUI/CLI） | 人机界面 | UI 只指界面形态；标识 `[UI]` 表示人类入口身份，不等于「API 也是界面」 |
+| HUMAN_API | 人类 API 形态（HUMAN_API） | 人类 API | 人类技术用户的编程入口，不是界面；主证为调用方可见响应与最终业务结果 |
+| MACHINE_API | 机器 API 形态（MACHINE_API） | 机器 API | 产品明确交付的机器调用方，身份 `[MACHINE]` |
 
 ## 5 常见误用
 

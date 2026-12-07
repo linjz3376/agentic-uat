@@ -166,8 +166,8 @@ BLOCKED → 归因审计
 | `retest_outcome` | 复测时必填 | PASS/STILL_FAIL/PARTIAL/NO_REPRO/INVALID（PARTIAL 指结论部分通过，与 assertionCoverage=PARTIAL 是两个轴；非修复验证的复测同样按观察结果登记）；`NO_REPRO` 与 `INVALID` 的 Run 不参与基线选择 |
 | `supersedes_run_id` | 新基线替代旧基线时必填 | 被替代的上一基线 Run；较晚 PARTIAL 不写此字段 |
 | `history_status` | 是 | CURRENT；每个 AC/Case 只有一条 |
-| `entry_form`、`evidence_kind` | 是 | 入口形态（GUI/TUI/CLI/人类 API/MACHINE）与证据类型（页面/终端/调用方/契约）。合法 BLOCKED 用 `ATTRIBUTION`（归因证明）、⏭️ 用 `EXISTENCE`（存在性证据），无产品执行 Run 时可 N/A；同类强制只约束实际产品执行与 PASS 判定，不匹配降 PARTIAL |
-| `input_fidelity`、`action_origin` | UI 执行必填，非 UI 写 N/A | 输入保真度=真实输入事件/公开 UI 驱动语义/DOM 合成事件/接口调用；动作来源=真实 UI 操作/造数/辅证。接口代做不得标真实 UI 操作，接口代做后补页面回显不算 UI 通过 |
+| `entry_form`、`evidence_kind` | 是 | 入口形态（GUI/TUI/CLI/HUMAN_API/MACHINE_API）与证据类型（页面/终端/调用方/契约）。合法 BLOCKED 用 `ATTRIBUTION`（归因证明）、⏭️ 用 `EXISTENCE`（存在性证据），无产品执行 Run 时可 N/A；同类强制只约束实际产品执行与 PASS 判定，不匹配降 PARTIAL。旧值 `MACHINE` 仅作历史别名，等同 `MACHINE_API`，不再新写 |
+| `input_fidelity`、`action_origin` | 主操作必填（人类与机器入口均必填），无产品执行 Run 时可 N/A | 输入保真度=真实输入事件/公开 UI 驱动语义/DOM 合成事件/接口调用；动作来源=真实入口动作/造数/辅证。接口代做不得标真实入口动作，接口代做后补页面回显不算 UI 通过。HUMAN_API 主操作的 input_fidelity 记 `API_CALL` 是合法形态，不作降级；GUI 形态记 `API_CALL` 才是旁路。旧值 `REAL_UI_ACTION` 仅作历史别名，等同 `REAL_ENTRY_ACTION` |
 | `equivalence_ref` | GUI 公开 UI 驱动语义等价登记时必填 | 同一渲染控件锚点+等效替代五项证明（同入口、同前置、同动作语义、同断言、同证据强度）；直接调用组件内部方法不得登记；TUI/CLI、人类 API 等无渲染控件的等价只写五项证明，本字段可 N/A |
 
 规则：
@@ -332,7 +332,7 @@ BLOCKED → 归因审计
 | 31 | 轮次契约：轮次 ID=任务书 ID 且命名唯一（每次生成任务书即一轮开始，命名不同即不同轮次）；执行中断在同轮同报告根续跑；收口后的补测与复验由新任务书开新轮，未在已启动的轮次里改书；execution-log 头部有输入冻结声明（任务书 ID 与判据哈希、启动指令摘要、环境与构建、台账快照、承接条目），轮中被测构建变更已登记偏离；报告头 `轮次门禁` 十项（RG1 至 RG10）逐项有结果、`轮次闭合状态` 与报告状态和结论可用性按 §5.6 派生一致；未闭合项清单带原因、关闭事件与去向；`UNCLOSED` 时全部对外表述为「已收口·未闭合」（活动 `PAUSED_AT_TURN` 例外，只写「已暂停·未闭合」且未 CLOSED）、未出现「完成/已验收/已交付完成」；收口回执末行为 `轮次闭合状态=<值>`；轮次索引已登记本轮行或已声明「轮次索引待登记」 |
 | 32 | 任务书忠实执行：全义务清单覆盖指定 AC/Case 操作与主次断言、场景基本/备选/异常+恢复/交接、G0、DOC AUDIT、清场、指定产物和完成准则；每项有原文锚、实际动作、实际结果（产品入口或审计/交付）、证据与状态/偏差。注入/构造/调用/点击/触发/并发/恢复等动态操作有真实动作，未用源码/grep/静态分支/外围响应/存量数据冒充；套件输出逐断言归格，生成期抽样未减少执行期 AC、场景流、旅程或路由；OMITTED 逐项有补做尝试或明确未尝试，无法补做依据在条件和预算仍具备时可写 N/A；UI PASS 主证判定时已落 evidence/；UAT 轮次中，任一义务未执行且未合法归因、无映射或冒充已执行均 INTERIM+RETEST_REQUIRED+UNCLOSED；DOC-only 不套三态/RG/轮次闭合，只记已核/未核+去向 |
 | 33 | 长链批次与驱动：批次表已解析（默认一场景一批次），每批进入/退出条件、范围与判定点齐；driver 已按声明执行，`external_trigger` 已在 PREFLIGHT 物化并验证（失败即改 `self_loop`）；每回合收尾七项齐全 `batch= / state= / next_action= / resume= / remaining_obligations= / evidence_landed= / cleanup_debt=`，`resume=` 含轮次 ID、报告根、execution-log 路径与续跑纪律；无「请说继续」依赖；无未补救 `EARLY_EXIT`（回合结束必属五种许可之一，含已物化触发的调度续跑），未补救前未 CLOSED；⑤调度续跑有真实进展、未连续两次无新观察空转，未消费调度续跑未 CLOSED；活动 `PAUSED_AT_TURN` 未 CLOSED、未进 FINAL 系且只写「已暂停·未闭合」；预算未耗尽未被用作收口理由，`BUDGET_EXHAUSTED` 附真实消耗；未为续跑降级入口、减断言或跳过异常恢复；子代理 handoff 只传批次包并只回结论与证据路径 |
-| 34 | 入口纪律：每 AC 有入口举证卡（persona 日常入口形态、分形态 UI 可驱动性证据、MACHINE 理由与举证、混合入口拆成两个 AC）；执行期未改入口标识或界面形态，入口标错只记 ⚠️ 并冻结；入口不可驱动按六类归因，未把本可做项包装成 UNREACHABLE；当前判定登记 entry_form/evidence_kind/input_fidelity/action_origin，等价登记带 equivalence_ref；GUI 形态主证为页面截图/DOM 与页面文案，接口响应只进辅证；MACHINE 只认调用方契约证据；交互保真断言用真实输入事件，公开 UI 驱动语义满足同一渲染控件与五项等效证明，未直接调用组件内部方法，DOM 合成事件未作交互保真主证；接口代做后补页面回显未判通过；证据与入口不匹配项已降 PARTIAL；造数返回码未作通过依据 |
+| 34 | 入口纪律：每 AC 有入口举证卡（persona 日常入口形态、分形态 UI 可驱动性证据、MACHINE 理由与举证、混合入口拆成两个 AC）；执行期未改入口标识或入口形态，入口标错只记 ⚠️ 并冻结；入口不可驱动按六类归因，未把本可做项包装成 UNREACHABLE；当前判定登记 entry_form/evidence_kind/input_fidelity/action_origin，等价登记带 equivalence_ref；GUI 形态主证为页面截图/DOM 与页面文案，接口响应只进辅证；MACHINE 只认调用方契约证据；交互保真断言用真实输入事件，公开 UI 驱动语义满足同一渲染控件与五项等效证明，未直接调用组件内部方法，DOM 合成事件未作交互保真主证；接口代做后补页面回显未判通过；证据与入口不匹配项已降 PARTIAL；造数返回码未作通过依据 |
 
 ### 5.6 轮次契约与交付门禁
 

@@ -7,6 +7,10 @@
 
 > 条目格式（2026-11-23 owner 裁定）：一律 `## 版本号 标题` 标题级，全文统一——禁止 bullet/粗体 bullet 等混排形态。标题一律「版本号+批名」短形态，叙事性内容（立法经过/owner 引语/删除阀）一律下沉正文，禁止入题。
 
+## 3.13.6 入口身份与形态双轴批
+
+与 ACG 1.13.6 同步。决策：采纳「API 不是 UI 形态」，不采纳「API 一律进 MACHINE」。UI 本义是人机界面，GUI/TUI/CLI 是界面，API 是编程契约；但归属按**调用方身份**而非传输协议——人类技术用户用 API 做验收，判定对象仍是人能否达成业务目标，形态记 `HUMAN_API`、身份 `[UI]`；产品明确交付的机器调用方才记 `MACHINE_API`、身份 `[MACHINE]`。落地：入口互斥表 [UI] 行改为「GUI/TUI/CLI 界面 + HUMAN_API 独立形态（不是界面）」并给分形态主证；新增「API 不是 UI 形态」条，禁止因用 API 把人类操作改标 MACHINE，也禁止把 API 调用称作界面操作；形态绑定的形态枚举改为 GUI/TUI/CLI/人类 API；ACG 入口二分改身份×形态双轴，判定 AC 继续按调用方身份；术语表补 UI/HUMAN_API/MACHINE_API 定义，self-check §34 推演增⑨⑩，双模板举证卡形态占位同步。GUI 拟人硬闸、输入保真度与证据同类闸不变，`entry_form` 形态枚举定为 GUI/TUI/CLI/HUMAN_API/MACHINE_API（旧值 MACHINE 仅作历史别名），`action_origin` 以 REAL_ENTRY_ACTION 覆盖人类 API 主操作（旧值 REAL_UI_ACTION 仅作历史别名），HUMAN_API 的 input_fidelity 记 API_CALL 属合法形态。frontmatter routing 不变，description 仅同步形态措辞。独立复核后同批修订：机读枚举 `entry_form` 统一为 GUI/TUI/CLI/HUMAN_API/MACHINE_API（旧 MACHINE 仅历史别名）；`action_origin` 改 REAL_ENTRY_ACTION 覆盖人类 API 主操作（旧 REAL_UI_ACTION 仅历史别名），必填条件按主操作而非「UI 形态」；HUMAN_API 的 input_fidelity 记 API_CALL 属合法形态；正文「界面形态」统一为「入口形态」，清除「API 属人类界面」残留措辞。第二轮复核余项同批修完：双模板填写占位「非 UI 写 N/A」改「非主操作写 N/A」；ACG「人类入口」、gui-tui-cli「真实入口」、gates、pitfalls、README 的 CLI/API 属 UI 旧表述统一为「CLI 是界面、API 是 HUMAN_API，身份同归 [UI]」。
+
 ## 3.13.5 入口举证、入口锁定与输入保真批
 
 与 ACG 1.13.5 同步。针对「接口能跑通被当成界面能跑通」：①保留「人类 GUI/TUI/CLI/API 均属 [UI]」的身份定义，新增**形态绑定**——[UI] 只判定人类界面，不授予通道选择权；persona 日常界面形态随任务书锁定为判据一部分，GUI 形态不得改用 CLI/API 完成同一 AC，反之亦然。②**入口锁定**：入口标识与界面形态一经签发，执行期不得更改，改入口=改判据=新任务书开新轮；入口不可驱动只记 ⛔（UNREACHABLE/DEFERRED）并留证，不得换通道完成同一 AC；造数可用接口但返回码不作通过依据。③**输入保真度分级**：真实输入事件＞组件语义调用＞DOM 合成事件＞接口调用（接口不是 UI）；交互保真类断言（焦点、逐键、键盘、悬停、拖拽、对话框）必须真实输入事件；组件语义调用须驱动真实产品行为并留页面可观察结果才登记等价；`evaluate` 派发 DOM 合成事件不得作交互保真主证。④**证据同类闸**：GUI 形态主证只能是页面截图/DOM 与页面文案，接口响应只进辅证；MACHINE 只认调用方契约证据；证据与入口形态不匹配一律 PARTIAL，不得判通过。⑤GUI 可驱动性改为生成期举证（页面存在、路由可达、控件可点、结果可见、输入通道可用），执行期不得以跑不通改判入口。⑥同步 artifact 自检 #34 与常见错误四行、self-check §34、双模板 §3.E 入口举证卡与完成准则/执行者手册、正反样例；ACG 加入口举证卡、混合入口强制拆分、入口即判据与入口证据一致性机检。frontmatter description/routing 不变。
