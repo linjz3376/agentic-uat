@@ -3,7 +3,7 @@ name: simulated-user-acceptance
 description: "Use when 执行模拟用户验收（UAT）：代入用户角色模型（persona），从真实入口连续走完业务旅程，并按该入口可观察结果判定。人类 GUI/TUI/CLI/API 恒为 [UI]，MACHINE 仅用于真实机器/外部系统调用方，内部接口只作辅证。长链任务按场景分批（batch），任务书声明续跑驱动器（driver），持续推进义务与五种回合结束许可，EARLY_EXIT 与 PAUSED_AT_TURN 不得冒充收口，预算只触发检查点。覆盖任务书全义务对账、UI 主证归档、L1/L2/L3 覆盖、阻塞归因审计、复测回写与三态报告（INTERIM/FINAL-WITH-GAPS/FINAL）、轮次闭合状态。"
 license: MIT
 metadata:
-  version: "3.13.4"
+  version: "3.13.5"
   author: "linjz"
   platforms: "linux, macos, windows"
   category: [qa, uat, execution]
@@ -97,10 +97,14 @@ metadata:
 | `[DOC]` | 非产品交互的独立审计 | 仅对账报告，不是 UAT AC |
 
 - 人类管理员、人类运维、人类开发者使用 CLI/API 时仍属 `[UI]`（人类界面），不得借 MACHINE 绕过拟人旅程。
+- **形态绑定**：`[UI]` 只判定「这是人类界面」，**不授予通道选择权**。persona 的日常界面形态（GUI / TUI / CLI / API）由任务书锁定，属于该 AC 判据的一部分；GUI 形态的 persona 不得改用 CLI/API 完成同一 AC，反之亦然。人类技术用户的 CLI/API 仍是 UI，但其主证是终端读屏或调用方可见结果，不能顶替 GUI 形态的页面主证。
+- **入口锁定**：AC 的入口标识与界面形态一经签发，执行期不得更改；改入口=改判据=由生成侧开新轮。入口标错只登记 ⚠️ 治理事件并冻结该 AC，不得执行期改标继续。入口不可驱动按六类归因落判：外部不可达 UNREACHABLE（须有限证明，不能只凭一次跑不通）、未授权 UNAUTHORIZED、观测失效 OBSERVABILITY_BLOCKED、获接受延期 DEFERRED、真实成本上限 BUDGET_EXHAUSTED；本可执行却未做=OMITTED/执行偏离，不得借 UNREACHABLE 包装。**不得换通道完成同一 AC**。造数可用接口，但造数返回码不得作为该 AC 的通过依据，须登记前缀与清场债务。
 - 机器身份必须有真实产品契约，不能只因「没有页面」就成立。纯只读 MACHINE 不得为取证另造副作用。
 - 内部接口、DB、日志、源码永远不是 persona 产品入口，只能作预声明辅证或技术诊断。
 
-**GUI 拟人硬闸**：若人类 persona 的日常主界面是 GUI 且 GUI 可达，必须使用真实 GUI 事件（点击/逐键输入/选择/滚动/键盘/对话框）完成旅程。TUI/CLI/API 只有在确为该 persona 的日常真实入口且匹配业务目标时才可使用；不得为自动化方便、证据省事或绕过 UI 缺陷而替代 GUI。载体不能驱动 GUI 时按最小作用域 BLOCKED/偏离，不得把可用 GUI 错记为无入口。
+**GUI 拟人硬闸**：若人类 persona 的日常主界面是 GUI 且 GUI 可达，必须使用真实 GUI 事件（点击/逐键输入/选择/滚动/键盘/对话框）完成旅程。TUI/CLI/API 只有在确为该 persona 的日常真实入口且匹配业务目标时才可使用；不得为自动化方便、证据省事或绕过 UI 缺陷而替代 GUI。载体不能驱动 GUI 时按最小作用域 BLOCKED/偏离，不得把可用 GUI 错记为无入口。**GUI 可驱动性必须在生成期举证**（页面存在、路由可达、控件可点、结果可见、输入通道可用），执行期不得以「跑不通」为由改判入口。
+
+**输入保真度分级**：真实输入事件 ＞ 公开 UI 驱动语义 ＞ DOM 合成事件 ＞ 接口调用（GUI 形态下接口不是 UI 主证；人类日常 API 属 `[UI]` 的人类 API 形态，主证是调用方可见响应）。交互保真类断言（焦点、逐键输入、键盘、悬停、拖拽、对话框）必须使用真实输入事件。**公开 UI 驱动语义**只有同时满足才可登记为等价真实操作：作用于任务书指定的同一渲染控件、属驱动器对该控件公开的 UI 语义操作（如文件控件的 set_input_files）、未直接调用组件内部方法/事件处理器/前端业务函数，并继承等效替代五项证明（同入口、同前置、同动作语义、同断言、同证据强度）；直接调用组件内部方法不算 UI 操作，记执行偏离。用 `evaluate` 派发 DOM 合成事件不得作为交互保真断言的主证，其余用途须登记降级。
 
 ### 执行模式（与测试风险档正交）
 
@@ -172,6 +176,7 @@ metadata:
 
 - 每个真实 click/fill/select/check/keyboard/终端输入后，必须断言至少一种入口侧可观察变化。无变化时幂等重试一次，仍无变化记缺陷候选并推进其他独立项。
 - 禁止 fire-and-forget，禁止 goto+截图冒充操作，禁止用造数返回码判产品通过。
+- 禁止用接口调用、脚本造数或 DOM 合成事件冒充真实 UI 操作：接口跑通只证明系统能力，不证明人能在界面完成；合成事件不证明真实输入路径可用。
 - GUI/TUI 六纪律：焦点自查、会话寻址、当前实测截图/读屏推导操作点、最小化窗口先恢复、视觉判断在环、宿主异常仅按授权恢复规程。
 - prompt/confirm/alert 适用时确认/取消双路径各验一次；下载捕获真实事件、文件名和字节数。
 - 操作者共享桌面、窗口变化或锁屏只停相关路径；不得盲打或全轮空等。
@@ -188,6 +193,7 @@ metadata:
 ## 3 用户结果、证据与技术观察
 
 - 判定同时刻留证；人类 GUI 用截图/DOM，TUI/CLI 用终端读屏/输出，人类 API 用调用方可见响应及最终业务结果，MACHINE 用调用方契约证据。
+- **证据同类闸**：证据类型必须与入口形态同类——GUI 形态的主证只能是页面截图/DOM 与页面文案，接口响应只进辅证列；TUI/CLI 形态用终端读屏，人类 API 形态用调用方可见响应；MACHINE 只认调用方契约证据，不认页面截图。证据类型与入口形态不匹配一律 PARTIAL 并登记，不得判通过。
 - 启用 coverage profile 时，Run 主表一行一次执行，Run-Case 明细一行一个 Run×Case并逐断言留证；同 Case 以本轮同环境同判据的最新完整 FULL 有效 Run-Case 作基线（`retest_outcome=NO_REPRO` 或 `INVALID` 的复测 Run 不参与基线选择）；较晚 PARTIAL 只补充或降级，部分 ✅不整体翻绿，部分 ❌必须覆盖旧 ✅并阻止 Case/AC ✅，无完整基线时部分 ✅只能 PARTIAL。REVERIFY 以 reverify_of 核身份。AC 聚合主/次所有计划断言，次失败不得判 AC ✅。
 - 凡被计划 Run-Case、Case 状态、AC 判定、报告主证或覆盖分子引用的证据均须归格，改标 UNMAPPED_OBSERVATION 不能豁免；只有 EXPLORATORY、Case/AC/Cell=N/A 且无任何计划引用的观察才合法 UNMAPPED_OBSERVATION；普通无引用附件记 UNREFERENCED_ARTIFACT，均不机械改变三态但也零 credit。⏭️ 可凭存在性证据、BLOCKED 可凭归因证明闭合，不强迫伪造产品执行 Run。
 - 证据降级链：截图→DOM→NET→TIME；无法观察产品结果记 OBSERVABILITY_BLOCKED，已见结果但缺主证最高 PARTIAL，事后补证不升级原判定。UI PASS 的该形态主证（GUI=截图/DOM，TUI/CLI=终端读屏/输出，人类 API=调用方可见响应+最终业务结果）必须在判定时落入本轮 `evidence/` 并可反查；未归档一律 PARTIAL、不计 UI 主证覆盖，事后补证不升级原判定。

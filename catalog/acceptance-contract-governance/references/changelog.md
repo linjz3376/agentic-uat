@@ -8,6 +8,12 @@
 
 > 条目格式（2026-11-23 owner 裁定）：一律 `## 版本号 标题` 标题级，全文统一——禁止 bullet/粗体 bullet 等混排形态。标题一律「版本号+批名」短形态，叙事性内容（立法经过/owner 引语/删除阀）一律下沉正文，禁止入题。
 
+## 1.13.5 入口举证、入口锁定与输入保真批
+
+与 SUA 3.13.5 同步。生成期补上入口定级的举证环节：①新增**入口举证卡**（每 AC 一行：persona 日常入口形态、UI 可驱动性证据、MACHINE 理由与「无 UI 或 UI 非该角色日常入口」举证、混合入口拆法、禁项核对），不得以没有页面、接口方便、自动化省事、GUI 跑不通作为 MACHINE 理由；双模板新增 §3.E。②**混合入口强制拆分**：配置/操作在 UI、判定在接口的拆成两段或两个 AC，配置段标 [UI] 不得接口代做，判定段标 [MACHINE] 写契约断言；禁止先接口造配置再把整条记 MACHINE。③**入口即判据**：入口标识与界面形态随任务书冻结，执行期更改必须新任务书开新轮，只能记 ⛔ 留证，不换通道。④**入口与证据一致性机检**：GUI 配接口主证、MACHINE 配页面截图、合成事件充当交互保真主证均不合格并降 PARTIAL。⑤self-check 新增 §34（含八项核验与六条推演），交付前与 §30、§33 一并执行；工作流第 5 步要求每点附卡，完成准则与执行者手册同步。SUA 同步形态绑定、入口锁定、输入保真度与证据同类闸。frontmatter description/routing 不变。
+
+⑥第二轮复核：首轮 P1 清零，余 P2 修完——双模板当前判定表与 icon schema 补五字段，evidence_kind 增 ATTRIBUTION/EXISTENCE/N/A，equivalence_ref 控件锚点限定 GUI，举证卡占位同步两个 AC 与调用方身份。frontmatter description/routing 不变。
+
 ## 1.13.4 frontmatter 中文成段与路由双语批
 
 与 SUA 3.13.4 同步。description 补英文对象名 `acceptance contract / test task book`，保持中文成段；routing.examples 增英文原话样本（generate a UAT task book for this module / generate a full-project acceptance task book / review whether the acceptance points are complete），cues 增 task book、generate、review、acceptance points、test plan 与中文范围词 全项目、验收任务书，negative_examples 增 revise the skill、execute the task book、run the acceptance tests；name、tags、category、platforms 不动。路由回归用词面层可复核脚本：改动前 43 项 8 失败，改动后 57 项 0 失败，语义层命中需路由插件实测。SUA 同步 description 中文成段与双语样本。独立复核指出裸英文动词 cue 的域外误路由与回归断言不可证伪，同批修订：cue 改短语级、平票弃权、负例人工标注期望、留出集与探针零重叠；再修执行侧共享名词与非领域 cue，翻译类话术显式登记负例并加通用域外排除，最终 76 项 0 失败（probe 18），词面层对同名词语义域外请求的不可分性如实声明。正文与机读契约不变。

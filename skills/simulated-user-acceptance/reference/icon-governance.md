@@ -298,6 +298,11 @@ current_judgment:
   retest_reason: FIX_VERIFICATION | EVIDENCE_COMPLETION | REGRESSION | DECISION_REQUIRED | OTHER
   retest_outcome: PASS | STILL_FAIL | PARTIAL | NO_REPRO | INVALID | null（非复测 Run 为 null）
   supersedes_run_id: <被替代的上一基线 Run-ID | null>
+  entry_form: GUI | TUI | CLI | HUMAN_API | MACHINE
+  evidence_kind: PAGE | TERMINAL | CALLER | CONTRACT | ATTRIBUTION | EXISTENCE | null
+  input_fidelity: REAL_INPUT | PUBLIC_UI_DRIVER | SYNTHETIC_DOM | API_CALL | null
+  action_origin: REAL_UI_ACTION | DATA_SEEDING | AUXILIARY | null
+  equivalence_ref: <GUI 公开 UI 驱动语义等价登记：同一渲染控件锚点+五项等效证明；其他形态或不等价为 null>
   supplemental_run_ids: [<较晚 PARTIAL Run-ID，只补充或降级当前判定>]
   history_status: CURRENT
 ```
@@ -457,6 +462,11 @@ current_judgment:
   retest_reason: FIX_VERIFICATION
   retest_outcome: PASS
   supersedes_run_id: RUN-008
+  entry_form: GUI
+  evidence_kind: PAGE
+  input_fidelity: REAL_INPUT
+  action_origin: REAL_UI_ACTION
+  equivalence_ref: null
   supplemental_run_ids: []
   history_status: CURRENT
 

@@ -204,6 +204,18 @@ L3 恒定禁止：<清单>
 
 报告必须回写头部 `结论可用性=CONCLUSION_USABLE|RETEST_REQUIRED` 并附 12 图标计数 `✅/❌/◐/⏭️/⏸️/⛔/👀/❓/⚠️/🚫/📝/🔧`：任一 ◐、活动 👀、未关闭 ❓/⚠️/🚫、孤儿主证、映射/证据要件缺失、⛔ OMITTED/BUDGET_EXHAUSTED、复测后未重签或报告与当前判定表/台账不一致，或 ⏸️/⛔ 缺要件，均为 RETEST_REQUIRED；否则 FINAL/FINAL-WITH-GAPS 为 CONCLUSION_USABLE。回测必须新建 `run_kind=REVERIFY` 的 Run 并实时更新当前判定：新完整基线写 `supersedes_run_id`，旧基线标 `SUPERSEDED` 保留审计，报告只读 `CURRENT`。
 
+### 3.E 入口举证卡（每 AC 一行，缺卡即返工）
+
+| AC-ID | persona 日常入口形态 | UI 可驱动性证据 | MACHINE 理由与举证 | 混合入口拆法 | 禁项核对 |
+|---|---|---|---|---|---|
+| <AC-ID> | <GUI/TUI/CLI/API/机器调用方> | <分形态：GUI=路由/控件/可见结果/输入通道+截图或 DOM；TUI/CLI=终端读屏与命令回显；人类 API=调用方请求响应可见性；纯只读 GUI 写只读无写控件；MACHINE 写 N/A> | <产品明确交付的机器调用方+自有凭据+公开契约；无 UI 或 UI 非该角色日常入口的举证；纯 UI 写 N/A> | <配置 AC [UI] / 判定 AC 按调用方身份（人类 API 仍 [UI]，机器才 [MACHINE]）；拆成两个 AC，无混合写 N/A> | <不得以没有页面/接口方便/自动化省事/GUI 跑不通作为 MACHINE 理由> |
+
+- 入口标识与界面形态随本书冻结，执行期更改=改判据=新任务书开新轮；入口不可驱动只记 ⛔ 并留证，不得换通道完成同一 AC。
+- 混合入口必须拆成**两个 AC**（每 AC 只有一个互斥入口首令牌，不允许一个 AC 内两段不同入口）：配置 AC 标 `[UI]`，不得用接口代做；判定 AC 按调用方身份定级，人类调用方标 `[UI]`（人类 API 形态），机器调用方才标 `[MACHINE]` 并写契约断言。
+- 证据同类：GUI 形态主证只能是页面截图/DOM 与页面文案，接口响应只进辅证；MACHINE 只认调用方契约证据；不匹配一律 PARTIAL。
+- 交互保真类断言（焦点、逐键、键盘、悬停、拖拽、对话框）必须真实输入事件；公开 UI 驱动语义须作用于同一渲染控件、属驱动器公开 UI 语义操作、未直接调用组件内部方法/事件处理器/前端业务函数，并带等效替代五项证明；DOM 合成事件不得作交互保真主证。
+- 当前判定登记 `entry_form`、`evidence_kind`、`input_fidelity`、`action_origin`（等价登记另带 `equivalence_ref`）；接口代做后补页面回显不算 UI 通过，动作来源不符或证据不同类一律降 PARTIAL。
+
 ## 3.5 深度维度与风险选择
 
 | 维度 | AC-ID 或 N/A+理由 | 关键强制项 | 标准/探索抽样与残余风险 |
@@ -244,6 +256,7 @@ AI/LLM 类优先使用 golden set；未建时标人工判定并给核对要点�
 - [ ] 执行侧开局对账：上轮聊天版保底报告为「有」时已完成补落盘（写入本轮 appendix 或任务书声明的上轮报告根原位），或已记「顺延」且「补落盘」条目保持 OPEN；新增条目已登记并在卡上记 N。
 - [ ] 报告头已写轮次 ID（=任务书 ID）、`输入=`、`轮次门禁=通过 N/未过 M（未过项 ID）` 与派生的 `轮次闭合状态`，与报告状态一致；轮次交付门禁 RG1 至 RG10 逐项核过，未过项已使报告为 INTERIM。
 - [ ] 收口回执已输出，末行为 `轮次闭合状态=<值>`；UNCLOSED 时未在任何对外表述中标记完成，未闭合项清单（项、原因、关闭事件、去向）已列；执行中断在同轮同报告根续跑，收口后的补测与复验由新任务书（新命名）开新轮；轮次索引已登记本轮行或已声明待登记。
+- [ ] 入口纪律：每 AC 有入口举证卡，混合入口已拆分；执行期未改入口标识或界面形态，GUI 形态未用接口主证判通过，合成事件未冒充交互保真主证，证据与入口不匹配项已降 PARTIAL。
 - [ ] 批次全部退出或合法归因，driver 已按声明执行，无 `PAUSED_AT_TURN` 待续、无未补救 `EARLY_EXIT`；活动 `PAUSED_AT_TURN` 不得 CLOSED，对外只写「已暂停·未闭合」；预算未实际耗尽未作为收口理由。
 - [ ] 补测/复验新轮默认只执行受影响 AC/Case 及其旅程步骤，未受影响项按台账承接；影响面分析已留痕（共享旅程步骤、共享数据、共享接口、共用权限与缓存），高风险、安全、资金、不可逆域的关联 AC 未以「未受影响」排除；只有判据、范围或环境变更才全量。
 - [ ] 判定·登记原子化，未登记清单为空；最小断点已更新，PARALLEL_UNATTENDED 模式另更新物理四队列。
@@ -271,6 +284,7 @@ AI/LLM 类优先使用 golden set；未建时标人工判定并给核对要点�
 9. 覆盖 L1 主旅程、覆盖 L2 关键数据、覆盖 L3 授权/安全/恢复（覆盖层级，与授权层 L1/L2/L3 不同义）；共享字段边界去重，Pairwise/状态矩阵按适用风险选择。生成期可在候选 Cell、Case、组合和输入层按风险抽样，并在进入 RUNNING 前冻结计划与残余风险；计划冻结后不得以抽样跳过任何计划 Case、AC、场景流、旅程步骤或路由，套件绿须逐断言归格。
 10. 当前路径两次无进展→换层→换路径→单项预算后终止当前路径；保全证据、缩小作用域、写最小断点并选择下一独立项，禁止全轮空等。
 11. SINGLE_WRITER 默认保留逻辑四态、长窗 WAITING、一次性收判、超时和最小断点，可原地续跑，不另出书/重复授权；按 §0.4 批次表串行执行，前批退出即进入下一批，每回合收尾写七项 `batch= / state= / next_action= / resume= / remaining_obligations= / evidence_landed= / cleanup_debt=`，driver 不可用时写 `PAUSED_AT_TURN`，活动状态不得 CLOSED，只报已暂停·未闭合，不得写完成；仍有 READY 批次时不得结束回合，违反记 `EARLY_EXIT`；无租约/CAS/多写者接管。只有真实并行/外部接管且头部为 PARALLEL_UNATTENDED 时，才使用已内联扩展契约。
+11b. 入口纪律：按 §3.E 的入口标识与界面形态执行，执行期不得更改；入口不可驱动记 ⛔ 并留证，不换通道；交互保真断言用真实输入事件，公开 UI 驱动语义须带同一渲染控件与五项等效证明，直接调用组件内部方法不算 UI 操作；DOM 合成事件不得作其主证；证据类型与入口形态不一致、或接口代做后补回显，即降 PARTIAL。
 12. OMITTED 逐项记录原操作、未做原因、补做尝试（未尝试则如实标执行偏离）与无法补做依据（条件和预算仍具备时写 N/A，不伪造外部阻碍），不得批量归因；外部不可达/未授权/观测受限/延期/预算耗尽改归对应 BLOCKED 类。先补不依赖外部条件的独立项，不能补则任务单+INTERIM，可 CLOSED。UNREACHABLE 只需两次无进展+换层+换路径/排除依据+单项预算+原始记录。
 13. 自残闸：cancel/stop/重启/接管性发送前查在途、选最小动作、评估不动手选项；错误后 60 秒禁中断。裸杀永远禁止，secrets 仅受控注入。
 14. 控件 P 执行前锁定；获接受 DEFERRED 进 S，其余未操作计划项进 G=P−O−S 并逐控件归因；禁止事后改列抽样或 S。控件数量只作审计，不代替旅程完成。
@@ -371,9 +385,9 @@ RR-<DEF 编号>
 
 同 Case 以本轮同环境同判据的最新完整 FULL 有效 Run-Case 作基线（`retest_outcome=NO_REPRO` 或 `INVALID` 的复测 Run 不参与基线选择；跨轮未复现时新轮当前判定记 ❌，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，本轮 NO_REPRO 复测 Run 为本轮实测依据）；较晚 PARTIAL 只补充或降级，部分 ✅不整体翻绿，部分 ❌必须覆盖旧 ✅并阻止 Case/AC ✅，无完整基线时部分 ✅只能 PARTIAL。AC 聚合主/次全部计划断言，优先级为 ❌→PARTIAL→⏸️→BLOCKED→⏭️→全 ✅才 ✅，MIXED 必须附完整 cause 集合，其余残余状态仍参与报告。计划关联证据按引用判定，改标 UNMAPPED_OBSERVATION 不能豁免。
 
-| AC-ID | Case-ID | current_run_id | current_verdict | observed_at | evidence_ref | attribution | retest_reason | retest_outcome | supersedes_run_id | supplemental_run_ids | history_status |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| <AC-ID> | <Case-ID> | <最新完整基线 Run-ID> | <PASS/FAIL/PARTIAL/HOLD_DECISION/GATE_BLOCKED/SKIP_EVIDENCED/WAITING> | <ISO-8601> | <Evidence-ID> | <GATE_BLOCKED 时六类归因，否则 N/A> | <FIX_VERIFICATION/EVIDENCE_COMPLETION/REGRESSION/DECISION_REQUIRED/OTHER> | <复测 Run 必填：PASS/STILL_FAIL/PARTIAL/NO_REPRO/INVALID；非复测 N/A> | <被替代基线 Run-ID 或 N/A> | <较晚 PARTIAL Run-ID 列表或 N/A> | CURRENT |
+| AC-ID | Case-ID | current_run_id | current_verdict | observed_at | evidence_ref | attribution | retest_reason | retest_outcome | supersedes_run_id | supplemental_run_ids | history_status | entry_form | evidence_kind | input_fidelity | action_origin | equivalence_ref |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| <AC-ID> | <Case-ID> | <最新完整基线 Run-ID> | <PASS/FAIL/PARTIAL/HOLD_DECISION/GATE_BLOCKED/SKIP_EVIDENCED/WAITING> | <ISO-8601> | <Evidence-ID> | <GATE_BLOCKED 时六类归因，否则 N/A> | <FIX_VERIFICATION/EVIDENCE_COMPLETION/REGRESSION/DECISION_REQUIRED/OTHER> | <复测 Run 必填：PASS/STILL_FAIL/PARTIAL/NO_REPRO/INVALID；非复测 N/A> | <被替代基线 Run-ID 或 N/A> | <较晚 PARTIAL Run-ID 列表或 N/A> | CURRENT | <GUI/TUI/CLI/人类 API/MACHINE> | <页面/终端/调用方/契约；BLOCKED=ATTRIBUTION，⏭️=EXISTENCE，无执行 Run 可 N/A> | <真实输入事件/公开 UI 驱动语义/DOM 合成/接口调用；非 UI 写 N/A> | <真实 UI 操作/造数/辅证> | <GUI 等价登记填控件锚点+五项证明，否则 N/A> |
 
 | run_id | case_id | verdict | observed_at | evidence_ref | history_status | superseded_by_run_id |
 |---|---|---|---|---|---|---|
