@@ -56,6 +56,7 @@
 - UI 点 API 化：`[UI]` 点用 API 200 判 PASS，页面 confirm/alert 未处理、保存后详情/列表未回显；证据：某轮 UI 更正首次被 confirm 默认 dismiss、根本没发请求，申请人保存 200 但详情仍空。修法=GUI 写点真实点控件+处理 dialog+回显并留截图/DOM；TUI/CLI 留终端输出，人类 API 留调用方响应+最终结果。只有用内部/替代 API 绕过既定真实入口才判 PARTIAL/违规，合法人类 API 主证可 PASS。
 - DOC 审计冒充 UAT：纯对账不得使用 AC-ID、挂场景、计需求验证分子或出 UAT FINAL；纯 DOC 只能 coverage-audit。
 - 域批吞并全部 AC：G-DOM/管理员场景关联全部 AC 只证明矩阵闭合；每个关键业务目标必须有连续基本流、交接和最终用户结果。
+- 账本空而报告 CLOSED：判定只在账本行写入时生效，分组摘要不算对账；三本账（义务/Case/缺陷）未逐对象对账不得 CLOSED。
 - 人类技术入口误标 MACHINE：人类管理员/运维/开发者日常 CLI 或 API 仍归 [UI] 身份（CLI 是界面，API 是 HUMAN_API）；MACHINE 仅产品明确交付的机器/外部系统调用方。
 - 技术信号直接判 UAT 缺陷：控制台/日志/网络/内部数据先记 TECH-OBS；无 persona 入口承诺失败关联不得形成 UAT ❌。
 - 单写者误带并行 schema：SINGLE_WRITER 不得出现租约/CAS/fencing/多写者接管，但必须含共享状态机/逻辑四态/长窗收判/超时；PARALLEL_UNATTENDED 仅实际并行/接管使用。不得以文档轻量为名删除自主长任务能力。

@@ -62,9 +62,11 @@
 | FLOW-S1-BASIC | §0 S1 基本流 | 选择→复核→提交→详情 | 同一 persona 连续走到详情 | 回调未返回，详情待确认；未宣称整体完成 | evidence/FLOW-S1-BASIC.txt | BLOCKED=UNREACHABLE |
 | G0-001 | §6 G0 20min | 四栏自由探索 | 20min 真实探索并记录 | 观察/疑问/缺陷/覆盖齐 | exploration/G0-four-column-notes.md | ✅ |
 | AUDIT-001 | 附录 B AUDIT-001 | 文档与代码对账 | 只读对账并登记 | 已核，不进产品分子 | coverage-audit-2026-01-02.md#AUDIT-001 | 已核 |
-| AC-DEMO-002 | §3 AC-DEMO-002 操作列 | 读取机器回调结果 | 两次无进展后换层、换路径并达单项预算 | 指定动作未完成，未形成有效产品判定；尝试记录保留 | evidence/AC-DEMO-002_callback.txt | BLOCKED=UNREACHABLE |
+| AC-DEMO-002 | §3 AC-DEMO-002 操作列 | 读取机器回调结果 | 两次无进展后换层、换路径并达单项预算（即计划卡三路径，路径 3 可为排除依据） | 指定动作未完成，未形成有效产品判定；尝试记录保留 | evidence/AC-DEMO-002_callback.txt | BLOCKED=UNREACHABLE |
 | ART-REPORT-001 | §9 指定报告与 execution-log | 生成报告、日志与全义务对账表 | 已生成并可反查 | 指定产物齐 | final-report.md；execution-log#obligations | ✅ |
 | DONE-CRITERIA-001 | §5 完成准则 | 对账、三态判定、待办与收口回执 | 已逐项登记 | GAPPED，缺口 1 项；无未登记执行偏差 | execution-log#closure | ✅ |
 | CLEAN-001 | §2.5 清场义务 | 清理本轮测试票据并回读 | 测试票据已清理 | 无本轮残留 | cleanup-list.md#CLEAN-001 | ✅ |
 | BATCH-001 | §0.4 批次表 | B-01 退出后进入 B-02 | 前批终态/归因、判定入表、证据归格、cleanup_debt 更新后进入 B-02 | 批次串行，无等待操作者 | execution-log#batch | ✅ |
 | DRIVER-001 | §0.4 driver 行 | 按 external_trigger 续跑 | 每回合写七项 batch/state/next_action/resume/remaining_obligations/evidence_landed/cleanup_debt，触发器物化并验证后读断点续跑 | 无「请说继续」依赖，无 EARLY_EXIT | execution-log#driver | ✅ |
+| PLAN-001 | §6 探索计划卡 | 每个未知点至少三条路径 | 未知点逐项写卡并回填已试与结果 | ⛔ 归因均能指到三条路径记录（路径 3 可为排除依据） | execution-log#plan-card | ✅ |
+| LEDGER-001 | §6 三本账 | 义务/Case/缺陷账逐对象一行 | 义务账行数=计划义务数，计划 Case 均有 Run 行或合法归因，每条 ❌ 有 RR | 无账本行的判定未进报告计数；数字同源 | execution-log#obligations；coverage-table#runs；defects.md | ✅ |
