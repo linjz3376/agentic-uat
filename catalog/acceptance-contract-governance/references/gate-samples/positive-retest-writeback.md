@@ -73,4 +73,4 @@ RR=DEF-DEMO-002｜首见=RUN-021（构建 B12，复现率 2/2，台账状态 ope
 run=RUN-024｜run_kind=REVERIFY｜reverify_of=RUN-021｜coverage=FULL｜result=PASS｜retest_outcome=NO_REPRO｜precondition_rebuilt=yes｜build_recorded=yes｜change_basis=none
 ```
 
-DEF-DEMO-002 的复测 RUN-024 在同构建、无变更依据下逐断言通过：Run 主表照常登记，但它不参与基线选择，当前判定仍是首见 RUN-021 的 ❌ 基线；台账保持 open 并标注「未复现·疑似间歇」，本条不建立替代链。
+DEF-DEMO-002 的复测 RUN-024 在同构建、无变更依据下逐断言通过：Run 主表照常登记，但它不参与基线选择，当前判定仍是首见 RUN-021 的 ❌（FAIL）基线；台账保持 open 并标注「未复现·疑似间歇」，本条不建立替代链。

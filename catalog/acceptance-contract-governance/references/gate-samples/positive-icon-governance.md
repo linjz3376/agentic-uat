@@ -8,7 +8,7 @@
 
 - 对账摘要：需求 N 条→覆盖 K/⏭️ P/⏸️ Q/纯未覆盖 0
 
-四桶表头的 `⏸️` 是需求处置桶位，不是 AC 状态图标；本片段合法。头部结论与下方登记一致：无未关闭 ❓/⚠️/🚫，存在有归因的局部 ⛔，且至少一项 ○ 可执行。
+四桶表头的 `⏸️` 是需求处置桶位，不是 AC 状态图标；本片段合法。头部结论与下方登记一致：无未关闭 ❓（NEEDS_CLARIFICATION）/⚠️（REVISION_REQUIRED）/🚫（PROHIBITED），存在有归因的局部 ⛔（GATE_BLOCKED），且至少一项 ○（PLANNED）可执行。
 
 ## 状态与图标登记（开放项）
 
@@ -52,4 +52,4 @@
 |---|---|---|---|---|---|---|
 | RUN-008 | <Case-ID-A> | FAIL | 2026-01-01T00:00Z | E-008 | SUPERSEDED | RUN-009 |
 
-报告只读取 `history_status: CURRENT` 的记录；RUN-008 保留审计但不参与当前结论。HOLD_DECISION 要件齐（裁定责任人与默认建议见待定性缺陷），合法外部 GATE_BLOCKED=UNAUTHORIZED（E-004 为开局对账卡异步请求的时间戳记录，未答复）使报告为 FINAL-WITH-GAPS；无 ◐、活动 👀 或未关闭治理事件，结论可用性为 CONCLUSION_USABLE。
+报告只读取 `history_status: CURRENT` 的记录；RUN-008 保留审计但不参与当前结论。HOLD_DECISION 要件齐（裁定责任人与默认建议见待定性缺陷），合法外部 GATE_BLOCKED，归因 UNAUTHORIZED（E-004 为开局对账卡异步请求的时间戳记录，未答复）使报告为 FINAL-WITH-GAPS；无 ◐（PARTIAL）、活动 👀（WAITING）或未关闭治理事件，结论可用性为 CONCLUSION_USABLE。

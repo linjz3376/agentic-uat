@@ -29,9 +29,9 @@
 | RUN-EXEC-007 | CASE-EXEC-009 | AC-EXEC-009 | CELL-EXEC-009 | FULL | AC-EXEC-009#main=❌；AC-EXEC-009#secondary=❌ | E-EXEC-009A | ❌ |
 | RUN-EXEC-008 | CASE-EXEC-009 | AC-EXEC-009 | CELL-EXEC-009 | PARTIAL | AC-EXEC-009#secondary=✅ | E-EXEC-009B | ✅ |
 
-RUN-EXEC-001 同时支撑两个 Case 且结果不同，不允许合并成一个 Run 总 verdict。RUN-EXEC-003 的 reverify_of=RUN-EXEC-002，Case/AC/Cell 完全一致，且登记了 `retest_outcome=PASS`、复测构建与变更依据（有效 Run），故 CASE-EXEC-003 当前取最新完整 FULL 有效基线的 ✅；历史 ❌ 仍保留。
+RUN-EXEC-001 同时支撑两个 Case 且结果不同，不允许合并成一个 Run 总 verdict。RUN-EXEC-003 的 reverify_of=RUN-EXEC-002，Case/AC/Cell 完全一致，且登记了 `retest_outcome=PASS`、复测构建与变更依据（有效 Run），故 CASE-EXEC-003 当前取最新完整 FULL 有效基线的 ✅（PASS）；历史 ❌（FAIL）仍保留。
 
-RUN-EXEC-005 是 CASE-EXEC-008 的完整 ✅基线，RUN-EXEC-006 只复验 boundary 却得到 ❌，该部分反例必须覆盖旧 ✅。RUN-EXEC-007 是 CASE-EXEC-009 的完整 ❌基线，RUN-EXEC-008 只有 secondary=✅，不能替代完整计划断言，故当前仍为 ❌；部分通过只追加证据，不整体翻绿。
+RUN-EXEC-005 是 CASE-EXEC-008 的完整 PASS 基线，RUN-EXEC-006 只复验 boundary 却得到 FAIL，该部分反例必须覆盖旧 PASS。RUN-EXEC-007 是 CASE-EXEC-009 的完整 FAIL 基线，RUN-EXEC-008 只有 secondary=✅，不能替代完整计划断言，故当前仍为 FAIL；部分通过只追加证据，不整体翻绿。
 
 ## Case 当前状态（无执行 Run 也能按证据类型合法闭合）
 
@@ -63,6 +63,6 @@ RUN-EXEC-005 是 CASE-EXEC-008 的完整 ✅基线，RUN-EXEC-006 只复验 boun
 
 ## 报告预期
 
-所有计划 AC/Case 均已终态或有归因 BLOCKED；无 PARTIAL、OMITTED、BUDGET_EXHAUSTED、孤儿主证或映射缺口。CASE-EXEC-006 为合法外部 BLOCKED，CASE-EXEC-007 为获接受 DEFERRED，AC-EXEC-005 为要件齐的 ⏸️，故 **FINAL-WITH-GAPS**。CASE-EXEC-001、AC-EXEC-002、CASE-EXEC-008、CASE-EXEC-009 的 ❌均不阻止该状态；CASE-EXEC-004 的 ⏭️不计执行覆盖且不宣称领域验证完整。
+所有计划 AC/Case 均已终态或有归因 GATE_BLOCKED；无 PARTIAL、OMITTED、BUDGET_EXHAUSTED、孤儿主证或映射缺口。CASE-EXEC-006 为合法外部 GATE_BLOCKED，CASE-EXEC-007 为获接受 DEFERRED，AC-EXEC-005 为要件齐的 ⏸️（HOLD_DECISION），故 **FINAL-WITH-GAPS**。CASE-EXEC-001、AC-EXEC-002、CASE-EXEC-008、CASE-EXEC-009 的 FAIL 均不阻止该状态；CASE-EXEC-004 的 ⏭️（SKIP_EVIDENCED）不计执行覆盖且不宣称领域验证完整。
 
 执行覆盖率按唯一 Case 聚合，本例为 6/9：CASE-EXEC-003 的 INITIAL 与 REVERIFY 只计一个 Case，CASE-EXEC-008/009 的部分反例或部分通过分别按规则计入当前判定，不把 Run 数当 Case 数；CASE-EXEC-006/007 无执行 Run 也能闭合，但不计执行覆盖。CLOSED=全义务已逐项对账（已执行、合法归因或如实登记执行偏差）+ AC/Case 终态或归因、判定登记、缺口记录和保底报告签发；全量对账不等于全部执行，证据完整性不另作 CLOSED 前置。

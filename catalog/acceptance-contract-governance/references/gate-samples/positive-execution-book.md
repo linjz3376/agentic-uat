@@ -4,7 +4,7 @@
 - 执行就绪：READY_TO_EXECUTE（本样例无门槛项，含下方简化 AC 表，演示执行控制条款）；图标计数=按任务书 §3 状态列与登记表统计。
 - 拟人身份：归档员为完成票据归档，从待发清单连续执行选择→复核→提交→详情回显；最终给出完成/失败/受阻定性结论。
 - DOC/AUDIT 只在独立覆盖审计区，不进产品 AC、场景矩阵或需求验证分子。
-- 缺陷摘要包含 persona+业务目标+真实入口+实际/预期结果；控制台/日志先记 TECH-OBS，关联入口失败才形成 UAT ❌。
+- 缺陷摘要包含 persona+业务目标+真实入口+实际/预期结果；控制台/日志先记 TECH-OBS，关联入口失败才形成 UAT ❌（FAIL）。
 - 冻结快照哈希：`<hash>`；运行时规范外部依赖=0。
 - Execution-Contract：writerId、leaseEpoch、fencingToken=leaseEpoch、acquiredAt、leaseExpiresAt、heartbeatAt、状态源、未登记判定、READY/WAITING/BLOCKED/DONE、预算、新鲜观察、一次性收判、报告字段。
 - 断点完整字段：AC-ID、queue、scope、currentStep、intent、acceptanceSignal、dependencies、blockCause、releaseCondition、resumeAfter、attemptCount、retryLevel、lastObservation、budgetUsed、sideEffectIds、idempotencyKeys、dataBaseline、reconciliationSource、nextAction、evidenceRefs、unregisteredJudgements。
@@ -25,7 +25,7 @@
 - 持续推进：仍有 READY 批次且剩余项不全是系统事件 WAITING 时不得结束回合；回合只允许五种结束——「全部批次退出 / 仅剩系统事件 WAITING / 硬停止（L3 或通道不可用须全部剩余项受影响）/ 宿主强制中断 / driver 已物化并验证且下一回合触发已登记的调度续跑」，其余记 `EARLY_EXIT` 并降 INTERIM，未补救前不得 CLOSED。本样例按第 ⑤ 种结束回合：触发器已物化、下一回合触发已登记、七项字段齐，属合法调度续跑。
 - 迟发依赖：记录影响与解除条件，聚合通知，不打回整书。
 - Final-Report-Gate：FINAL、FINAL-WITH-GAPS、INTERIM 分支分别核验；格式失败仍签保底报告。
-- 状态反例：自主全 ✅ 且 READY=WAITING=0、无 ⏸️/BLOCKED/控件缺口→FINAL；任一 MACHINE PARTIAL→INTERIM；⏸️ 缺待定性/默认建议→INTERIM。
+- 状态反例：自主全 ✅（PASS）且 READY=WAITING=0、无 ⏸️（HOLD_DECISION）/GATE_BLOCKED/控件缺口→FINAL；任一 MACHINE PARTIAL→INTERIM；HOLD_DECISION 缺待定性/默认建议→INTERIM。
 - 控件反例：S/G>0 不得 FINAL；每项必须有稳定 control_id、证据和合法归因；外部不可达 UI 未操作项进 G，可 FINAL-WITH-GAPS，不因 O<P-S 自动 INTERIM。
 - 四件套：进度对账、判定登记清零、断点与四队列更新、一次性收判或 N/A。
 
@@ -43,7 +43,7 @@
 | AC-DEMO-001 | GUI | 路由 /tickets 可达，保存按钮可点，详情回显可见；真实输入通道已验证 | N/A（纯 UI） | N/A | 未以接口方便为由改标 |
 | AC-DEMO-002 | 机器调用方 | N/A | 产品对外公开回调契约，调用方自有凭据；该角色无日常 GUI 入口 | N/A | 未以没有页面为由 |
 
-- 入口与形态随本书冻结；AC-DEMO-002 回调不可达时记 ⛔ UNREACHABLE 并留证，不改 UI 重跑。
+- 入口与形态随本书冻结；AC-DEMO-002 回调不可达时记为 ⛔（GATE_BLOCKED），归因 UNREACHABLE 并留证，不改 UI 重跑。
 - AC-DEMO-001 主证为页面截图/DOM；接口响应只进辅证；交互保真断言用真实输入事件。等价登记仅在接受驱动器对同一渲染控件的公开 UI 语义操作且五项等效证明齐时使用，直接调用组件内部方法不算。
 
 ## 任务书忠实执行正例（§32 不得误伤）
@@ -51,8 +51,8 @@
 - AUDIT-STATIC-001（合法 DOC）明确指定静态核对 argv 声明行与各分支行号；执行以只读源码和行号对账为证，未虚构动态调用，结果=已核。若为 MIXED，产品 AC 与 AUDIT 链接拆开，产品判定另有合法 persona 入口主证，TECH-OBS 不计 UAT 缺陷或产品 PASS。
 - 预声明辅证/TECH-OBS：按任务书注入 resolve/reject/throw，分别调用并记录 true/false/false、spy 计数与动作后日志，证据落 evidence/；若用于产品 AC，另附真实 UI 主证，或由公开机器契约调用方以自身凭据取得契约响应与内容断言，内部 spy/log 不单独作产品主证。
 - Pairwise 只减少普通组合输入；全部计划 AC 均有终态或合法归因；场景基本流、适用备选/异常+恢复和必需 Cell 均已执行，未选组合入残余风险。
-- 外部系统不可用项如实记 BLOCKED=UNREACHABLE 并附有限努力证明，未写成已执行；其他独立旅程继续。
-- OMITTED 项逐条记录原操作与未做原因；补做尝试=未尝试（执行偏离），无法补做依据=N/A（条件和预算仍具备，无外部阻碍），不伪造原因；外部原因已改归对应 BLOCKED 类。
+- 外部系统不可用项如实记为 GATE_BLOCKED，归因 UNREACHABLE 并附有限努力证明，未写成已执行；其他独立旅程继续。
+- OMITTED 项逐条记录原操作与未做原因；补做尝试=未尝试（执行偏离），无法补做依据=N/A（条件和预算仍具备，无外部阻碍），不伪造原因；外部原因已改归对应 GATE_BLOCKED 类。
 - UI PASS 的该形态主证（GUI=截图/DOM，TUI/CLI=终端读屏/输出，人类 API=调用方可见响应+最终业务结果）在判定时落 evidence/<AC-ID>/，报告主证引用可反查；G0 四栏笔记、独立 DOC AUDIT 与指定产物均完成或逐项合法归因。
 - 全义务对账含 AC/Case、场景流、G0、DOC、清场、指定产物与完成准则；任何义务未执行且未合法归因均 INTERIM+RETEST_REQUIRED+UNCLOSED，不以 AC 有状态冒充任务书完成。
 

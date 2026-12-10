@@ -22,7 +22,7 @@
 
 | 形态 | 适用 | 示例 |
 |---|---|---|
-| 全大写加下划线 | 机读常量：执行模式、运行状态、报告状态、结论与闭合、BLOCKED 归因、执行偏离 | SINGLE_WRITER、PAUSED_AT_TURN、FINAL、OMITTED、EARLY_EXIT |
+| 全大写加下划线 | 机读常量：执行模式、运行状态、报告状态、结论与闭合、GATE_BLOCKED 归因、执行偏离 | SINGLE_WRITER、PAUSED_AT_TURN、FINAL、OMITTED、EARLY_EXIT |
 | 大写前缀加连字符或数字 | 对象 ID 与门禁、授权层编号 | AC-ID、S-ID、AUDIT-ID、RR-ID、RG1、L1 |
 | 小写 snake_case | 字段名与 driver 取值 | current_judgment、resume_prompt、cleanup_debt、self_loop |
 | 小写或连字符小写 | 文件名与普通术语 | execution-log、final-report.md、driver、handoff、persona（正文用中文） |
@@ -44,13 +44,14 @@
 | 授权层 | L1、L2、L3 |
 | 验收对象 | AC-ID、Case、Run、Cell、S-ID、G0、SBTM、TECH-OBS、AUDIT-ID、RR-ID |
 | 入口标识 | `[UI]`、`[MACHINE]`、`[DOC]` |
-| BLOCKED 归因 | UNREACHABLE、UNAUTHORIZED、OBSERVABILITY_BLOCKED、DEFERRED、BUDGET_EXHAUSTED、OMITTED |
+| GATE_BLOCKED 归因 | UNREACHABLE、UNAUTHORIZED、OBSERVABILITY_BLOCKED、DEFERRED、BUDGET_EXHAUSTED、OMITTED |
 | 门禁 | RG1 至 RG10 |
 | 判定字段 | current_judgment、current_run_id、current_verdict、observed_at、evidence_ref、attribution、supersedes_run_id、history_status、retest_reason、retest_outcome |
 | 每回合收尾字段 | batch、state、next_action、resume、remaining_obligations、evidence_landed、cleanup_debt |
 | 交接包字段 | batch_id、scope、frozen_criteria_ref、auth_snapshot、obligation_subset、evidence_dir、judgment_table、exit_condition、next_batch |
 | 文件与目录 | execution-log、evidence/、defects.md、cleanup-list.md、backlog.md、rounds.md、final-report.md、interim-report-<date>.md、coverage-audit-<date>.md、appendix/ |
 | 状态图标 | ✅ ❌ ◐ ⏭️ ⏸️ ⛔ 👀 ❓ ⚠️ 🚫 📝 🔧 与任务书侧 ○ |
+| 图标字典 status_code | PLANNED、PASS、FAIL、PARTIAL、SKIP_EVIDENCED、HOLD_DECISION、GATE_BLOCKED、PROHIBITED、WAITING、NEEDS_CLARIFICATION、REVISION_REQUIRED、NOTE、TECH_OBS；执行就绪 READY_TO_EXECUTE、PARTIAL_READY（另四值与状态码同名）；Run 与复测 SUPERSEDED、CURRENT、STILL_FAIL、NO_REPRO、INVALID、REVERIFY |
 
 ## 3 B 档：正文直接用中文
 
@@ -72,6 +73,24 @@
 | backlog | 跨轮待办 |
 | round | 轮次 |
 | closure | 闭合 |
+状态码的中文状态名（中文句取词用；正文里的状态词仍写英文状态码）：
+
+| 状态码 | 中文状态名 |
+|---|---|
+| PASS | 通过 |
+| FAIL | 失败 |
+| PARTIAL | 部分通过 |
+| GATE_BLOCKED | 闸门阻塞 |
+| HOLD_DECISION | 待裁定 |
+| SKIP_EVIDENCED | 有证不适用 |
+| PROHIBITED | 禁止执行 |
+| WAITING | 等待收判 |
+| NEEDS_CLARIFICATION | 待澄清 |
+| REVISION_REQUIRED | 待修订 |
+| NOTE | 备注 |
+| TECH_OBS | 技术观察 |
+| PLANNED | 已计划 |
+
 
 ## 4 C 档：定义处双语并置
 

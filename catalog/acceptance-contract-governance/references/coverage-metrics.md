@@ -13,13 +13,13 @@
 
 | 度量 | 公式 | 分子细则 | 分母细则 |
 |---|---|---|---|
-| 需求覆盖率 | 本轮实际发生产品验证的需求源条目数 / 需求源条目总数 | 对账表「执行期落判」证明至少一个承接**产品 AC（UI/MACHINE）**实际为 ✅/❌/PARTIAL/⏸️；DOC/AUDIT 永不计入。只有设计期「覆盖」桶或全部 AC 仍 BLOCKED 不得计入。⏸️ 有实测观察可计入，⏭️ 不计 | 覆盖对账表逐条登记的需求源条目总数 |
+| 需求覆盖率 | 本轮实际发生产品验证的需求源条目数 / 需求源条目总数 | 对账表「执行期落判」证明至少一个承接**产品 AC（UI/MACHINE）**实际为 ✅（PASS）/❌（FAIL）/PARTIAL/⏸️（HOLD_DECISION）；DOC/AUDIT 永不计入。只有设计期「覆盖」桶或全部 AC 仍 GATE_BLOCKED 不得计入。HOLD_DECISION 有实测观察可计入，⏭️（SKIP_EVIDENCED）不计 | 覆盖对账表逐条登记的需求源条目总数 |
 | UI 证据覆盖率 | 有判定时**对应入口主证**的 UI PASS 数 / UI PASS 数 | 判定时的 GUI 截图/DOM、TUI/CLI 终端读屏/输出或人类 API 调用方可见响应+最终业务结果；事后补证不计 | 全部 UI PASS 数；0 时 N/A+理由；大于 0 且低于 100%→INTERIM |
-| 未触率 | 归因审计后仍为 BLOCKED 的唯一 AC 数 / AC 总数 | 六类 BLOCKED 全部计入，包括转 UNREACHABLE 后仍 BLOCKED 的项；只有补测后已不再 BLOCKED 才剔除 | §3 主表全集唯一数（scan 口径） |
+| 未触率 | 归因审计后仍为 GATE_BLOCKED 的唯一 AC 数 / AC 总数 | GATE_BLOCKED 六类归因全部计入，包括转 UNREACHABLE 后仍 GATE_BLOCKED 的项；只有补测后已不再 GATE_BLOCKED 才剔除 | §3 主表全集唯一数（scan 口径） |
 
-**⏭️ 不计入需求覆盖率分子**。⏭️ 是「有证据的未实现/不适用」声明：它闭合该点（收官闸意义的终态归宿），但产品侧验证未发生，不构成覆盖率意义的落判。此细则把执行侧「有终态落判」操作化为「有产品验证落判」——两词之差即 38/45 与 45/45 之差。
+**SKIP_EVIDENCED 不计入需求覆盖率分子**。SKIP_EVIDENCED 是「有证据的未实现/不适用」声明：它闭合该点（收官闸意义的终态归宿），但产品侧验证未发生，不构成覆盖率意义的落判。此细则把执行侧「有终态落判」操作化为「有产品验证落判」——两词之差即 38/45 与 45/45 之差。
 
-示例：45 条需求 = 覆盖 34 + ⏭️ 7 + ⏸️ 4 + 纯未覆盖 0 → 需求覆盖率 = (34+4)/45 = 84.4%；另 7 条 ⏭️ 为产品未实现，不压测试责任、也不垫覆盖率。
+示例：45 条需求 = 覆盖 34 + ⏭️ 7 + ⏸️ 4 + 纯未覆盖 0 → 需求覆盖率 = (34+4)/45 = 84.4%；另 7 条 SKIP_EVIDENCED 为产品未实现，不压测试责任、也不垫覆盖率。
 
 分母为 0 → 写 N/A+理由；机算优先，工具缺失手工对账留痕。三指标仅作审计，报告首节必须逐关键 persona 写业务目标、实际连续旅程及完成/失败/受阻的定性结论，不新增旅程通过率 KPI。
 
@@ -36,8 +36,8 @@ AUDIT 条目不进入本节四桶，独立报告已核/未核数；MIXED 先拆�
 四桶定义（设计期口径）：
 
 - **覆盖**：≥1 个产品 AC（UI/MACHINE）承接该需求条目；DOC/AUDIT 不算产品验证；
-- **⏭️**：产品未实现/不适用，标 ⏭️ **且带声称出处 + 侦察证据**（缺任一 → 桶位无效，视同纯未覆盖）；
-- **⏸️**：源间口径冲突，需求记 ⏸️ 桶 **且进冲突登记表**（§8 或等价节，缺登记 → 桶位无效）；承接 AC 在任务书期为 ○，实测后落 ⏸️；
+- **⏭️**：产品未实现/不适用，标记为 SKIP_EVIDENCED **且带声称出处 + 侦察证据**（缺任一 → 桶位无效，视同纯未覆盖）；
+- **⏸️**：源间口径冲突，需求记 ⏸️ 桶 **且进冲突登记表**（§8 或等价节，缺登记 → 桶位无效）；承接 AC 在任务书期为 ○（PLANNED），实测后判定为 HOLD_DECISION；
 - **纯未覆盖**：无任何承接且无上述任一理由——**出现即返工**。
 
 ## 3. 机验算法
@@ -73,8 +73,8 @@ AUDIT 条目不进入本节四桶，独立报告已核/未核数；MIXED 先拆�
 | Case-ID | 一个可执行子用例；固定 **1 个主 Cell+1 个主 AC**，另有数据/前置/步骤/预期。可有次 Cell/次 AC，但须逐断言映射 | 每个唯一 Case 只计一次执行子用例；次关联不重复计数 |
 | S-ID | 真实 persona 连续旅程及步骤映射 | 不是组合覆盖主键；场景重排只改映射，不改 Cell/Case/AC |
 | Run-ID | Run 主表一行一次实际执行，含 run_kind、reverify_of、retest_outcome、环境、判据哈希和时间；Run-ID 唯一，不写跨 Case 总 verdict | REVERIFY 链接原 Run，复用原 Case/AC并新建本轮 Run，不生成新设计覆盖 |
-| Run-Case 明细 | 一行一个 `Run-ID×Case-ID`，含主 AC/主 Cell、逐断言 verdict 和证据；联合键唯一 | 允许一个 Run 多 Case，但每个 Case 独立判定；无产品执行的 ⏭️/BLOCKED 可在 Case 状态表以 Run=N/A 闭合 |
-| Evidence | 引用 Run-Case 联合键及 assertion；无产品执行的 ⏭️/BLOCKED 引用 Case 状态记录和归因/存在性证明 | 无有效映射不得提供覆盖 credit；文件数量不等于 Case 数 |
+| Run-Case 明细 | 一行一个 `Run-ID×Case-ID`，含主 AC/主 Cell、逐断言 verdict 和证据；联合键唯一 | 允许一个 Run 多 Case，但每个 Case 独立判定；无产品执行的 SKIP_EVIDENCED/GATE_BLOCKED 可在 Case 状态表以 Run=N/A 闭合 |
+| Evidence | 引用 Run-Case 联合键及 assertion；无产品执行的 SKIP_EVIDENCED/GATE_BLOCKED 引用 Case 状态记录和归因/存在性证明 | 无有效映射不得提供覆盖 credit；文件数量不等于 Case 数 |
 
 ID 建议采用 `CELL-/CASE-/RUN-<域>-<序号>` 等稳定键，Case/Cell 不嵌入 S-ID、日期或 REVERIFY 前缀；Run 可另带时间戳。AC 子字母仍只用于验收点插项，不得充当 Case 变体。`AC=Case` 是未启用整书时的隐式单 Cell/单 Case 计数简并，不要求虚构显式 Cell 文档；混合任务中的独立 AC 也以隐式单格纳入统一对账，不得出现无主 Cell 的显式 Case。
 
@@ -92,28 +92,28 @@ ID 建议采用 `CELL-/CASE-/RUN-<域>-<序号>` 等稳定键，Case/Cell 不嵌
 
 - **Run 主表**：一行一次执行，`Run-ID | run_kind | reverify_of | retest_outcome | environment | criteriaHash | observed_at`；Run-ID 唯一，run_kind 仅 INITIAL/REVERIFY/EXPLORATORY，不写跨 Case 总 verdict；`retest_outcome` 复测 Run 必填（PASS/STILL_FAIL/PARTIAL/NO_REPRO/INVALID，非复测为 null）。
 - **Run-Case 明细**：一行一个 `Run-ID×Case-ID`，联合键唯一，记录主 AC/主 Cell、`AC-ID#assertion=verdict` 集合和证据；一个 Run 可服务多个 Case，但每个 Case 独立 verdict/evidence，禁止单行多值 Case 或共享一个总判定。Evidence 引用联合键+assertion，重复复用也须逐断言登记。
-- **Case 状态表**：`Case-ID | currentRun-ID/N/A | current verdict | proof/解除条件`。✅/❌/PARTIAL/⏸️ 必须有实际 Run-Case 和对应主证（跨轮未复现的复验例外：新轮当前判定记 ❌，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，本轮 `retest_outcome=NO_REPRO` 的复测 Run 是本轮实测依据，旧轮证据只经台账 RR 条目引用归格、不计本轮执行覆盖分子；引用旧轮 ✅/❌ 结论而不在本轮执行才是跨轮拼接）；⏭️ 可以无产品执行 Run但须有存在性/通道证据；BLOCKED 可以 Run=N/A，以归因证明和解除条件闭合，DEFERRED/OMITTED 不得被迫伪造执行 Run。
-- **当前有效 Run 与部分复验**：同一冻结 Case、同环境和判据哈希下，以本轮 observed_at 最新且映射/主证要件完整的 **FULL 有效 Run-Case** 作为当前基线（`retest_outcome` 为 `NO_REPRO`/`INVALID` 的复测 Run 不参与基线选择）；用于整体替换基线的复验必须覆盖该 Case 全部计划断言。较晚 PARTIAL Run-Case 只补充或降级当前断言，部分 ✅不得把旧 ❌整体翻绿，但任何有效部分 ❌必须覆盖旧 ✅并阻止对应 Case/AC ✅，其他 PARTIAL/⏸️/BLOCKED 也按优先级进入报告。Case 状态指针保留最新完整基线 Run，后续部分 Run-Case 和断言明细全部入台账；无完整基线时部分 ✅只能形成 PARTIAL，不得伪装完整通过。所有 Run 保留，INITIAL❌→FULL REVERIFY✅可取后者，INITIAL❌→PARTIAL ✅仍取 ❌，INITIAL✅→FULL/PARTIAL ❌均取 ❌；无效新 Run 只记缺口，不能任意挑选旧结论。
-- **REVERIFY 身份**：`reverify_of` 指向原 Run；每条新 Run-Case 必须与原 Run 中同 Case 明细的 AC/Cell 一致，原 Run 可含其他 Case，复验可选子集但不得改变身份。跨轮原 Run 只作身份索引，当前判定和 credit 只来自本轮有效 Run（跨轮未复现的复验例外：新轮当前判定记 ❌，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，本轮 `retest_outcome=NO_REPRO` 的复测 Run 是本轮实测依据，旧轮证据只经台账 RR 条目引用归格、不计本轮执行覆盖分子；引用旧轮 ✅/❌ 结论而不在本轮执行才是跨轮拼接）。
+- **Case 状态表**：`Case-ID | currentRun-ID/N/A | current verdict | proof/解除条件`。PASS/FAIL/PARTIAL/HOLD_DECISION 必须有实际 Run-Case 和对应主证（跨轮未复现的复验例外：新轮当前判定记为 FAIL，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，本轮 `retest_outcome=NO_REPRO` 的复测 Run 是本轮实测依据，旧轮证据只经台账 RR 条目引用归格、不计本轮执行覆盖分子；引用旧轮 PASS/FAIL 结论而不在本轮执行才是跨轮拼接）；SKIP_EVIDENCED 可以无产品执行 Run但须有存在性/通道证据；GATE_BLOCKED 可以 Run=N/A，以归因证明和解除条件闭合，DEFERRED/OMITTED 不得被迫伪造执行 Run。
+- **当前有效 Run 与部分复验**：同一冻结 Case、同环境和判据哈希下，以本轮 observed_at 最新且映射/主证要件完整的 **FULL 有效 Run-Case** 作为当前基线（`retest_outcome` 为 `NO_REPRO`/`INVALID` 的复测 Run 不参与基线选择）；用于整体替换基线的复验必须覆盖该 Case 全部计划断言。较晚 PARTIAL Run-Case 只补充或降级当前断言，部分 PASS 不得把旧 FAIL 整体翻绿，但任何有效部分 FAIL 必须覆盖旧 PASS 并阻止对应 Case/AC PASS，其他 PARTIAL/HOLD_DECISION/GATE_BLOCKED 也按优先级进入报告。Case 状态指针保留最新完整基线 Run，后续部分 Run-Case 和断言明细全部入台账；无完整基线时部分 PASS 只能形成 PARTIAL，不得伪装完整通过。所有 Run 保留，INITIAL FAIL→FULL REVERIFY PASS 可取后者，INITIAL FAIL→PARTIAL PASS 仍取 FAIL，INITIAL PASS→FULL/PARTIAL FAIL 均取 FAIL；无效新 Run 只记缺口，不能任意挑选旧结论。
+- **REVERIFY 身份**：`reverify_of` 指向原 Run；每条新 Run-Case 必须与原 Run 中同 Case 明细的 AC/Cell 一致，原 Run 可含其他 Case，复验可选子集但不得改变身份。跨轮原 Run 只作身份索引，当前判定和 credit 只来自本轮有效 Run（跨轮未复现的复验例外：新轮当前判定记为 FAIL，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，本轮 `retest_outcome=NO_REPRO` 的复测 Run 是本轮实测依据，旧轮证据只经台账 RR 条目引用归格、不计本轮执行覆盖分子；引用旧轮 PASS/FAIL 结论而不在本轮执行才是跨轮拼接）。
 - **证据与次关联**：证据可复用，但每次复用须映射到相同事实支持的断言；多条件同时命中时，次 AC 只有在结果能区分其独立贡献或另有独立可观察断言时才可挂接，若结果已能由主条件完全解释，只归主因，不得叠加次规则 credit。改 S-ID、报告目录或文件名均不改变 Case 身份。
 - **引用决定证据分类**：凡被计划 Run-Case、Case 状态、AC 判定、报告主证表或覆盖分子引用的证据，均为计划关联证据，必须完整归格；事后改标 `UNMAPPED_OBSERVATION` 或撤销声明不能豁免。只有 run_kind=EXPLORATORY、Case/AC/Cell=N/A 且无任何计划引用的观察，才是合法 UNMAPPED_OBSERVATION；非 EXPLORATORY 且完全无计划引用的普通附件记 UNREFERENCED_ARTIFACT，也不得提供 credit，但同样不机械改变三态。任何附件一旦被计划引用即自动重归待归格证据，映射不全为孤儿、零 credit，充作主证则 INTERIM。
-- **阻塞与探索**：已点名的复杂/高风险分支必须有 Cell/AC/Case 或合法 EXCLUDED 依据；BLOCKED 挂在具体 Case，保留归因、解除条件和残余风险。探索发现属于当前范围且确认需要新增覆盖时，转生成侧评审并列探索转化债务，未转化前不得宣称该域覆盖完整；候选未选项不冒充 OMITTED。
-- **CLOSED 与报告解耦**：CLOSED=全义务已逐项对账（已执行、合法归因或如实登记执行偏差）+ AC/Case 均终态或有归因 BLOCKED、判定登记完成、缺口已记录、保底报告已签发；全量对账不等于全部执行，证据完整性影响三态，不作为额外 CLOSED 条件。未对账，或存在执行偏差但未登记，不得 CLOSED；无执行偏差时登记「无」。执行期新发现设计缺 Cell/Case 时登记生成缺陷，能映射则映射并归因，不能修复则 INTERIM+CLOSED，不制造无出口。仍 READY 的 Case 先续跑，无法续跑则转有归因 BLOCKED后再报告。
+- **阻塞与探索**：已点名的复杂/高风险分支必须有 Cell/AC/Case 或合法 EXCLUDED 依据；GATE_BLOCKED 挂在具体 Case，保留归因、解除条件和残余风险。探索发现属于当前范围且确认需要新增覆盖时，转生成侧评审并列探索转化债务，未转化前不得宣称该域覆盖完整；候选未选项不冒充 OMITTED。
+- **CLOSED 与报告解耦**：CLOSED=全义务已逐项对账（已执行、合法归因或如实登记执行偏差）+ AC/Case 均终态或有归因 GATE_BLOCKED、判定登记完成、缺口已记录、保底报告已签发；全量对账不等于全部执行，证据完整性影响三态，不作为额外 CLOSED 条件。未对账，或存在执行偏差但未登记，不得 CLOSED；无执行偏差时登记「无」。执行期新发现设计缺 Cell/Case 时登记生成缺陷，能映射则映射并归因，不能修复则 INTERIM+CLOSED，不制造无出口。仍 READY 的 Case 先续跑，无法续跑则转有归因 BLOCKED后再报告。
 
 ### 当前断言与 AC 聚合
 
-Case 先聚合自身全部计划断言，AC 再聚合所有以它为**主或次 AC** 的计划断言；次断言不增加 Case 分母，但其当前失败必须阻止对应 AC ✅。用于 AC 展示的优先级如下，未被选中的状态仍保留在断言/Case 台账并参与报告，不得丢弃：
+Case 先聚合自身全部计划断言，AC 再聚合所有以它为**主或次 AC** 的计划断言；次断言不增加 Case 分母，但其当前失败必须阻止对应 AC PASS。用于 AC 展示的优先级如下，未被选中的状态仍保留在断言/Case 台账并参与报告，不得丢弃：
 
 | 当前断言集合 | AC 展示状态 | 报告处理要点 |
 |---|---|---|
-| 任一 ❌ | ❌ | 产品反例成立；其余 PARTIAL/BLOCKED/⏸️ 仍分别决定 INTERIM/WITH-GAPS |
-| 无 ❌，任一 PARTIAL | PARTIAL | INTERIM |
-| 无 ❌/PARTIAL，任一 ⏸️ | ⏸️ | 要件齐可 WITH-GAPS，缺要件 INTERIM |
-| 无上述，任一 BLOCKED | BLOCKED（可为混合通过+阻塞） | 不得写成 PARTIAL；MIXED 必须附完整 cause 集合/断言链接，缺明细保守 INTERIM，含 BUDGET/OMITTED 必 INTERIM，其余按类别判定 |
-| 无上述，任一 ⏭️ | ⏭️ | 可闭合并可按原三态 FINAL，但不计执行覆盖，不宣称领域验证完整 |
-| 全部相关计划断言均 ✅ | ✅ | 只有这一情形允许 AC ✅；次断言失败或未闭合不得豁免 |
+| 任一 FAIL | ❌ | 产品反例成立；其余 PARTIAL/GATE_BLOCKED/HOLD_DECISION 仍分别决定 INTERIM/WITH-GAPS |
+| 无 FAIL，任一 PARTIAL | PARTIAL | INTERIM |
+| 无 FAIL/PARTIAL，任一 HOLD_DECISION | ⏸️ | 要件齐可 WITH-GAPS，缺要件 INTERIM |
+| 无上述，任一 GATE_BLOCKED | GATE_BLOCKED（可为混合通过+阻塞） | 不得写成 PARTIAL；MIXED 必须附完整 cause 集合/断言链接，缺明细保守 INTERIM，含 BUDGET/OMITTED 必 INTERIM，其余按类别判定 |
+| 无上述，任一 SKIP_EVIDENCED | ⏭️ | 可闭合并可按原三态 FINAL，但不计执行覆盖，不宣称领域验证完整 |
+| 全部相关计划断言均 PASS | ✅ | 只有这一情形允许 AC PASS；次断言失败或未闭合不得豁免 |
 
-报告三态同时检查**计划 AC 与计划 Case 两个集合**：任一 PARTIAL、OMITTED/BUDGET_EXHAUSTED、轮次交付门禁任一项未过、映射/主证要件缺口、未关闭 ❓/⚠️/🚫 治理事件或回测未更新当前判定、L1 动作被记 UNAUTHORIZED（执行偏离）或 L2 未请求即记、复测后未完成回写四件套或报告与当前判定表/台账不一致→INTERIM；未裁定 ⏸️ 要件缺失→INTERIM，要件齐→WITH-GAPS；任一合法外部 BLOCKED（UNAUTHORIZED 须附请求时间戳或明示禁止）→WITH-GAPS。❌/⏭️ 不单独阻止 FINAL，但任一 AC 或 Case 的残余 BLOCKED/⏸️ 都不能被另一层 ✅ 吞掉；FINAL 要求两层 BLOCKED=0、PARTIAL=0、未裁定 ⏸️=0且证据要件完整。基础未触率仍只按原 AC 公式计算。
+报告三态同时检查**计划 AC 与计划 Case 两个集合**：任一 PARTIAL、OMITTED/BUDGET_EXHAUSTED、轮次交付门禁任一项未过、映射/主证要件缺口、未关闭 ❓（NEEDS_CLARIFICATION）/⚠️（REVISION_REQUIRED）/🚫（PROHIBITED）治理事件或回测未更新当前判定、L1 动作被记 UNAUTHORIZED（执行偏离）或 L2 未请求即记、复测后未完成回写四件套或报告与当前判定表/台账不一致→INTERIM；尚待裁定的 HOLD_DECISION 条目要件缺失→INTERIM，要件齐→WITH-GAPS；任一合法外部 GATE_BLOCKED（UNAUTHORIZED 须附请求时间戳或明示禁止）→WITH-GAPS。FAIL/SKIP_EVIDENCED 不单独阻止 FINAL，但任一 AC 或 Case 的残余 GATE_BLOCKED/HOLD_DECISION 都不能被另一层 PASS 吞掉；FINAL 要求两层 GATE_BLOCKED 条目数为 0、PARTIAL 条目数为 0、尚待裁定的 HOLD_DECISION 条目数量为零且证据要件完整。基础未触率仍只按原 AC 公式计算。
 
 ### 派生度量（不与基础三度量混用）
 
@@ -122,13 +122,13 @@ Case 先聚合自身全部计划断言，AC 再聚合所有以它为**主或次 
 | 度量 | 公式/清单 | 口径 |
 |---|---|---|
 | 必需格归格率 | 至少有 1 个主 Case 的必需 Cell 数 / 必需 Cell 总数 | 生成期应=100%；分母 0 时 N/A+未启用理由 |
-| 计划子用例执行覆盖率 | 当前有效 Run-Case 有本轮有效产品验证的唯一计划 Case 数 / 计划 Case 总数 | ✅/❌/PARTIAL/⏸️可计入；同一 Case 多 Run 只计一次，⏭️、BLOCKED 和无映射证据不计；不是产品质量及格线 |
-| 计划子用例闭合率 | 已达本轮终态或六类 BLOCKED 的计划 Case 数 / 计划 Case 总数 | 报告共同前置=100%；外部阻塞仍按既有三态处理 |
+| 计划子用例执行覆盖率 | 当前有效 Run-Case 有本轮有效产品验证的唯一计划 Case 数 / 计划 Case 总数 | PASS/FAIL/PARTIAL/HOLD_DECISION 可计入；同一 Case 多 Run 只计一次，SKIP_EVIDENCED、GATE_BLOCKED 和无映射证据不计；不是产品质量及格线 |
+| 计划子用例闭合率 | 已达本轮终态或 GATE_BLOCKED 六类归因的计划 Case 数 / 计划 Case 总数 | 报告共同前置=100%；外部阻塞仍按既有三态处理 |
 | 高风险未覆盖格 | 无有效执行证据的必需高风险 Cell 清单 | 必须逐格展示 Cell/Case/原因/解除条件，不得被平均覆盖率隐藏 |
 | 孤儿证据数 | 被任一计划 Run-Case、Case 状态、AC 判定、报告主证表或覆盖分子引用但缺有效映射的证据数 | 覆盖 credit=0，改标签不豁免；无任何计划引用的合法探索观察另列，不混入分子 |
 | 探索转化债务 | 范围内已确认新风险但未完成 Cell/AC/Case 评审的观察数 | 阻止「该域覆盖完整」声明，不反向篡改已冻结任务书执行结论 |
 
-`⏭️` 可闭合 Case 但不计执行覆盖率，高风险未覆盖格须单列其「有证据未实现/不适用」性质；它仍可按原三态进入 FINAL，但不得据此宣称领域产品验证完整。`❌` 有有效产品验证，不属于未覆盖格，只表示产品结果不满足预期。BLOCKED、未执行与 ⏭️ 不得混写成同一种产品或执行结论。
+SKIP_EVIDENCED 可闭合 Case 但不计执行覆盖率，高风险未覆盖格须单列其「有证据未实现/不适用」性质；它仍可按原三态进入 FINAL，但不得据此宣称领域产品验证完整。FAIL 有有效产品验证，不属于未覆盖格，只表示产品结果不满足预期。GATE_BLOCKED、未执行与 SKIP_EVIDENCED 不得混写成同一种产品或执行结论。
 
 持续维护的是当前维度模型、映射和未覆盖债务，不是继承历史 PASS。每轮仍从当前 test basis 重建冻结快照；历史 profile/报告仅在独立治理/crosswalk 中作派生对照，不作生成基底，历史证据不自动成为本轮证据，禁止跨轮拼接任何上述比例。
 
@@ -144,20 +144,20 @@ Case 先聚合自身全部计划断言，AC 再聚合所有以它为**主或次 
 2. 任一未关闭 `❓ NEEDS_CLARIFICATION` → `NEEDS_CLARIFICATION`，受影响范围不得执行。
 3. 任一未关闭 `🚫 PROHIBITED` → `PROHIBITED`，先移除、改范围或取得明确授权。
 4. 任一 `⛔ GATE_BLOCKED` 缺归因/解除条件，或全部剩余可执行项均受阻 → `GATE_BLOCKED`。
-5. `⛔` 均有归因和解除条件且仅阻塞自身作用域，至少一项 ○ 可执行 → `PARTIAL_READY`。
-6. 其余：全部可执行项为 ○，至少一条真实 persona 产品旅程，`⏭️` 均有存在性证据 → `READY_TO_EXECUTE`。
+5. `⛔`（GATE_BLOCKED）均有归因和解除条件且仅阻塞自身作用域，至少一项 PLANNED 可执行 → `PARTIAL_READY`。
+6. 其余：全部可执行项为 PLANNED，至少一条真实 persona 产品旅程，SKIP_EVIDENCED 均有存在性证据 → `READY_TO_EXECUTE`。
 
-执行前置 `🔧` 未完成时按 `⛔` 计入判定（缺解除条件为 GATE_BLOCKED，有解除条件且仅阻塞自身作用域为 PARTIAL_READY）；`closure` 非 N/A 的治理标记视为已关闭，不参与判定。
+执行前置 `🔧`（TECH_OBS）未完成时按 GATE_BLOCKED 计入判定（缺解除条件为 GATE_BLOCKED，有解除条件且仅阻塞自身作用域为 PARTIAL_READY）；`closure` 非 N/A 的治理标记视为已关闭，不参与判定。
 
-任务书 AC 状态列禁止出现 `✅/❌/◐/⏸️/👀`；源冲突不得预写 `⏸️`，只能写 `○ + 冲突登记 + 默认处置 + 裁定责任人`，执行后再落 `⏸️`。需求四桶的 `⏸️` 桶位是需求处置分类，承接 AC 在任务书期仍为 ○。
+任务书 AC 状态列禁止出现 `✅/❌/◐/⏸️/👀`；源冲突不得预写 `⏸️`，只能写 `○ + 冲突登记 + 默认处置 + 裁定责任人`，执行后再判定为 HOLD_DECISION。需求四桶的 `⏸️` 桶位是需求处置分类，承接 AC 在任务书期仍为 PLANNED。
 
 ### 3.4.2 报告结论可用性与回测
 
 报告头部必须含两值 `结论可用性=<CONCLUSION_USABLE|RETEST_REQUIRED>`，并附 12 图标计数：`✅/❌/◐/⏭️/⏸️/⛔/👀/❓/⚠️/🚫/📝/🔧`。按顺序取首个命中：
 
-1. 任一 `◐ PARTIAL`、活动 `👀 WAITING`、未关闭 `❓/⚠️/🚫`、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、`⛔` OMITTED/BUDGET_EXHAUSTED、复测后未重签或报告与当前判定表/台账不一致，或报告状态为 INTERIM（含仅因轮次交付门禁未过） → `RETEST_REQUIRED`，报告状态按既有规则为 INTERIM。
-2. 任一 `⏸️ HOLD_DECISION` 缺待定性/默认建议，或 `⛔` 缺六类归因 → `RETEST_REQUIRED`。
-3. 无上述缺口，且报告状态为 FINAL 或 FINAL-WITH-GAPS → `CONCLUSION_USABLE`。`❌` 有完整证据时仍为可用结论，不因为产品失败而要求回测。
+1. 任一 `◐ PARTIAL`、活动 `👀 WAITING`、未关闭 NEEDS_CLARIFICATION/REVISION_REQUIRED/PROHIBITED、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、GATE_BLOCKED（归因 OMITTED/BUDGET_EXHAUSTED）、复测后未重签或报告与当前判定表/台账不一致，或报告状态为 INTERIM（含仅因轮次交付门禁未过） → `RETEST_REQUIRED`，报告状态按既有规则为 INTERIM。
+2. 任一 `⏸️ HOLD_DECISION` 缺待定性/默认建议，或 GATE_BLOCKED 缺六类归因 → `RETEST_REQUIRED`。
+3. 无上述缺口，且报告状态为 FINAL 或 FINAL-WITH-GAPS → `CONCLUSION_USABLE`。FAIL 有完整证据时仍为可用结论，不因为产品失败而要求回测。
 
 回测（REVERIFY）必须实时落地：判定同时刻新建 Run，`run_kind=REVERIFY`、`reverify_of` 指向原 Run，Run-Case 明细逐断言写入。Case 当前判定按最新完整 FULL 有效基线更新（`retest_outcome` 为 `NO_REPRO` 或 `INVALID` 的复测 Run 不参与基线选择）：新基线写 `supersedes_run_id`，旧基线标 `history_status: SUPERSEDED` 并写 `superseded_by_run_id`；较晚 PARTIAL 只补充或降级当前判定，不建立替代链。历史 Run、证据和旧判定只追加保留、不删除不改写，但只有 `CURRENT` 记录参与当前覆盖率、当前结论和三态判定。字段与判定链见 `icon-governance.md` §9。复测成立须过有效性前置（原复现记录可得且前置可重建、复测构建已记录、变更依据可得），「未复现」不建立替代链、不翻绿。
 
@@ -165,12 +165,12 @@ Case 先聚合自身全部计划断言，AC 再聚合所有以它为**主或次 
 
 ## 4. 反 gaming 与禁用口径
 
-- **产品质量不设及格线**：需求覆盖率只报数，不设「≥X% 产品通过」线——产品未实现会压低需求覆盖率，设线只会逼虚标 ⏭️/乱挂 ⏸️。**唯一例外是证据完整性**：UI PASS 必须有判定时 UI 主证，这是报告可信度合规闸，不是产品质量分数，也不要求功能全 PASS；
-- ⏭️ 虚标拦截 = §2 出处+证据双要件；⏸️ 虚标拦截 = §2 登记表要件；桶位无效视同纯未覆盖（返工）；
-- 禁止以历史任务书的需求条数为分母（派生口径不作 basis）；禁止跨轮拼接覆盖率；禁止把 ⏭️ 计入需求覆盖率分子（§1）。
+- **产品质量不设及格线**：需求覆盖率只报数，不设「≥X% 产品通过」线——产品未实现会压低需求覆盖率，设线只会逼虚标 SKIP_EVIDENCED/乱挂 HOLD_DECISION。**唯一例外是证据完整性**：UI PASS 必须有判定时 UI 主证，这是报告可信度合规闸，不是产品质量分数，也不要求功能全 PASS；
+- SKIP_EVIDENCED 虚标拦截 = §2 出处+证据双要件；HOLD_DECISION 虚标拦截 = §2 登记表要件；桶位无效视同纯未覆盖（返工）；
+- 禁止以历史任务书的需求条数为分母（派生口径不作 basis）；禁止跨轮拼接覆盖率；禁止把 SKIP_EVIDENCED 计入需求覆盖率分子（§1）。
 - 禁止以 AC 数、场景数、截图数或 REVERIFY 数冒充业务组合覆盖；禁止把 Pairwise 样本写成穷尽组合，禁止先指定子用例总数再倒推 Cell。
 - 禁止一次执行向多个 Case/AC 重复计数而无逐断言映射；主 Case/主 AC 用于去重，次关联必须能指出共享事实支持的不同断言。
-- 禁止将范围内孤儿证据计入任何覆盖分子，禁止将未归格 BLOCKED、待验或探索观察写成已覆盖；合法外部缺口可以 FINAL-WITH-GAPS，但不得写成无缺口。
+- 禁止将范围内孤儿证据计入任何覆盖分子，禁止将未归格 GATE_BLOCKED、待验或探索观察写成已覆盖；合法外部缺口可以 FINAL-WITH-GAPS，但不得写成无缺口。
 - 禁止以 UNMAPPED_OBSERVATION 标签覆盖既有计划引用，禁止忽略次断言失败，禁止绕过最新完整基线与部分 Run 时序选择有利的旧判定；所有历史 Run 留痕，当前判定只按冻结时序规则聚合。
 
 ## 5. 设计期 vs 执行期分工总表
@@ -178,6 +178,6 @@ Case 先聚合自身全部计划断言，AC 再聚合所有以它为**主或次 
 | 层 | 度量/闸 | 归属 |
 |---|---|---|
 | 设计期 | 归宿四桶（纯未覆盖=0、桶位要件） | ACG G4 P1，属于设计完整性闸 |
-| 执行期 | FINAL/FINAL-WITH-GAPS/INTERIM | SUA §6 唯一判定；FINAL 才要求 BLOCKED=0 |
+| 执行期 | FINAL/FINAL-WITH-GAPS/INTERIM | SUA §6 唯一判定；FINAL 才要求 GATE_BLOCKED 条目数为 0 |
 | 执行期 | UI PASS 主证 100%，不足则 INTERIM | SUA §5 #12–14，属于证据完整性闸 |
 | 执行期 | 三度量按公式报数 | SUA §5 #15–16；需求覆盖率不设产品质量线，工具缺失可手工对账留痕 |
