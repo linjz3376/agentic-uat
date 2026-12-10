@@ -168,6 +168,7 @@ BLOCKED → 归因审计
 | `history_status` | 是 | CURRENT；每个 AC/Case 只有一条 |
 | `entry_form`、`evidence_kind` | 是 | 入口形态（GUI/TUI/CLI/HUMAN_API/MACHINE_API）与证据类型（页面/终端/调用方/契约）。合法 BLOCKED 用 `ATTRIBUTION`（归因证明）、⏭️ 用 `EXISTENCE`（存在性证据），无产品执行 Run 时可 N/A；同类强制只约束实际产品执行与 PASS 判定，不匹配降 PARTIAL。旧值 `MACHINE` 仅作历史别名，等同 `MACHINE_API`，不再新写 |
 | `input_fidelity`、`action_origin` | 主操作必填（人类与机器入口均必填），无产品执行 Run 时可 N/A | 输入保真度=真实输入事件/公开 UI 驱动语义/DOM 合成事件/接口调用；动作来源=真实入口动作/造数/辅证。接口代做不得标真实入口动作，接口代做后补页面回显不算 UI 通过。HUMAN_API 主操作的 input_fidelity 记 `API_CALL` 是合法形态，不作降级；GUI 形态记 `API_CALL` 才是旁路。旧值 `REAL_UI_ACTION` 仅作历史别名，等同 `REAL_ENTRY_ACTION` |
+| `failure_attribution` | 登记异常候选或 ❌ 时必填 | 候选归因九值之一：DATA/STATE/ENTRY/PARAM/CRITERIA/DEPTH/ENV/AUTH/PRODUCT；非失败候选为 null；与 BLOCKED 六类归因 `attribution` 不同义 |
 | `equivalence_ref` | GUI 公开 UI 驱动语义等价登记时必填 | 同一渲染控件锚点+等效替代五项证明（同入口、同前置、同动作语义、同断言、同证据强度）；直接调用组件内部方法不得登记；TUI/CLI、人类 API 等无渲染控件的等价只写五项证明，本字段可 N/A |
 
 规则：
@@ -176,10 +177,10 @@ BLOCKED → 归因审计
 2. 较晚 PARTIAL Run 只补充或降级当前判定（部分 ✅不整体翻绿，部分 ❌必须覆盖旧 ✅），不建立替代链、不冒充新基线。
 3. 每个 AC/Case 同时只有一条 `CURRENT`；「唯一 CURRENT」在本轮报告根内成立——跨轮复验在新轮建立自己的当前判定，旧轮记录保留为身份索引、不回改。报告、覆盖率分子与三态判定只读 `CURRENT`，历史 report 只作审计/索引。
 4. 回测 Run 未写 `supersedes_run_id`，或当前判定缺 `current_run_id`/证据，视为回测闭环未完成，按映射/证据要件缺失进入 INTERIM（`retest_outcome` 为 `NO_REPRO` 或 `INVALID` 的 Run 不成为基线，不适用本条）。
-5. 结论可用性按顺序取首个命中：任一 ◐、活动 👀、未关闭 ❓/⚠️/🚫、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、⛔ OMITTED/BUDGET_EXHAUSTED、复测后未重签或报告与当前判定表/台账不一致，或报告状态为 INTERIM（含仅因轮次交付门禁未过）为 RETEST_REQUIRED（报告 INTERIM）；任一 ⏸️ 缺待定性/默认建议或 ⛔ 缺六类归因为 RETEST_REQUIRED；否则 FINAL/FINAL-WITH-GAPS 为 CONCLUSION_USABLE。RETEST_REQUIRED 泛指需要补证、裁定或回测之一，不等于必须重跑。
+5. 结论可用性按顺序取首个命中：任一 ◐、活动 👀、未关闭 ❓/⚠️/🚫、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、⛔ OMITTED/BUDGET_EXHAUSTED、❌ 缺三关或反证段、复测后未重签或报告与当前判定表/台账不一致，或报告状态为 INTERIM（含仅因轮次交付门禁未过）为 RETEST_REQUIRED（报告 INTERIM）；任一 ⏸️ 缺待定性/默认建议或 ⛔ 缺六类归因为 RETEST_REQUIRED；否则 FINAL/FINAL-WITH-GAPS 为 CONCLUSION_USABLE。RETEST_REQUIRED 泛指需要补证、裁定或回测之一，不等于必须重跑。
 6. 回测决策：❌ 修复后必须回测；◐ 必须补证/补跑；⏸️ 先裁定、不默认回测；⛔ 解除后回测；👀 等收判不回测；✅/⏭️ 默认不回测；❓/⚠️ 先澄清/修订；🚫 先处理治理事件。
 7. 复测回写：复测 Run 完成即判定，必须同回合完成 §4.7 的复测回写四件套；缺任一=复测判定未完成（等同未登记判定）。
-8. 判定原子性：判定只在账本行写入时生效，无账本行的判定=未判定、不进报告计数，分组摘要不算对账；任何已有判定变更追加变更行（原判定、新判定、冻结判据锚、原因、时间、Run-ID）；判定同时刻写不了 RR 的 ❌ 降 ◐并登记「RR 待补」缺陷候选；报告头、覆盖表、台账数字只从账本生成或引用同一来源。账本载体：计划卡、进度快照、失败日志、义务账、判定变更账写 execution-log，缺陷账写 defects.md，Case 账写 coverage-table，当前判定写当前判定表；变更原因枚举 NEW_EVIDENCE/CORRECTION/RULING。
+8. 判定原子性：判定只在账本行写入时生效，无账本行的判定=未判定、不进报告计数，分组摘要不算对账；任何已有判定变更追加变更行（原判定、新判定、冻结判据锚、原因、时间、Run-ID）；判定同时刻写不了 RR 的 ❌ 降 ◐并登记「RR 待补」缺陷候选；报告头、覆盖表、台账数字只从账本生成或引用同一来源。账本载体：计划卡、进度快照、失败日志、义务账、判定变更账写 execution-log，缺陷账写 defects.md，Case 账写 coverage-table，当前判定写当前判定表；变更原因枚举 NEW_EVIDENCE/CORRECTION/RULING。❌ 要件：经三关（反证、规范、归因）且 RR 含反证段与五维核对，否则无效并降 ◐；默认归因不是产品。
 
 ### 4.7 复测回写四件套与报告重签
 
@@ -335,6 +336,7 @@ BLOCKED → 归因审计
 | 33 | 长链批次与驱动：批次表已解析（默认一场景一批次），每批进入/退出条件、范围与判定点齐；driver 已按声明执行，`external_trigger` 已在 PREFLIGHT 物化并验证（失败即改 `self_loop`）；每回合收尾七项齐全 `batch= / state= / next_action= / resume= / remaining_obligations= / evidence_landed= / cleanup_debt=`，`resume=` 含轮次 ID、报告根、execution-log 路径与续跑纪律；无「请说继续」依赖；无未补救 `EARLY_EXIT`（回合结束必属五种许可之一，含已物化触发的调度续跑），未补救前未 CLOSED；⑤调度续跑有真实进展、未连续两次无新观察空转，未消费调度续跑未 CLOSED；活动 `PAUSED_AT_TURN` 未 CLOSED、未进 FINAL 系且只写「已暂停·未闭合」；预算未耗尽未被用作收口理由，`BUDGET_EXHAUSTED` 附真实消耗；未为续跑降级入口、减断言或跳过异常恢复；子代理 handoff 只传批次包并只回结论与证据路径 |
 | 34 | 入口纪律：每 AC 有入口举证卡（persona 日常入口形态、分形态 UI 可驱动性证据、MACHINE 理由与举证、混合入口拆成两个 AC）；执行期未改入口标识或入口形态，入口标错只记 ⚠️ 并冻结；入口不可驱动按六类归因，未把本可做项包装成 UNREACHABLE；当前判定登记 entry_form/evidence_kind/input_fidelity/action_origin，等价登记带 equivalence_ref；GUI 形态主证为页面截图/DOM 与页面文案，接口响应只进辅证；MACHINE 只认调用方契约证据；交互保真断言用真实输入事件，公开 UI 驱动语义满足同一渲染控件与五项等效证明，未直接调用组件内部方法，DOM 合成事件未作交互保真主证；接口代做后补页面回显未判通过；证据与入口不匹配项已降 PARTIAL；造数返回码未作通过依据 |
 | 35 | 执行循环与三本账：探索型未知点有探索计划卡且 ≥3 条路径，探索型 ⛔（UNREACHABLE、OBSERVABILITY_BLOCKED、入口存在性与可达性）归因能指到三条路径记录（路径 3 可为排除依据），豁免类归因未被错拦；动作前状态核查四维齐，不符才界面复位，进度快照按触发时点落盘；不可逆动作先过三层授权（共享删除恒不执行）再有可恢复性证明，副作用账即 cleanup-list 实时段且项项有终态；失败日志先归类再重试；三本账逐对象对账（行数等于计划对象数，或 N=0/不适用有一行说明），无账本行的判定未进报告计数，❌ 缺 RR 已降 ◐ 并登记 RR 待补；判定变更有变更行、锚到冻结判据且原因用枚举；报告头、覆盖表、台账数字同源；自检触发器在固定时点按作用域执行 |
+| 36 | 纠正回路与反证闸：观察到不符先登记异常候选（五维快照），未直接落 ❌；每条 ❌ 过反证关（换一维重试）、规范关（任务书/设计/接口三方对齐，冲突先登记）、归因关（先归 DATA/STATE/ENTRY/PARAM/CRITERIA/DEPTH/ENV/AUTH 并排除后才归 PRODUCT）；探测矩阵逐维有记录或 N/A 加理由；RR 含反证段（带证据）与五维核对，缺则该 ❌ 已按无效降 ◐ 并补做；换维后转 ✅ 的候选都有非产品归因与证据，无法归因者落 ❌ 或 ◐ 并标疑似间歇、其 AC 未记 ✅；报告写反证覆盖率（合规检查，必须 100%）与候选去向分布；去向为空或去向仅为疑似间歇而其 AC 为 ✅ 的候选已清零 |
 
 ### 5.6 轮次契约与交付门禁
 
@@ -368,7 +370,7 @@ BLOCKED → 归因审计
 |---|---|---|
 | RG1 | UAT 身份 | 至少一条真实 persona 产品旅程有完成/失败/受阻结论；未过=无 UAT 身份，只出 coverage-audit 或 INTERIM 保底报告且不得称 UAT |
 | RG2 | 共同前置 | 任务书全部强制义务已全量对账；每个计划产品 AC 为 DONE 或六类 BLOCKED；启用 coverage profile 时计划 Case 全部终态/归因闭合；批次全部退出或合法归因、无 `PAUSED_AT_TURN` 待续、无未补救 `EARLY_EXIT`、无未消费调度续跑；三本账（义务/Case/缺陷）逐对象对账（行数等于计划对象数，或 N=0、不适用时有一行说明）；无待续或可执行独立项；无强制义务未执行且未合法归因、无映射或被静态/外围结果冒充已执行；无执行期抽样跳过旅程或 OMITTED 未逐项举证 |
-| RG3 | 判定与三态缺口 | 未登记判定清单为空；当前判定表每行字段齐备（§4.6）；无 PARTIAL、OMITTED/BUDGET_EXHAUSTED、`PAUSED_AT_TURN` 待续、未补救 `EARLY_EXIT`、⏸️ 缺要件、L1 误记或 L2 未请求即记、UI 主证缺口、S/G 缺映射（存在即报告必为 INTERIM） |
+| RG3 | 判定与三态缺口 | 未登记判定清单为空；当前判定表每行字段齐备（§4.6）；无 PARTIAL、OMITTED/BUDGET_EXHAUSTED、`PAUSED_AT_TURN` 待续、未补救 `EARLY_EXIT`、❌ 缺三关或反证段、⏸️ 缺要件、L1 误记或 L2 未请求即记、UI 主证缺口、S/G 缺映射（存在即报告必为 INTERIM） |
 | RG4 | 复测闭环 | 无复测，或复测有效性前置已核、四件套齐、重签头逐次追加、未复现与前置不可重建已留痕且未成基线 |
 | RG5 | 一致性 | 本轮报告根内：报告逐 AC 状态 == 当前判定表 == 台账状态（以本轮签发时刻为准）；无孤儿主证 |
 | RG6 | 交付物闭环 | §5.4 矩阵每个适用产物五维齐、闸可解析；任务书指定产物树逐项对账，必需文件按适用条件存在；G0、独立 DOC AUDIT 等计划交付未做不得写成已做 |
@@ -567,3 +569,7 @@ WAITING 解除未判→READY，收判完成→DONE，失败/超时→BLOCKED；�
 | 已发布政策当新建、未点搜索判无数据、模态吞掉点击 | 动作前做状态核查，不符先换样本或界面复位，不改判据 |
 | 切账号、删对象前没验证能否恢复，收口时才回忆建了什么 | 不可逆动作先过三层授权再写可恢复性证明；副作用建删即记入 cleanup-list 实时段 |
 | 判定被反复改写，报告只有最新数字且与覆盖表不一致 | 判定变更账逐次留痕并锚到冻结判据；数字单一来源，多处手改=报告失效 |
+| 看到不符合预期就直接落 ❌ | 先登记异常候选，过反证关、规范关、归因关；❌ 是最后结论 |
+| 一个数据样本失败就判产品缺陷 | 数据维至少 2 组、状态维至少 2 种；一个样本失败只说明这个样本 |
+| 没读 DTO 和端点定义就开测，把「我调的接口」当成「AC 说的接口」 | 入口维做 1 次 DTO 或路由核对，参数按 DTO 字段逐项 |
+| 失败默认归为产品 | 先归 DATA、STATE、ENTRY、PARAM、CRITERIA、DEPTH、ENV、AUTH 并排除，最后才归 PRODUCT |

@@ -70,3 +70,4 @@
 | DRIVER-001 | §0.4 driver 行 | 按 external_trigger 续跑 | 每回合写七项 batch/state/next_action/resume/remaining_obligations/evidence_landed/cleanup_debt，触发器物化并验证后读断点续跑 | 无「请说继续」依赖，无 EARLY_EXIT | execution-log#driver | ✅ |
 | PLAN-001 | §6 探索计划卡 | 每个未知点至少三条路径 | 未知点逐项写卡并回填已试与结果 | ⛔ 归因均能指到三条路径记录（路径 3 可为排除依据） | execution-log#plan-card | ✅ |
 | LEDGER-001 | §6 三本账 | 义务/Case/缺陷账逐对象一行 | 义务账行数=计划义务数，计划 Case 均有 Run 行或合法归因，每条 ❌ 有 RR | 无账本行的判定未进报告计数；数字同源 | execution-log#obligations；coverage-table#runs；defects.md | ✅ |
+| LOOP-001 | §6 ❌ 前三关 | 候选经反证、规范、归因三关 | 首次观察不符后换样本、换状态仍复现，三方对齐无冲突，归因 PRODUCT，RR 含反证段与五维核对 | ❌ 成立；另两条候选分别归因 DATA（原样本违反 AC 前置）与 ENTRY（调错端点），带证据转 ✅；一条无法归因者重复后仍复现，落 ❌ 并标疑似间歇 | defects.md#RR；execution-log#candidates | ✅ |

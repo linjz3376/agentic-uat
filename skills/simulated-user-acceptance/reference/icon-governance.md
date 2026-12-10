@@ -117,7 +117,7 @@
 | 图标 | 报告要求 |
 |---|---|
 | ✅ | 必须有该入口主证 |
-| ❌ | 必须有用户语言缺陷摘要；判定同时刻必须有结构化复现记录（RR），写不了 RR 的降 ◐并登记「RR 待补」缺陷候选 |
+| ❌ | 必须有用户语言缺陷摘要；经反证、规范、归因三关，判定同时刻有含反证段与五维核对的结构化复现记录（RR），写不了 RR 的降 ◐ 并登记「RR 待补」缺陷候选 |
 | ◐ | 必须说明缺口和下一步；报告状态为 INTERIM |
 | ⏭️ | 必须有未实现/不适用证据；不计产品验证 |
 | ⏸️ | 必须有执行观察、冲突双方、裁定责任人；要件齐可 WITH-GAPS |
@@ -210,7 +210,7 @@ OMITTED
 | 图标 | 条件 |
 |---|---|
 | `✅ PASS` | 有当前有效 Run 和该入口主证 |
-| `❌ FAIL` | 有当前有效 Run、用户语言缺陷、实际/预期可见结果、判定同时刻的 RR（无 RR 降 ◐） |
+| `❌ FAIL` | 有当前有效 Run、用户语言缺陷、实际/预期可见结果、经三关且判定同时刻的 RR 含反证段与五维核对（无 RR 或缺反证段降 ◐） |
 | `⏭️ SKIP_EVIDENCED` | 有未实现/不适用证据；明确“不计产品验证” |
 | `FINAL` | 无 `◐/⏸️/⛔/👀/❓/⚠️/🚫`，证据完整 |
 | `FINAL-WITH-GAPS` | 只有合法外部受阻、已接受风险或要件齐的 `⏸️` |
@@ -242,7 +242,7 @@ OMITTED
 
 | 顺序 | 条件 | 结论可用性 |
 |---:|---|---|
-| 1 | 任一 `◐`、活动 `👀`、`PAUSED_AT_TURN` 待续、未关闭 `❓/⚠️/🚫`、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、`⛔` 归因为 OMITTED/BUDGET_EXHAUSTED、复测后未重签或报告与当前判定表/台账不一致，或报告状态为 INTERIM（含仅因轮次交付门禁未过） | `RETEST_REQUIRED`，报告状态为 INTERIM |
+| 1 | 任一 `◐`、活动 `👀`、`PAUSED_AT_TURN` 待续、未关闭 `❓/⚠️/🚫`、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、`⛔` 归因为 OMITTED/BUDGET_EXHAUSTED、`❌` 缺三关或反证段、复测后未重签或报告与当前判定表/台账不一致，或报告状态为 INTERIM（含仅因轮次交付门禁未过） | `RETEST_REQUIRED`，报告状态为 INTERIM |
 | 2 | 任一 `⏸️` 缺待定性/默认建议，或 `⛔` 缺六类归因 | `RETEST_REQUIRED` |
 | 3 | 无上述缺口，且报告状态为 FINAL 或 FINAL-WITH-GAPS | `CONCLUSION_USABLE` |
 
@@ -303,6 +303,7 @@ current_judgment:
   input_fidelity: REAL_INPUT | PUBLIC_UI_DRIVER | SYNTHETIC_DOM | API_CALL | null
   action_origin: REAL_ENTRY_ACTION | DATA_SEEDING | AUXILIARY | null
   equivalence_ref: <GUI 公开 UI 驱动语义等价登记：同一渲染控件锚点+五项等效证明；其他形态或不等价为 null>
+  failure_attribution: DATA | STATE | ENTRY | PARAM | CRITERIA | DEPTH | ENV | AUTH | PRODUCT | null（非失败候选为 null；与 BLOCKED 六类归因 attribution 不同义）
   supplemental_run_ids: [<较晚 PARTIAL Run-ID，只补充或降级当前判定>]
   history_status: CURRENT
 ```
