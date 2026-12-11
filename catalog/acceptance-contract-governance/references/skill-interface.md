@@ -67,7 +67,7 @@
 | 技术信号直接成为 UAT 缺陷 | TECH-OBS 与 persona 入口结果分离 |
 | 技能研发治理进入常驻生成 | 仅 maintainer-guide，不参与任务生成 |
 | 操作者未签署导致永不收口 | 执行关闭与风险接受分层 |
-| 场景/复验数量掩盖组合缺口 | ACG Cell/Case 设计闭格；SUA Run/证据归格，孤儿证据零 credit |
+| 场景/复验数量掩盖组合缺口 | ACG Cell/Case 设计闭格；SUA Run/证据归格，孤儿证据不计入覆盖 |
 | 复测只追加历史或用历史报告拼接当前结论 | icon-governance §9：新基线写 supersedes_run_id，旧基线标记为 SUPERSEDED，报告只读 CURRENT |
 | 任务书预写 ⏸️ 或报告保留 ○ | 图标分层：⏸️ 只在执行后，○ 只在任务书；需求归宿四桶桶位不是状态图标 |
 | 为等人答复停摆 | 零中断原则：异步请求 + 默认替代继续，WAITING 只给系统事件 |

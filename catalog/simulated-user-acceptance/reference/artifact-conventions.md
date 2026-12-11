@@ -172,8 +172,8 @@ BLOCKED → 归因审计
 5. **引用决定分类**：
    - 凡被计划 Run-Case、Case 状态、AC 判定、报告主证表或覆盖分子引用的证据均须归格，改标 UNMAPPED_OBSERVATION 或撤销声明不能豁免。
    - 只有 EXPLORATORY、Case/AC/Cell=N/A 且无任何计划引用的观察才合法 UNMAPPED_OBSERVATION；
-   - 普通无引用附件记为 UNREFERENCED_ARTIFACT，不机械改变三态但也零 credit。
-   - 被计划引用后自动转待归格，映射不全为孤儿、零 credit，充作主证则 INTERIM。
+   - 普通无引用附件记为 UNREFERENCED_ARTIFACT，不机械改变三态但也不计入覆盖。
+   - 被计划引用后自动转待归格，映射不全为孤儿、不计入覆盖，充作主证则 INTERIM。
    - 复杂/高风险 GATE_BLOCKED 必须挂 Cell/Case/AC、归因、解除条件和残余风险。
 6. **CLOSED 与三态**：CLOSED=全义务已逐项对账（已执行、合法归因或如实登记执行偏差）+ AC/Case 均终态或归因、判定登记、缺口记录和保底报告签发；全量对账不等于全部执行，证据完整性不另作 CLOSED 前置。未对账，或存在执行偏差但未登记，不得 CLOSED；无执行偏差时登记「无」。仍 READY 的 Case 先续跑，无法续跑则转有归因 BLOCKED。三态同时检查计划 AC 与计划 Case，按 §4.3 顺序判定表取首个命中。执行期新发现设计缺 Cell 时登记生成缺陷并尽量映射，无法修复则 INTERIM+CLOSED。
 

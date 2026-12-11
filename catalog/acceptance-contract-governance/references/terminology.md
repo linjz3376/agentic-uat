@@ -25,7 +25,7 @@
 | 全大写加下划线 | 机读常量：执行模式、运行状态、报告状态、结论与闭合、GATE_BLOCKED 归因、执行偏离 | SINGLE_WRITER、PAUSED_AT_TURN、FINAL、OMITTED、EARLY_EXIT |
 | 大写前缀加连字符或数字 | 对象 ID 与门禁、授权层编号 | AC-ID、S-ID、AUDIT-ID、RR-ID、RG1、L1 |
 | 小写 snake_case | 字段名与 driver 取值 | current_judgment、resume_prompt、cleanup_debt、self_loop |
-| 小写或连字符小写 | 文件名与普通术语 | execution-log、final-report.md、driver、handoff、persona（正文用中文） |
+| 小写或连字符小写 | 文件名与普通术语 | execution-log、final-report.md、driver、handoff、persona |
 | 首字母大写 | 方法、产品、标准专名 | Pairwise、Playwright、OpenCode |
 
 - 全大写只用于机读常量；把普通术语写成 PERSONA、DRIVER、HANDOFF 会让它们看起来像状态码，属于误用。
@@ -73,6 +73,7 @@
 | backlog | 跨轮待办 |
 | round | 轮次 |
 | closure | 闭合 |
+
 状态码的中文状态名（中文句取词用；正文里的状态词仍写英文状态码）：
 
 | 状态码 | 中文状态名 |
@@ -101,7 +102,7 @@
 | driver | 续跑驱动器（driver） | driver | 取值保留英文 |
 | handoff | 交接包（handoff） | 交接包 | 字段名保留英文 |
 | test basis | 测试依据（test basis） | 测试依据 | 四活源的唯一来源口径 |
-| coverage profile | coverage profile（coverage profile） | coverage profile | 涉及时不译 Cell/Case/Run |
+| coverage profile | coverage profile | coverage profile | 涉及时不译 Cell/Case/Run |
 | golden set | 黄金集（golden set） | 黄金集 | AI/LLM 判据资产 |
 | Pairwise | 成对组合（Pairwise） | Pairwise | 组合抽样方法名 |
 | single writer | 单写者 | 单写者 | 模式枚举仍写 SINGLE_WRITER |
