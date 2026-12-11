@@ -22,7 +22,7 @@
 | B-02 | S2 回调核对 | S2；AC-DEMO-002；CASE-002 | B-01 已退出 | 同上，并写下一批 next_action | evidence/AC-DEMO-002/；execution-log#batch |
 
 - driver：`type=external_trigger`；`resume_prompt=轮次 <ID>｜报告根 <path>｜execution-log <path>/execution-log.md｜读断点后继续，不重新规划、不重复授权、不重跑已判定项`；`cadence=每 30 分钟或上一回合结束事件`；`owner=宿主调度`；`fallback=PAUSED_AT_TURN 并报已暂停·未闭合`；PREFLIGHT 已创建并验证触发器（triggerId、下次触发时间、验证证据），失败即改 self_loop。
-- 持续推进：仍有 READY 批次且剩余项不全是系统事件 WAITING 时不得结束回合；回合只允许五种结束——「全部批次退出 / 仅剩系统事件 WAITING / 硬停止（L3 或通道不可用须全部剩余项受影响）/ 宿主强制中断 / driver 已物化并验证且下一回合触发已登记的调度续跑」，其余记为 `EARLY_EXIT` 并降为 INTERIM，未补救前不得 CLOSED。本样例按第 ⑤ 种结束回合：触发器已物化、下一回合触发已登记、七项字段齐，属合法调度续跑。
+- 持续推进：仍有 READY 批次且剩余项不全是系统事件 WAITING 时不得结束回合；回合只允许五种结束——「全部批次退出 / 仅剩系统事件 WAITING / 硬停止（L3、安全 NO_GO、操作者显式停止或宿主真实成本上限；L3 动作或通道不可用须全部剩余项受影响）/ 宿主强制中断 / driver 已物化并验证且下一回合触发已登记的调度续跑」，其余记为 `EARLY_EXIT` 并降为 INTERIM，未补救前不得 CLOSED。本样例按第 ⑤ 种结束回合：触发器已物化、下一回合触发已登记、七项字段齐，本回合有真实进展，属合法调度续跑。
 - 迟发依赖：记录影响与解除条件，聚合通知，不打回整份任务书。
 - Final-Report-Gate：FINAL、FINAL-WITH-GAPS、INTERIM 分支分别核验；格式失败仍签保底报告。
 - 状态反例：自主全 ✅（PASS）且 READY=WAITING=0、无 ⏸️（HOLD_DECISION）/GATE_BLOCKED/控件缺口→FINAL；任一 MACHINE PARTIAL→INTERIM；HOLD_DECISION 缺待定性/默认建议→INTERIM。
@@ -70,4 +70,4 @@
 | DRIVER-001 | §0.4 driver 行 | 按 external_trigger 续跑 | 每回合写七项 batch/state/next_action/resume/remaining_obligations/evidence_landed/cleanup_debt，触发器物化并验证后读断点续跑 | 无「请说继续」依赖，无 EARLY_EXIT | execution-log#driver | ✅ |
 | PLAN-001 | §6 探索计划卡 | 每个未知点至少三条路径 | 未知点逐项写卡并回填已试与结果 | ⛔ 归因均能指到三条路径记录（路径 3 可为排除依据） | execution-log#plan-card | ✅ |
 | LEDGER-001 | §6 三本账 | 义务/Case/缺陷账逐对象一行 | 义务账行数=计划义务数，计划 Case 均有 Run 行或合法归因，每条 ❌ 有 RR | 无账本行的判定未进报告计数；数字同源 | execution-log#obligations；coverage-table#runs；defects.md | ✅ |
-| LOOP-001 | §6 非 ✅ 论证闸 | 候选按终态论证 | 首次观察不符后换样本、换状态仍复现，三方对齐无冲突，归因 PRODUCT，RR 含反证段与五维核对；一条 ⛔ 候选答全四问，一条 ◐ 候选有一次补证记录，每个去向写明理由与未试项 | ❌ 成立；另两条候选分别归因 DATA（原样本违反 AC 前置）与 ENTRY（调错端点），带证据转 ✅；一条无法归因者重复后仍复现，落 ❌ 并标疑似间歇 | defects.md#RR；execution-log#candidates | ✅ |
+| LOOP-001 | §6 非 ✅ 论证闸 | 候选按终态论证 | 首次观察不符后换样本、换状态仍复现，三方对齐无冲突，归因 PRODUCT，RR 含反证段与五维核对；一条 ⛔ 候选过三关排除执行侧失误并答全四问，一条 ◐ 候选有一次补证记录，每个去向写明理由与未试项 | ❌ 成立；另两条候选分别归因 DATA（原样本违反 AC 前置）与 ENTRY（调错端点），带证据转 ✅；一条无法归因者重复后仍复现，落 ❌ 并标疑似间歇 | defects.md#RR；execution-log#candidates | ✅ |

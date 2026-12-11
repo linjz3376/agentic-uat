@@ -39,6 +39,6 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | RUN-ORD-001 | INITIAL | N/A | N/A | CASE-ORD-M05 | AC-ORD-009 | CELL-ORD-M05 | ✅ | 2026-11-26T11:00Z | E-ORD-001 | 通知重试成功只归 M05，不扩展为全部审批/通知组合覆盖 |
 | RUN-ORD-002 | REVERIFY | RUN-ORD-001 | PASS｜回归复验：构建 B2｜代码变更 R-13 | CASE-ORD-M05 | AC-ORD-009 | CELL-ORD-M05 | ✅ | 2026-11-26T11:10Z | E-ORD-002 | 复用 M05；通知复验不新增办单 Case，计入按唯一 Case 聚合 |
-| RUN-ORD-003 | INITIAL | N/A | N/A | CASE-ORD-M06 | AC-ORD-010 | CELL-ORD-M06 | BLOCKED=UNREACHABLE | 2026-11-26T11:20Z | E-ORD-003 | 解除=收到外部审批完成事件；未验审批状态迁移与提前办结风险，保留格和 Case，不计执行覆盖 |
+| RUN-ORD-003 | INITIAL | N/A | N/A | CASE-ORD-M06 | AC-ORD-010 | CELL-ORD-M06 | BLOCKED=UNREACHABLE | 2026-11-26T11:20Z | E-ORD-003 | 外部审批通道当前不可达（已过有限努力证明）；解除=外部审批通道就绪并收到审批完成事件；未验审批状态迁移与提前办结风险，保留格和 Case，不计执行覆盖 |
 
 对账：必需 Cell=12、计划 Case=12、必需格归格率=12/12。P06、M01 的次 AC 均带独立断言，不增加执行子用例数；草稿、提交、审批和通知可以由同一连续旅程串联，但每格仍按自己的 Case 判定。完整执行指标由 Run 台账派生，本节选不虚构。

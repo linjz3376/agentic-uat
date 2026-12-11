@@ -34,7 +34,8 @@
 - 技能只写 RUNNING/WAITING/断点，没有规定谁触发下一回合；回合结束即停，每次靠操作者说「继续」。
 - 84 条 AC、12 个场景整本作为一个批次，上下文压缩后义务清单丢失，随后提前收口。
 - 场景批次之间等待操作者逐批确认，未直接进入下一批。
-- 无可用 driver，却把 PAUSED_AT_TURN 写成「已完成」，或直接签发 FINAL 系报告。
+- 宿主强制中断后已无可用 driver 续跑，却把 PAUSED_AT_TURN 写成「已完成」，或直接签发 FINAL 系报告。
+- 单回合仍可按 `self_loop` 继续推进，却借口未配置外部触发器主动写入 PAUSED_AT_TURN 并停下。
 - 活动 PAUSED_AT_TURN 被标为 CLOSED，并对外写「已收口·未闭合」。
 - 仍有 READY 批次且剩余项不全是系统事件 WAITING，执行者以「先汇报进度、下次再做」结束回合，未记 EARLY_EXIT。
 - 声明 external_trigger，但 PREFLIGHT 未创建、未验证触发器，随后停下等待。

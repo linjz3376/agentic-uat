@@ -232,7 +232,7 @@ OMITTED
 
 `📝` 和 `🔧` 只是备注/技术观察，不构成测试结论。
 
-`PAUSED_AT_TURN` 是运行状态检查点（宿主强制中断或 driver 不可用），不是图标、不是终态；出现时三态只能 INTERIM、轮次闭合状态 UNCLOSED，**活动状态不得 CLOSED**，对外写「已暂停·未闭合」。见 SUA artifact-conventions §6.5。
+`PAUSED_AT_TURN` 是运行状态检查点（仅在宿主强制中断，或当前回合无法继续推进且无可用 driver 时写入；单回合仍可 `self_loop` 时不得借口无外部触发器写入），不是图标、不是终态；出现时三态只能 INTERIM、轮次闭合状态 UNCLOSED，**活动状态不得 CLOSED**，对外写「已暂停·未闭合」。见 SUA artifact-conventions §6.5。
 
 ### 8.3 结论可用性口径
 

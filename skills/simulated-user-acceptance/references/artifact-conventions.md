@@ -579,7 +579,7 @@ WAITING 解除但尚未判定时转入 READY，收判完成时转入 DONE，失�
 | `owner` | 触发方（执行者自身 / 宿主调度 / 编排器） |
 | `fallback` | 触发不可用时的处置：转为 `PAUSED_AT_TURN`，报告写「已暂停·未闭合」 |
 
-**每回合收尾契约**：回合结束前 execution-log 必写 `batch=`、`state=`、`next_action=`、`resume=`（自包含）、`remaining_obligations=`、`evidence_landed=`、`cleanup_debt=`。执行者不得以「请说继续」作为收尾；driver 可用时直接进入下一批或登记触发，仅 driver 不可用时写 `turn_boundary=PAUSED_AT_TURN`。
+**每回合收尾契约**：回合结束前 execution-log 必写 `batch=`、`state=`、`next_action=`、`resume=`（自包含）、`remaining_obligations=`、`evidence_landed=`、`cleanup_debt=`。执行者不得以「请说继续」作为收尾；driver 可用时直接进入下一批或登记触发，仅在宿主强制中断，或当前回合无法继续推进且无可用 driver（`self_loop` 不可续且外部触发/编排器不可用或超时未重入）时写 `turn_boundary=PAUSED_AT_TURN`。
 
 **回合内持续推进义务（长链核心）**：只要还有 READY 批次且剩余项不全是系统事件 WAITING，执行者不得结束回合。回合只允许五种结束：①全部批次退出或合法归因，进入 REPORTING/CLOSED；②剩余项全为系统事件 WAITING 且一次性收判已登记；③硬停止（L3 动作、安全 NO_GO、操作者显式停止、宿主真实成本上限），其中 L3 动作，或执行剩余项所需的通道不可用，只在全部剩余项都受影响时才可结束回合，否则按最小作用域阻塞并继续；④宿主强制中断（上下文压缩、会话被切断、宿主执行通道断开），此时写 `PAUSED_AT_TURN` 并留自包含 `resume=`，第③④种同时成立时按第④种处理；⑤调度续跑，driver 已物化（实际创建）并验证且下一回合触发已登记（trigger id、下次触发时间、七项收尾字段齐全），按 `resume=` 调度续跑。禁止以进度汇报、等待确认、篇幅或时长、预算阈值、「下次再做」结束回合；进度汇报必须与继续执行在同一回合内进行。第⑤种另有限制：本回合已推进全部当前可推进项且有真实进展（新 Run、新证据或新归因）才可用；相同 READY 项集合且无新观察不得连续两次按第⑤种结束回合，第二次起记为 `EARLY_EXIT`；活动调度续跑（触发尚未执行）不得进入 REPORTING/CLOSED/FINAL 系，下一回合必须按已登记的触发续跑，超时未触发由 driver 重入，仍不可得则转为 `PAUSED_AT_TURN`。本段是回合五种结束及其限制的唯一定义处，SUA 主文本、任务书模板 §0.4 与本段逐条对齐。
 

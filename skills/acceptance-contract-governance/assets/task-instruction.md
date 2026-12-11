@@ -304,7 +304,7 @@ AI/LLM 类优先使用 golden set；未建时标人工判定并给核对要点�
 9. 覆盖层级 L1 主旅程、L2 关键数据、L3 授权/安全/恢复（与授权层 L1/L2/L3 不同义）；共享字段边界去重，Pairwise/状态矩阵按适用风险选择。生成期可在候选 Cell、Case、组合和输入层按风险抽样，并在进入 RUNNING 前冻结计划与残余风险；计划冻结后不得以抽样跳过任何计划 Case、AC、场景流、旅程步骤或路由；测试套件全部通过也须逐断言归格。
 10. 当前路径两次无进展→换层→换路径→单项预算后终止当前路径；保全证据、缩小作用域、写最小断点并选择下一独立项，禁止全轮空等。
 11. SINGLE_WRITER 默认保留逻辑四态、长窗 WAITING、一次性收判、超时和最小断点，可原地续跑，不另生成任务书、不重复授权；
-    - 按 §0.4 批次表串行执行，前批退出即进入下一批，每回合收尾写七项 `batch= / state= / next_action= / resume= / remaining_obligations= / evidence_landed= / cleanup_debt=`，driver 不可用时写 `PAUSED_AT_TURN`，处于活动状态的 `PAUSED_AT_TURN` 不得 CLOSED，只报「已暂停·未闭合」，不得写成完成；
+    - 按 §0.4 批次表串行执行，前批退出即进入下一批，每回合收尾写七项 `batch= / state= / next_action= / resume= / remaining_obligations= / evidence_landed= / cleanup_debt=`，仅在宿主强制中断，或当前回合无法继续推进且无可用 driver（单回合仍可 `self_loop` 时不得借口未配外部触发器写入）时写 `PAUSED_AT_TURN`，处于活动状态的 `PAUSED_AT_TURN` 不得 CLOSED，只报「已暂停·未闭合」，不得写成完成；
     - 只要仍有 READY 批次且剩余项不全是系统事件 WAITING，除 §0.4 列明的五种合法结束外不得结束回合，违反记为 `EARLY_EXIT`；无租约/CAS/多写者接管。
     - 只有真实并行/外部接管且头部为 PARALLEL_UNATTENDED 时，才使用已内联扩展契约。
 11b. 入口纪律：按 §3.E 的入口标识与入口形态执行，执行期不得更改；入口不可驱动记为 GATE_BLOCKED 并留证，不换通道；交互保真断言用真实输入事件，公开 UI 驱动语义须带同一渲染控件与五项等效证明（同入口、同前置、同动作语义、同断言、同证据强度），直接调用组件内部方法不算 UI 操作；DOM 合成事件不得作其主证；证据类型与入口形态不一致、或接口代做后补回显，即降为 PARTIAL。

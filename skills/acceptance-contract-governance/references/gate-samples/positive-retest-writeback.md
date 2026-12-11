@@ -29,9 +29,9 @@ run=RUN-009｜run_kind=REVERIFY｜reverify_of=RUN-001｜coverage=FULL｜result=P
 
 ## 当前判定
 
-| AC-ID | Case-ID | current_run_id | current_verdict | observed_at | evidence_ref | attribution | retest_reason | retest_outcome | supersedes_run_id | supplemental_run_ids | history_status |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| <AC-ID> | <Case-ID-A> | RUN-009 | PASS | 2026-01-02T01:00Z | E-009A | N/A | FIX_VERIFICATION | PASS | RUN-001 | N/A | CURRENT |
+| AC-ID | Case-ID | current_run_id | current_verdict | observed_at | evidence_ref | attribution | failure_attribution | retest_reason | retest_outcome | supersedes_run_id | supplemental_run_ids | history_status | entry_form | evidence_kind | input_fidelity | action_origin | equivalence_ref |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| <AC-ID> | <Case-ID-A> | RUN-009 | PASS | 2026-01-02T01:00Z | E-009A | N/A | null | FIX_VERIFICATION | PASS | RUN-001 | N/A | CURRENT | GUI | PAGE | REAL_INPUT | REAL_ENTRY_ACTION | N/A |
 
 ## 历史 Run
 
