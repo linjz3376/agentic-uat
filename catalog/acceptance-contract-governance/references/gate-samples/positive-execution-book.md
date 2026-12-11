@@ -10,7 +10,7 @@
 - 断点完整字段：AC-ID、queue、scope、currentStep、intent、acceptanceSignal、dependencies、blockCause、releaseCondition、resumeAfter、attemptCount、retryLevel、lastObservation、budgetUsed、sideEffectIds、idempotencyKeys、dataBaseline、reconciliationSource、nextAction、evidenceRefs、unregisteredJudgements。
 - 收判包完整字段：triggerId、探针标识、期望判定要素、台账写入模板+路径、契约路径、leaseEpoch/fencingToken、resumeAfter、可选前置状态快照。
 - 接管：CAS 新 epoch→枚举并迁移 pending triggerId→权威源核副作用→续跑；旧包安全重登记；无法迁移则相关 WAITING 转 BLOCKED 并出 INTERIM 保底报告。
-- 授权：三层——L1 任务书自带授权=只读导航、指定测试对象写入（前缀内）与报告根写入、清场本轮对象，启动即生效先干后记；L2 专项确认=优雅重启（具名对象+窗口+在途检查+恢复方式），不确认不执行；L3 恒定禁止=secrets 明文（仅提供方受控注入）、裸杀、共享删除；开局先出授权对账卡。
+- 授权：三层——L1 任务书自带授权=只读导航、指定测试对象写入（前缀内）与报告根写入、清场本轮对象，启动即生效先执行后记录；L2 专项确认=优雅重启（具名对象+窗口+在途检查+恢复方式），未获确认前不得执行该动作；L3 恒定禁止=secrets 明文（仅提供方受控注入）、裸杀、共享删除；开局先出授权对账卡。
 - 阻塞：按 ACTION/AC/SCENARIO/DOMAIN/GLOBAL 取最小范围；凭据失效只移动相关 AC 至 BLOCKED，独立 READY 继续。
 - 有限归因：两次无进展后换层、换路径并达到单项预算，且有原始错误/时间戳/步骤记录，可判定为 UNREACHABLE；观测失败有原始错误或结构化尝试记录，可判定为 OBSERVABILITY_BLOCKED。
 - 预算：成本护栏不是停止令，到达阈值只记检查点并继续；仅真实成本上限耗尽才把剩余 READY/WAITING 逐项转为 BUDGET_EXHAUSTED（附消耗记录），确认 READY=0、WAITING=0，再出 INTERIM 并 CLOSED。
@@ -23,7 +23,7 @@
 
 - driver：`type=external_trigger`；`resume_prompt=轮次 <ID>｜报告根 <path>｜execution-log <path>/execution-log.md｜读断点后继续，不重新规划、不重复授权、不重跑已判定项`；`cadence=每 30 分钟或上一回合结束事件`；`owner=宿主调度`；`fallback=PAUSED_AT_TURN 并报已暂停·未闭合`；PREFLIGHT 已创建并验证触发器（triggerId、下次触发时间、验证证据），失败即改 self_loop。
 - 持续推进：仍有 READY 批次且剩余项不全是系统事件 WAITING 时不得结束回合；回合只允许五种结束——「全部批次退出 / 仅剩系统事件 WAITING / 硬停止（L3 或通道不可用须全部剩余项受影响）/ 宿主强制中断 / driver 已物化并验证且下一回合触发已登记的调度续跑」，其余记为 `EARLY_EXIT` 并降为 INTERIM，未补救前不得 CLOSED。本样例按第 ⑤ 种结束回合：触发器已物化、下一回合触发已登记、七项字段齐，属合法调度续跑。
-- 迟发依赖：记录影响与解除条件，聚合通知，不打回整书。
+- 迟发依赖：记录影响与解除条件，聚合通知，不打回整份任务书。
 - Final-Report-Gate：FINAL、FINAL-WITH-GAPS、INTERIM 分支分别核验；格式失败仍签保底报告。
 - 状态反例：自主全 ✅（PASS）且 READY=WAITING=0、无 ⏸️（HOLD_DECISION）/GATE_BLOCKED/控件缺口→FINAL；任一 MACHINE PARTIAL→INTERIM；HOLD_DECISION 缺待定性/默认建议→INTERIM。
 - 控件反例：S/G>0 不得 FINAL；每项必须有稳定 control_id、证据和合法归因；外部不可达 UI 未操作项进 G，可 FINAL-WITH-GAPS，不因 O<P-S 自动 INTERIM。
@@ -43,7 +43,7 @@
 | AC-DEMO-001 | GUI | 路由 /tickets 可达，保存按钮可点，详情回显可见；真实输入通道已验证 | N/A（纯 UI） | N/A | 未以接口方便为由改标 |
 | AC-DEMO-002 | 机器调用方 | N/A | 产品对外公开回调契约，调用方自有凭据；该角色无日常 GUI 入口 | N/A | 未以没有页面为由 |
 
-- 入口与形态随本书冻结；AC-DEMO-002 回调不可达时记为 ⛔（GATE_BLOCKED），归因 UNREACHABLE 并留证，不改 UI 重跑。
+- 入口与形态随本任务书冻结；AC-DEMO-002 回调不可达时记为 ⛔（GATE_BLOCKED），归因 UNREACHABLE 并留证，不改 UI 重跑。
 - AC-DEMO-001 主证为页面截图/DOM；接口响应只进辅证；交互保真断言用真实输入事件。等价登记仅在接受驱动器对同一渲染控件的公开 UI 语义操作且五项等效证明齐时使用，直接调用组件内部方法不算。
 
 ## 任务书忠实执行正例（§32 不得误伤）
@@ -51,7 +51,7 @@
 - AUDIT-STATIC-001（合法 DOC）明确指定静态核对 argv 声明行与各分支行号；执行以只读源码和行号对账为证，未虚构动态调用，结果=已核。若为 MIXED，产品 AC 与 AUDIT 链接拆开，产品判定另有合法 persona 入口主证，TECH-OBS 不计 UAT 缺陷或产品 PASS。
 - 预声明辅证/TECH-OBS：按任务书注入 resolve/reject/throw，分别调用并记录 true/false/false、spy 计数与动作后日志，证据落 evidence/；若用于产品 AC，另附真实 UI 主证，或由公开机器契约调用方以自身凭据取得契约响应与内容断言，内部 spy/log 不单独作产品主证。
 - Pairwise 只减少普通组合输入；全部计划 AC 均有终态或合法归因；场景基本流、适用备选/异常+恢复和必需 Cell 均已执行，未选组合入残余风险。
-- 外部系统不可用项如实记为 GATE_BLOCKED，归因 UNREACHABLE 并附有限努力证明，未写成已执行；其他独立旅程继续。
+- 外部系统不可用项如实记为 GATE_BLOCKED，归因 UNREACHABLE 并附有限努力证明，未写成已执行；其他独立项继续。
 - OMITTED 项逐条记录原操作与未做原因；补做尝试=未尝试（执行偏离），无法补做依据=N/A（条件和预算仍具备，无外部阻碍），不伪造原因；外部原因已改归对应 GATE_BLOCKED 类。
 - UI PASS 的该形态主证（GUI=截图/DOM，TUI/CLI=终端读屏/输出，人类 API=调用方可见响应+最终业务结果）在判定时落 evidence/<AC-ID>/，报告主证引用可反查；G0 四栏笔记、独立 DOC AUDIT 与指定产物均完成或逐项合法归因。
 - 全义务对账含 AC/Case、场景流、G0、DOC、清场、指定产物与完成准则；任何义务未执行且未合法归因均 INTERIM+RETEST_REQUIRED+UNCLOSED，不以 AC 有状态冒充任务书完成。

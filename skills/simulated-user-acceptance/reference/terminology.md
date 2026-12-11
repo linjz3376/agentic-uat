@@ -101,7 +101,7 @@
 | driver | 续跑驱动器（driver） | driver | 取值保留英文 |
 | handoff | 交接包（handoff） | 交接包 | 字段名保留英文 |
 | test basis | 测试依据（test basis） | 测试依据 | 四活源的唯一来源口径 |
-| coverage profile | 覆盖剖面（coverage profile） | 覆盖剖面 | 涉及时不译 Cell/Case/Run |
+| coverage profile | coverage profile（coverage profile） | coverage profile | 涉及时不译 Cell/Case/Run |
 | golden set | 黄金集（golden set） | 黄金集 | AI/LLM 判据资产 |
 | Pairwise | 成对组合（Pairwise） | Pairwise | 组合抽样方法名 |
 | single writer | 单写者 | 单写者 | 模式枚举仍写 SINGLE_WRITER |

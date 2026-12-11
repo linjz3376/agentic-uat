@@ -31,7 +31,7 @@
 
 RUN-EXEC-001 同时支撑两个 Case 且结果不同，不允许合并成一个 Run 总 verdict。RUN-EXEC-003 的 reverify_of=RUN-EXEC-002，Case/AC/Cell 完全一致，且登记了 `retest_outcome=PASS`、复测构建与变更依据（有效 Run），故 CASE-EXEC-003 当前取最新完整 FULL 有效基线的 ✅（PASS）；历史 ❌（FAIL）仍保留。
 
-RUN-EXEC-005 是 CASE-EXEC-008 的完整 PASS 基线，RUN-EXEC-006 只复验 boundary 却得到 FAIL，该部分反例必须覆盖旧 PASS。RUN-EXEC-007 是 CASE-EXEC-009 的完整 FAIL 基线，RUN-EXEC-008 只有 secondary=✅，不能替代完整计划断言，故当前仍为 FAIL；部分通过只追加证据，不整体翻绿。
+RUN-EXEC-005 是 CASE-EXEC-008 的完整 PASS 基线，RUN-EXEC-006 只复验 boundary 却得到 FAIL，该部分反例必须覆盖旧 PASS。RUN-EXEC-007 是 CASE-EXEC-009 的完整 FAIL 基线，RUN-EXEC-008 只有 secondary=✅，不能替代完整计划断言，故当前仍为 FAIL；部分通过只追加证据，不整体改判为通过。
 
 ## Case 当前状态（无执行 Run 也能按证据类型合法闭合）
 
@@ -45,7 +45,7 @@ RUN-EXEC-005 是 CASE-EXEC-008 的完整 PASS 基线，RUN-EXEC-006 只复验 bo
 | CASE-EXEC-006 | AC-EXEC-006 | CELL-EXEC-006 | N/A | BLOCKED=UNAUTHORIZED | 缺授权证明 E-EXEC-006A（含对账卡异步请求记录与请求时间戳）；解除=取得指定测试授权，无执行 Run |
 | CASE-EXEC-007 | AC-EXEC-007 | CELL-EXEC-007 | N/A | BLOCKED=DEFERRED | 接受记录 E-EXEC-007A 含接受人/日期/影响；解除=接受人撤销延期 |
 | CASE-EXEC-008 | AC-EXEC-008 | CELL-EXEC-008 | RUN-EXEC-005 | ❌ | 最新完整基线 RUN-EXEC-005=✅，但较晚 PARTIAL RUN-EXEC-006 的 boundary=❌覆盖旧通过；E-EXEC-008B |
-| CASE-EXEC-009 | AC-EXEC-009 | CELL-EXEC-009 | RUN-EXEC-007 | ❌ | 最新完整基线 RUN-EXEC-007=❌；PARTIAL RUN-EXEC-008 只有 secondary=✅，不足以翻绿；E-EXEC-009A、E-EXEC-009B |
+| CASE-EXEC-009 | AC-EXEC-009 | CELL-EXEC-009 | RUN-EXEC-007 | ❌ | 最新完整基线 RUN-EXEC-007=❌；PARTIAL RUN-EXEC-008 只有 secondary=✅，不足以改判为通过；E-EXEC-009A、E-EXEC-009B |
 
 ## AC 当前聚合（主/次断言全部参与）
 

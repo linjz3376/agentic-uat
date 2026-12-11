@@ -22,4 +22,4 @@
 | BUCKET_NOT_VIOLATION | doc=task_book; table=bucket_header; cell=覆盖 K/⏭️ P/⏸️ Q/纯未覆盖 0 | PASS_NO_VIOLATION |
 | ICON_CODE_MISMATCH | doc=registry; status_code=PASS; display_icon=❌; attribution= | ICON_CODE_MISMATCH |
 
-正例对照：历史 Run 标 `SUPERSEDED` 并保留审计是合法的；需求四桶表头与 D3 权限矩阵格内的 `⏸️`/`✅/❌/🚫` 不是状态图标；不得把“保留历史”误报为“历史未替代”，也不得把桶位误报为任务书违规。当前报告只读 `CURRENT` 判定。
+正例对照：历史 Run 标 `SUPERSEDED` 并保留审计是合法的；需求归宿四桶表头与 D3 权限矩阵格内的 `⏸️`/`✅/❌/🚫` 不是状态图标；不得把「保留历史」误报为「历史未替代」，也不得把桶位误报为任务书违规。当前报告只读 `CURRENT` 判定。

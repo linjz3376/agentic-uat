@@ -20,4 +20,4 @@
 | STALE_RUN_SELECTED | INITIAL=✅，较晚 REVERIFY=❌，却绕过最新完整基线与部分 Run 时序选择旧 ✅ | STALE_RUN_SELECTED |
 | ORPHAN_RELABEL_BYPASS | E-X 已被计划主证表引用，随后改标 UNMAPPED_OBSERVATION 以免除 Run/Case/AC 归格 | ORPHAN_RELABEL_BYPASS |
 
-正例对照：`RUN-X01=EXPLORATORY` 的未映射观察若明确标 `UNMAPPED_OBSERVATION`、未用于计划覆盖声明，只进入探索转化评审，不得仅因 N/A 映射误报为孤儿证据；它仍不得提供覆盖 credit。
+正例对照：`RUN-X01=EXPLORATORY` 的未映射观察若明确标 `UNMAPPED_OBSERVATION`、未用于计划覆盖声明，只进入探索转化评审，不得仅因 N/A 映射误报为孤儿证据；它仍不得计入覆盖。

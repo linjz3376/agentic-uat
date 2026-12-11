@@ -16,5 +16,5 @@
 ## 第三节：审计信息
 
 - 产品 AC=1；❌（FAIL）条目数为 1；GATE_BLOCKED 条目数为 0；PARTIAL 条目数为 0；尚待裁定的 ⏸️（HOLD_DECISION）条目数量为零；S+G=0；O=P。
-- UI PASS 条目数为 0，UI 主证覆盖率=N/A（没有 PASS 点）；失败点有判定时主证。
+- UI PASS 条目数为 0，UI 证据覆盖率=N/A（没有 PASS 点）；失败点有判定时主证。
 - 报告状态：FINAL。❌ 表示产品失败，不表示执行未完成。
