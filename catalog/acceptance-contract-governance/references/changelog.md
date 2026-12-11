@@ -2,6 +2,10 @@
 
 > 仅保留近期版本与里程碑摘要；完整沿革见 git log。
 
+## 1.13.14 行业规范对齐批（与 SUA 3.13.14 同步）
+
+- 模板目录迁至 `assets/`；`project-instruction.md` 改为继承 `task-instruction.md` 公共骨架（减 83% 重复）；新增 `evals/` 行为与触发评测基建。
+
 ## 1.13.13 维护规程迁出批（与 SUA 3.13.13 同步）
 
 - `maintainer-guide.md` 迁出技能分发目录至仓库 `docs/maintainer-guide.md`。

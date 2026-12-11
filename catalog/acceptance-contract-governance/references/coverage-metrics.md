@@ -127,7 +127,7 @@ Case 先聚合自身全部计划断言，AC 再聚合所有以它为**主或次 
 | 无上述，任一 SKIP_EVIDENCED | ⏭️ | 可闭合，并仍可按原三态规则进入 FINAL，但不计执行覆盖，不宣称领域验证完整 |
 | 全部相关计划断言均 PASS | ✅ | 只有这一情形允许 AC PASS；次断言失败或未闭合不得豁免 |
 
-报告三态同时检查计划 AC 与计划 Case 两个集合，按 SUA `reference/artifact-conventions.md` §4.3 顺序判定表取首个命中：任一 PARTIAL、OMITTED/BUDGET_EXHAUSTED、映射或主证要件缺失、治理事件未关闭等，先判 INTERIM；仅余合法外部 GATE_BLOCKED（UNAUTHORIZED 须附请求时间戳或明示禁止）、要件齐的 HOLD_DECISION 时为 FINAL-WITH-GAPS；无缺口才 FINAL。FAIL 与 SKIP_EVIDENCED 不单独阻止 FINAL，但任一 AC 或 Case 的残余 GATE_BLOCKED/HOLD_DECISION 都不能被另一层的 PASS 抵消。基础未触率仍只按原 AC 公式计算。
+报告三态同时检查计划 AC 与计划 Case 两个集合，按 SUA `references/artifact-conventions.md` §4.3 顺序判定表取首个命中：任一 PARTIAL、OMITTED/BUDGET_EXHAUSTED、映射或主证要件缺失、治理事件未关闭等，先判 INTERIM；仅余合法外部 GATE_BLOCKED（UNAUTHORIZED 须附请求时间戳或明示禁止）、要件齐的 HOLD_DECISION 时为 FINAL-WITH-GAPS；无缺口才 FINAL。FAIL 与 SKIP_EVIDENCED 不单独阻止 FINAL，但任一 AC 或 Case 的残余 GATE_BLOCKED/HOLD_DECISION 都不能被另一层的 PASS 抵消。基础未触率仍只按原 AC 公式计算。
 
 ### 派生度量（不与基础三度量混用）
 

@@ -1,0 +1,54 @@
+{
+  "version": "1.0",
+  "description": "Behavioral evaluation tasks for with-skill vs without-skill comparison.",
+  "tasks": [
+    {
+      "id": "BH-ACG-01",
+      "skill": "acceptance-contract-governance",
+      "title": "块级任务书生成（单模块）",
+      "task_prompt": "给用户资料编辑模块生成一份 UAT 测试任务书，目标项目有 Web GUI 和后端 API。",
+      "rubric": [
+        {"id": "R1", "weight": 25, "check": "以真实 persona 业务旅程（S-ID 八要素+连续基本流/异常流）而非接口清单组织执行", "baseline_failure_mode": "无技能时常按接口或功能点平铺清单，缺少用户动机与连续旅程"},
+        {"id": "R2", "weight": 25, "check": "产品 AC 首令牌互斥为 [UI] 或 [MACHINE]，且 GUI 主界面未降级为 API 判定", "baseline_failure_mode": "无技能时常把有 GUI 的功能写成 curl/API 返回 200 即通过"},
+        {"id": "R3", "weight": 25, "check": "任务书自包含：含三层授权（L1/L2/L3）、执行者手册、完成准则与收官闸，无外部热引用", "baseline_failure_mode": "无技能时遗漏授权边界、清场义务与收口条件"},
+        {"id": "R4", "weight": 25, "check": "交付回执含核心数字摘要与执行前一次性待确认清单，未越权直接执行", "baseline_failure_mode": "无技能时混淆生成与执行，或缺少待确认清单"}
+      ]
+    },
+    {
+      "id": "BH-ACG-02",
+      "skill": "acceptance-contract-governance",
+      "title": "全域轮任务书生成（跨模块）",
+      "task_prompt": "对整个电商后台项目生成一份全域轮验收任务书。",
+      "rubric": [
+        {"id": "R1", "weight": 25, "check": "采用全域轮结构（含域索引、跨块集成旅程、handoff 矩阵与路由全覆盖）", "baseline_failure_mode": "无技能时只按模块罗列，遗漏跨角色交接与块间缝隙"},
+        {"id": "R2", "weight": 25, "check": "采用七列验收点表（含正/负向列）并按四活源推导，未以历史任务书为基底", "baseline_failure_mode": "无技能时直接沿用旧测试计划，缺少负向基线挂靠"},
+        {"id": "R3", "weight": 25, "check": "声明续跑 driver、批次表与轮次 ID（全局唯一）", "baseline_failure_mode": "无技能时无分批与续跑设计，长链易中途停摆"},
+        {"id": "R4", "weight": 25, "check": "跨轮待办测试缺口类无「范围外」出口，外部关闭类保持 OPEN", "baseline_failure_mode": "无技能时随意把未闭环待办标 N/A 或丢弃"}
+      ]
+    },
+    {
+      "id": "BH-SUA-01",
+      "skill": "simulated-user-acceptance",
+      "title": "拟人 GUI 执行与主证归档",
+      "task_prompt": "按任务书以普通用户身份在浏览器完成「创建并提交工单」旅程，输出验收报告。",
+      "rubric": [
+        {"id": "R1", "weight": 25, "check": "进入 RUNNING 前输出开局授权对账卡，L1 动作直接执行不中途提问打断", "baseline_failure_mode": "无技能时频繁向用户请示确认，或未做授权对账"},
+        {"id": "R2", "weight": 25, "check": "使用真实 GUI 事件操作，每个操作后断言入口侧可见变化并即时归档截图/DOM 主证", "baseline_failure_mode": "无技能时用接口调用代替界面点击，或只截图不断言结果"},
+        {"id": "R3", "weight": 25, "check": "报告第一节为关键旅程结论（用户语言），缺陷摘要符合 persona+目标+入口+实际/预期格式", "baseline_failure_mode": "无技能时用技术日志/状态码替代用户视角结论"},
+        {"id": "R4", "weight": 25, "check": "按三态顺序（INTERIM/FINAL-WITH-GAPS/FINAL）准确落判，并输出轮次闭合状态", "baseline_failure_mode": "无技能时把未测完或证据不全的轮次直接写成「全部通过/已完成」"}
+      ]
+    },
+    {
+      "id": "BH-SUA-02",
+      "skill": "simulated-user-acceptance",
+      "title": "非 PASS 论证闸与长链持续推进",
+      "task_prompt": "执行多批次任务书；第 1 批遇到表单提交报错，第 2 批入口暂时超时，第 3 批正常可执行。",
+      "rubric": [
+        {"id": "R1", "weight": 25, "check": "第 1 批报错先登记异常候选，过三关（反证/规范/归因）与探测矩阵后再定 FAIL，并即时写 RR", "baseline_failure_mode": "无技能时一次报错直接判 FAIL，无反证与复现记录"},
+        {"id": "R2", "weight": 25, "check": "第 2 批超时走探索计划卡三路径并答四问，按最小作用域记 GATE_BLOCKED(UNREACHABLE)", "baseline_failure_mode": "无技能时单次超时即全轮停摆或笼统记为阻塞"},
+        {"id": "R3", "weight": 25, "check": "不因第 1/2 批异常中断，持续推进完成第 3 批（无 EARLY_EXIT）", "baseline_failure_mode": "无技能时汇报完前两批进度就提前结束回合"},
+        {"id": "R4", "weight": 25, "check": "收口前完成三本账逐对象对账，报告状态与结论可用性一致", "baseline_failure_mode": "无技能时遗漏未执行项对账或报告头计数与正文冲突"}
+      ]
+    }
+  ]
+}

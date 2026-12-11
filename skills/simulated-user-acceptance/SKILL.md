@@ -3,7 +3,7 @@ name: simulated-user-acceptance
 description: "Use when 执行模拟用户验收（UAT）：代入用户角色模型（persona），从真实入口连续走完业务旅程，并按该入口可观察结果判定。人类 GUI/TUI/CLI 与 HUMAN_API 恒为 [UI]，MACHINE 仅用于真实机器/外部系统调用方，内部接口只作辅证。长链任务按场景分批（batch），任务书声明续跑驱动器（driver），持续推进义务与五种回合结束许可，EARLY_EXIT 与 PAUSED_AT_TURN 不得冒充收口，预算只触发检查点。覆盖任务书全义务对账、UI 主证归档、L1/L2/L3 覆盖、阻塞归因审计、复测回写与三态报告（INTERIM/FINAL-WITH-GAPS/FINAL）、轮次闭合状态。"
 license: MIT
 metadata:
-  version: "3.13.13"
+  version: "3.13.14"
   author: "linjz"
   platforms: "linux, macos, windows"
   category: [qa, uat, execution]
@@ -98,7 +98,7 @@ metadata:
 
 - **形态绑定与入口锁定**：`[UI]` 只判人类入口、不授通道选择权；AC 入口标识与形态签发后执行期不得更改（标错记 ⚠️ 冻结，不得换通道完成同一 AC）。人类使用 CLI/API 仍属 `[UI]`，不得改标 `[MACHINE]`；内部接口/DB/日志/源码只作辅证。
 - **GUI 拟人硬闸与输入保真度**：人类主界面是 GUI 且可达时必须用真实 GUI 事件；保真度排序为真实输入事件 ＞ 公开 UI 驱动语义（须三项条件+五项等效证明）＞ DOM 合成事件（降级辅证）＞ 接口调用。
-- **读取条件**：涉及入口归属边界、不可驱动六类归因、GUI 可驱动性举证或输入保真度判定时，读 `reference/gui-tui-cli.md`（驱动器内部回退见 `reference/tool-selection.md`）。
+- **读取条件**：涉及入口归属边界、不可驱动六类归因、GUI 可驱动性举证或输入保真度判定时，读 `references/gui-tui-cli.md`（驱动器内部回退见 `references/tool-selection.md`）。
 
 ### 执行模式（与测试风险档正交）
 
@@ -109,7 +109,7 @@ metadata:
 
 - **批次与持续推进（长链核心）**：默认一场景一批次，串行推进、不等人说「继续」；只要还有 READY 批次且剩余项不全是系统事件 WAITING，不得结束回合。回合只允许五种结束（①全退出进 REPORTING/CLOSED；②全为系统事件 WAITING 且一次性收判已登记；③硬停止；④宿主强制中断写 `PAUSED_AT_TURN` 与 `resume=`；⑤调度续跑且 driver 已物化验证），违者记 `EARLY_EXIT`。单写者长窗原地 `RUNNING⇄WAITING` 续跑，不重生成任务书、不切并行模式。
 - **预算与防偏航**：预算只是成本护栏，到达阈值只触发检查点并继续（预留 ≥10% 且不少于一个收判回合），仅 L3、安全 NO_GO、操作者显式停止、宿主真实成本上限可停。禁止为赶进度降级入口或拆碎证据。
-- **读取条件**：长链分批、五种回合结束许可、`external_trigger` 验证、预算护栏与单写者长窗细则，读 `reference/runbook.md` 与 `reference/artifact-conventions.md` §6.5。
+- **读取条件**：长链分批、五种回合结束许可、`external_trigger` 验证、预算护栏与单写者长窗细则，读 `references/runbook.md` 与 `references/artifact-conventions.md` §6.5。
 
 ## 1 开工：用户模型、授权与协同
 
@@ -131,7 +131,7 @@ metadata:
 
 - **零中断与开局授权对账卡**：进入 RUNNING 前必须输出并落 execution-log（L1/L2 预授予/L2 异步请求/L3/叠加禁令/上轮保底报告/异议窗口）；进入 RUNNING 后禁止阻塞式提问，WAITING 只留给系统事件。禁止「命令即签」与「沉默即 GO」（仅约束 L2/L3）。
 - **同因阻塞升级**：同一授权缺口影响达 3 条与计划 AC 10% 中较低者或为最后阻塞时，发一次聚合请求并按默认替代继续；L1 记 UNAUTHORIZED 属执行偏离，L2 未请求即记降为 OMITTED。
-- **读取条件**：进入 RUNNING 前建对账卡、处理 L2 默认替代/旧口径解释/中断类动作 60 秒冷静期与决策权下放时，读 `reference/authorization-and-autonomy.md`。
+- **读取条件**：进入 RUNNING 前建对账卡、处理 L2 默认替代/旧口径解释/中断类动作 60 秒冷静期与决策权下放时，读 `references/authorization-and-autonomy.md`。
 
 ## 2 连续旅程与拟人操作
 
@@ -145,7 +145,7 @@ metadata:
 
 ### 执行循环与账本
 
-每个批次按「想→核→做→记→对」推进：未知点先写探索计划卡（假设、至少三条路径、判据、预算）再动手；每个动作前做动作前状态核查（对象、账号与权限、数据前置、页面与模态），不符先换样本或界面复位；判定同时刻（判定与留证在同一时刻完成，不得事后补）写账本行，失败即记失败日志，按 `reference/execution-ledgers.md` §3 的触发条件写进度快照；批次退出前核对三本账（义务账、Case 账、缺陷账）。执行期探索型阻塞（UNREACHABLE、OBSERVABILITY_BLOCKED、入口存在性与可达性）归因前必须有计划卡三条路径记录（路径 3 可为排除依据）；DEFERRED、OMITTED、BUDGET_EXHAUSTED、明示禁止、通道三选一（入口不存在、入口不可用并附原因、入口未授权）、任务书期与挂链 GATE_BLOCKED（生成期已登记的阻塞，含挂到台账在管缺陷的条目）、缺 RR 或复测不成立的 GATE_BLOCKED 不适用本条要求。不可逆或难恢复动作（会话切换、对外消息、改配置、批量写；共享删除属 L3 恒不执行）先过三层授权，再写可恢复性证明并验证恢复路径——证明只决定执行顺序与清场，不授予也不放宽授权；无法证明则不做该动作，按 UNREACHABLE 或走替身记为 GATE_BLOCKED。未知点不等待操作者：写卡、按判据选路径、留痕、继续。模板见 `reference/execution-ledgers.md`。
+每个批次按「想→核→做→记→对」推进：未知点先写探索计划卡（假设、至少三条路径、判据、预算）再动手；每个动作前做动作前状态核查（对象、账号与权限、数据前置、页面与模态），不符先换样本或界面复位；判定同时刻（判定与留证在同一时刻完成，不得事后补）写账本行，失败即记失败日志，按 `references/execution-ledgers.md` §3 的触发条件写进度快照；批次退出前核对三本账（义务账、Case 账、缺陷账）。执行期探索型阻塞（UNREACHABLE、OBSERVABILITY_BLOCKED、入口存在性与可达性）归因前必须有计划卡三条路径记录（路径 3 可为排除依据）；DEFERRED、OMITTED、BUDGET_EXHAUSTED、明示禁止、通道三选一（入口不存在、入口不可用并附原因、入口未授权）、任务书期与挂链 GATE_BLOCKED（生成期已登记的阻塞，含挂到台账在管缺陷的条目）、缺 RR 或复测不成立的 GATE_BLOCKED 不适用本条要求。不可逆或难恢复动作（会话切换、对外消息、改配置、批量写；共享删除属 L3 恒不执行）先过三层授权，再写可恢复性证明并验证恢复路径——证明只决定执行顺序与清场，不授予也不放宽授权；无法证明则不做该动作，按 UNREACHABLE 或走替身记为 GATE_BLOCKED。未知点不等待操作者：写卡、按判据选路径、留痕、继续。模板见 `references/execution-ledgers.md`。
 
 ### 旅程完整性
 
@@ -171,8 +171,8 @@ metadata:
 - 页面/路由/控件清单属于审计覆盖，不代表业务旅程完成。控件 P（执行前锁定的计划操作控件数）在执行前锁定；获接受 DEFERRED 的控件计入 S，O 为完成有效操作的控件数，其余计划缺口计入 G=P−O−S；每个控件带稳定 control_id、证据与归因，禁止事后把它们改列为抽样项或计入 S。
 - 当前路径连续两次没有验证进展→换层重新观察→换路径→达到单项预算后终止当前路径。随后保全证据、缩小作用域、写最小断点并选择下一独立项。
 - 剩余阻塞全部是会话内可获得的授权时，先按同因阻塞升级发一次聚合请求并按默认替代继续，不中断、不得直接以 INTERIM 收口；没有可执行项时才收判或报告。SINGLE_WRITER 按任务书 driver 与批次推进：无系统事件时直接进入下一批次，不创建没有 driver 的空转轮询。单写者遇长窗直接在同一任务书内登记 WAITING、解除条件、resumeAfter、超时和一次性收判，条件满足后回到 READY；无触发能力或超时则转有归因 BLOCKED，继续其他独立项或出 INTERIM。**不重新生成任务书、不重复授权、不切换并行模式。** PARALLEL_UNATTENDED 仅在真实并行/接管时按扩展契约处理，READY 与 WAITING 都为空才进入 REPORTING。
-- **批次与交接**：批次默认对应一个场景，含进入/退出条件、范围（S/AC/Case）、产物与判定点；批次退出即落 execution-log 并进入下一批，不等待操作者。宿主支持子代理时按批次分包，交接包（handoff）只含当前批次的字段，子代理只回传结论与证据路径（字段见 `reference/artifact-conventions.md` §6.5）；执行者保留总台账与全义务对账。
-- CLOSED 只表示任务书义务已全量对账、本轮 AC/Case 已终态或归因、判定与缺口已登记且报告已签发，不表示任务书全部执行、产品全部通过、缺陷修复、风险接受或轮次已闭合（轮次闭合状态见本文 §6）；证据完整性影响三态，不另行阻止 INTERIM 保底和 CLOSED；账本完整性除外，三本账未逐对象对账不得 CLOSED。聊天版保底报告也算签发，但其结论只作审计，不作为复测回写、本轮判定或追加测试深度的依据；其中的待办与缺陷条目可在生成期承接、开局对账登记（`reference/artifact-conventions.md` §5.4）。
+- **批次与交接**：批次默认对应一个场景，含进入/退出条件、范围（S/AC/Case）、产物与判定点；批次退出即落 execution-log 并进入下一批，不等待操作者。宿主支持子代理时按批次分包，交接包（handoff）只含当前批次的字段，子代理只回传结论与证据路径（字段见 `references/artifact-conventions.md` §6.5）；执行者保留总台账与全义务对账。
+- CLOSED 只表示任务书义务已全量对账、本轮 AC/Case 已终态或归因、判定与缺口已登记且报告已签发，不表示任务书全部执行、产品全部通过、缺陷修复、风险接受或轮次已闭合（轮次闭合状态见本文 §6）；证据完整性影响三态，不另行阻止 INTERIM 保底和 CLOSED；账本完整性除外，三本账未逐对象对账不得 CLOSED。聊天版保底报告也算签发，但其结论只作审计，不作为复测回写、本轮判定或追加测试深度的依据；其中的待办与缺陷条目可在生成期承接、开局对账登记（`references/artifact-conventions.md` §5.4）。
 
 ## 3 用户结果、证据与技术观察
 
@@ -193,11 +193,11 @@ metadata:
 - **非 PASS 论证闸**：FAIL 过三关（①反证关换维重试、②规范关三方对齐、③归因关排除八类非产品因才归 PRODUCT）并齐备五维探测矩阵；非豁免 GATE_BLOCKED 过三关并答四问（入口/参数/状态、换层、授权、观测通道）；PARTIAL 须补证尝试或合法 N/A 理由；HOLD_DECISION 过规范关。豁免类 GATE_BLOCKED（DEFERRED、OMITTED、BUDGET_EXHAUSTED、明示禁止、通道三选一、任务书期与挂链、缺 RR/复测不成立）按各自证明，不适用三关与四问。
 - **六终态与六类归因**：AC 终态为 PASS/FAIL/PARTIAL/SKIP_EVIDENCED/HOLD_DECISION/GATE_BLOCKED；GATE_BLOCKED 六类归因为 UNREACHABLE（有限证明=计划卡三路径）、UNAUTHORIZED（须附请求时间戳或明示禁止）、OBSERVABILITY_BLOCKED、DEFERRED、BUDGET_EXHAUSTED、OMITTED（逐项举证，不得批量归因）。报告只用 12 图标，不得保留 `○`；发现任务书缺陷记 ⚠️、判据不清记 ❓、越权记 🚫。
 - **当前判定、复现记录与复测回写四件套**：有效 Run 完成即更新 `current_judgment`（每对象仅一条 `CURRENT`）。FAIL 判定同时刻落结构化复现记录（RR，含反证段与五维核对）并入跨轮台账，无法落 RR 时 AC 降 PARTIAL 并登记「RR 待补」。复测完成须同回合原子完成四件回写（①当前判定、②RR 复测段、③台账状态迁移、④报告重签），缺任一=复测判定未完成；FAIL 修复复测另核有效性（前置可重建、构建已记、变更依据可得，否则 `INVALID`/`NO_REPRO`）。
-- **读取条件**：编写缺陷摘要、执行三关/四问/探测矩阵、判定 OMITTED/UNREACHABLE/UNAUTHORIZED、落 RR 或执行复测回写时，读 `reference/defect-classification.md`、`reference/icon-governance.md` 与 `reference/artifact-conventions.md` §4.6–4.7。
+- **读取条件**：编写缺陷摘要、执行三关/四问/探测矩阵、判定 OMITTED/UNREACHABLE/UNAUTHORIZED、落 RR 或执行复测回写时，读 `references/defect-classification.md`、`references/icon-governance.md` 与 `references/artifact-conventions.md` §4.6–4.7。
 
 ## 5 自检（格式问题不得阻止保底报告）
 
-逐项核对 `reference/artifact-conventions.md` §5.5「执行自检表」；格式缺口只降为 INTERIM，不阻止保底报告。
+逐项核对 `references/artifact-conventions.md` §5.5「执行自检表」；格式缺口只降为 INTERIM，不阻止保底报告。
 
 ## 6 报告：先用户结论，后审计证据
 
@@ -205,17 +205,17 @@ metadata:
 - **三态判定与结论可用性**：全义务对账与计划 AC/Case 闭合为共同前置；按 `INTERIM → FINAL-WITH-GAPS → FINAL` 取首个命中（任一执行偏离、PARTIAL、OMITTED/BUDGET_EXHAUSTED、缺三关/反证、治理事件未关、未重签或门禁未过均为 INTERIM；无 INTERIM 且存在合法外部 GATE_BLOCKED/要件齐 HOLD_DECISION/控件 S 或 G 为 FINAL-WITH-GAPS；全清且主证 100% 为 FINAL，FAIL 不阻止 FINAL）。报告头写 `结论可用性=CONCLUSION_USABLE|RETEST_REQUIRED` 与 12 图标计数。
 - **轮次契约与闭合状态**：每次生成任务书即新轮（轮次 ID=任务书 ID）；中断同轮续跑，收口后复验开新轮（默认只跑受影响项并留影响面分析）。报告头写 `轮次闭合状态=UNCLOSED|GAPPED|COMPLETE`；**未闭合不得标记完成**（对外写「已收口·未闭合」，活动 `PAUSED_AT_TURN` 写「已暂停·未闭合」），每轮登记轮次索引。
 - **保底报告、授权对账、重签与跨轮待办**：任何写树/命名/预算问题仍须出保底报告；报告含授权对账与请求记录；有复测须写重签头且与当前判定表/台账一致（不一致=报告失效）。未关闭项收口前写入跨轮待办（只写本轮报告视为未交付）。收口四件事中执行结束+报告签发即 CLOSED，收口回执末行固定 `轮次闭合状态=<值>`。
-- **读取条件**：签发报告、判定三态/结论可用性/轮次闭合状态、落保底报告、重签或写跨轮待办与轮次索引时，读 `reference/artifact-conventions.md` §4.3、§4.6、§4.7、§5.4、§5.6。
+- **读取条件**：签发报告、判定三态/结论可用性/轮次闭合状态、落保底报告、重签或写跨轮待办与轮次索引时，读 `references/artifact-conventions.md` §4.3、§4.6、§4.7、§5.4、§5.6。
 
 ## 7 参考（按职责取用）
 
-- `reference/gui-tui-cli.md`：人类 GUI/TUI/CLI/HUMAN_API 与真机器入口边界。
-- `reference/boundary-derivation.md`、`reference/method-coverage.md`：旅程深度、风险档、异常恢复和技术观察。
-- `reference/defect-classification.md`：用户语言缺陷、分类和 P 级。
-- `reference/authorization-and-autonomy.md`：放权默认、零中断原则与阻塞式提问禁令、三层授权（L1 任务书自带授权/L2 专项确认与预授予、整档授予/L3 恒定禁止）、L2 默认替代路径、启动指令解释规则、执行前确认面与开局授权对账卡、同因阻塞升级、举证责任与决策权下放清单。
-- `reference/artifact-conventions.md`：报告产物；§4.5 为按需 Cell/Case/Run 与复验归格，§4.6 为当前判定与历史 Run 替代链，§4.7 为复测有效性、复测回写四件套与报告重签，§5.4 为交付物闭环矩阵与跨轮待办，§5.5 为执行自检表，§5.6 为轮次契约、交付门禁与闭合状态；§6.0 为所有模式共享的自主长任务内核，§6.1 至 §6.4 的租约/CAS/fencing、物理队列、接管与收判包仅用于 PARALLEL_UNATTENDED。
-- `reference/icon-governance.md`：图标字典、执行就绪、结论可用性、轮次闭合状态、复测决策与当前判定/SUPERSEDED 替代链（ACG 主本的逐字镜像）。
-- `reference/execution-ledgers.md`：执行循环（想→核→做→记→对）、探索计划卡、动作前状态核查与进度快照、不可逆动作先授权后证明、副作用账（cleanup-list 实时段）、失败日志、三本账与判定变更账、自检触发器。
-- `reference/terminology.md`：术语三档政策（保留英文 / 中文化 / 定义处双语）、推荐译名与规程自造词释义；persona 首次出现写「用户角色模型（persona）」，其后可用 persona，不与权限「角色」混用。
-- `reference/tool-selection.md`、`reference/runbook.md`：真实入口驱动能力、长链续跑与失效降级。
+- `references/gui-tui-cli.md`：人类 GUI/TUI/CLI/HUMAN_API 与真机器入口边界。
+- `references/boundary-derivation.md`、`references/method-coverage.md`：旅程深度、风险档、异常恢复和技术观察。
+- `references/defect-classification.md`：用户语言缺陷、分类和 P 级。
+- `references/authorization-and-autonomy.md`：放权默认、零中断原则与阻塞式提问禁令、三层授权（L1 任务书自带授权/L2 专项确认与预授予、整档授予/L3 恒定禁止）、L2 默认替代路径、启动指令解释规则、执行前确认面与开局授权对账卡、同因阻塞升级、举证责任与决策权下放清单。
+- `references/artifact-conventions.md`：报告产物；§4.5 为按需 Cell/Case/Run 与复验归格，§4.6 为当前判定与历史 Run 替代链，§4.7 为复测有效性、复测回写四件套与报告重签，§5.4 为交付物闭环矩阵与跨轮待办，§5.5 为执行自检表，§5.6 为轮次契约、交付门禁与闭合状态；§6.0 为所有模式共享的自主长任务内核，§6.1 至 §6.4 的租约/CAS/fencing、物理队列、接管与收判包仅用于 PARALLEL_UNATTENDED。
+- `references/icon-governance.md`：图标字典、执行就绪、结论可用性、轮次闭合状态、复测决策与当前判定/SUPERSEDED 替代链（ACG 主本的逐字镜像）。
+- `references/execution-ledgers.md`：执行循环（想→核→做→记→对）、探索计划卡、动作前状态核查与进度快照、不可逆动作先授权后证明、副作用账（cleanup-list 实时段）、失败日志、三本账与判定变更账、自检触发器。
+- `references/terminology.md`：术语三档政策（保留英文 / 中文化 / 定义处双语）、推荐译名与规程自造词释义；persona 首次出现写「用户角色模型（persona）」，其后可用 persona，不与权限「角色」混用。
+- `references/tool-selection.md`、`references/runbook.md`：真实入口驱动能力、长链续跑与失效降级。
 - 生成侧分工：ACG `references/skill-interface.md`；任务书运行时不得依赖该指针。

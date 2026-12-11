@@ -44,7 +44,7 @@ GUI/TUI/CLI/HUMAN_API 的人类旅程都必须有：动机→起点→连续操�
 - 人类管理员、人类运维、人类开发者使用 CLI/API 时仍属 `[UI]`（人类入口），不得借 MACHINE 绕过拟人旅程。
 - **API 不是 UI 形态**：GUI/TUI/CLI 是人机界面，API 是编程契约。归属看**调用方身份**而非传输协议——人类技术用户用 API，形态记为 `HUMAN_API`、身份 `[UI]`；产品明确交付的机器调用方才记为 `MACHINE_API`、身份 `[MACHINE]`。不得因为用了 API 就把人类操作改标 MACHINE，也不得把 API 调用称作界面操作。
 - **形态绑定**：`[UI]` 只判定「这是人类入口」，**不授予通道选择权**。persona 的日常入口形态（GUI / TUI / CLI / 人类 API）由任务书锁定，属于该 AC 判据的一部分；GUI 形态的 persona 不得改用 CLI/API 完成同一 AC，CLI/API 形态的 persona 同样不得改用 GUI。终端读屏或调用方可见结果不能代替 GUI 形态的页面主证。
-- **入口锁定**：AC 的入口标识与入口形态一经签发，执行期不得更改；改入口等同改判据，须由生成侧开新轮。入口标错只登记 ⚠️（REVISION_REQUIRED）治理事件并冻结该 AC，不得在执行期改标后继续。入口不可驱动时按 GATE_BLOCKED 六类归因判定：外部不可达 UNREACHABLE（须附有限证明，不能只凭一次失败）、未授权 UNAUTHORIZED、观测失效 OBSERVABILITY_BLOCKED、获接受延期 DEFERRED、真实成本上限 BUDGET_EXHAUSTED、本可执行却未做 OMITTED（执行偏离，不得包装成 UNREACHABLE）。**不得换通道完成同一 AC**（这里的通道指产品入口形态；驱动器内部的通道回退见 `reference/tool-selection.md`，不在此列）。造数可用接口，但造数返回码不得作为该 AC 的通过依据，须登记前缀与清场债务。
+- **入口锁定**：AC 的入口标识与入口形态一经签发，执行期不得更改；改入口等同改判据，须由生成侧开新轮。入口标错只登记 ⚠️（REVISION_REQUIRED）治理事件并冻结该 AC，不得在执行期改标后继续。入口不可驱动时按 GATE_BLOCKED 六类归因判定：外部不可达 UNREACHABLE（须附有限证明，不能只凭一次失败）、未授权 UNAUTHORIZED、观测失效 OBSERVABILITY_BLOCKED、获接受延期 DEFERRED、真实成本上限 BUDGET_EXHAUSTED、本可执行却未做 OMITTED（执行偏离，不得包装成 UNREACHABLE）。**不得换通道完成同一 AC**（这里的通道指产品入口形态；驱动器内部的通道回退见 `references/tool-selection.md`，不在此列）。造数可用接口，但造数返回码不得作为该 AC 的通过依据，须登记前缀与清场债务。
 - 机器身份必须有真实产品契约，不能只因「没有页面」就成立。纯只读 MACHINE 不得为了取证而额外制造副作用。
 - 内部接口、DB、日志、源码永远不是 persona 产品入口，只能作预声明辅证或技术诊断。
 

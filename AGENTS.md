@@ -2,7 +2,7 @@
 
 ## 结构与镜像
 
-- `skills/` 是两个技能的正本；`catalog/` 是逐字镜像（目录名随技能：ACG 用 `references/`，SUA 用 `reference/`）。修订两侧同步，内容逐字一致。
+- `skills/` 是两个技能的正本；`catalog/` 是逐字镜像（两技能均统一使用 `references/`，模板归 `assets/`）。修订两侧同步，内容逐字一致。
 - 本机技能安装目录是部署副本：修订后必须回灌，三处（skills、catalog、部署）同版本同内容，禁止同号不同内容。
 
 ## 版本锁步

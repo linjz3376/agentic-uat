@@ -48,32 +48,32 @@
         "references/terminology.md",
         "references/test-depth-dimensions.md",
         "SKILL.md",
-        "templates/parallel-unattended-appendix.md",
-        "templates/project-instruction.md",
-        "templates/project-skeleton.md",
-        "templates/task-instruction.md"
+        "assets/parallel-unattended-appendix.md",
+        "assets/project-instruction.md",
+        "assets/project-skeleton.md",
+        "assets/task-instruction.md"
       ],
       "name": "acceptance-contract-governance",
-      "version": "1.13.13"
+      "version": "1.13.14"
     },
     {
       "files": [
-        "reference/artifact-conventions.md",
-        "reference/authorization-and-autonomy.md",
-        "reference/boundary-derivation.md",
-        "reference/changelog.md",
-        "reference/defect-classification.md",
-        "reference/execution-ledgers.md",
-        "reference/gui-tui-cli.md",
-        "reference/icon-governance.md",
-        "reference/method-coverage.md",
-        "reference/runbook.md",
-        "reference/terminology.md",
-        "reference/tool-selection.md",
+        "references/artifact-conventions.md",
+        "references/authorization-and-autonomy.md",
+        "references/boundary-derivation.md",
+        "references/changelog.md",
+        "references/defect-classification.md",
+        "references/execution-ledgers.md",
+        "references/gui-tui-cli.md",
+        "references/icon-governance.md",
+        "references/method-coverage.md",
+        "references/runbook.md",
+        "references/terminology.md",
+        "references/tool-selection.md",
         "SKILL.md"
       ],
       "name": "simulated-user-acceptance",
-      "version": "3.13.13"
+      "version": "3.13.14"
     }
   ]
 }

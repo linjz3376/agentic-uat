@@ -25,7 +25,7 @@
 | 缺陷分类与 GATE_BLOCKED 六类归因 | SUA | 项目台账持状态（复现记录随缺陷条目入台账，跨轮复验只读台账内 RR）；复测有效性三项前置由 SUA 定义，ACG 复验锚 AC 只引用 RR-ID；报告签发不等待缺陷修复 |
 | 交付物闭环与跨轮待办 | SUA `artifact-conventions.md` §5.4 | 执行侧收口时把未关闭项写入跨轮台账「跨轮待办」节或固定路径 `backlog.md`（报告根上一级，全项目唯一、只追加），每条带稳定 ID 与关闭事件；ACG 生成期逐条落映射表：测试缺口类四种承接方式（新 AC/⛔（GATE_BLOCKED）挂链/显式 N/A+理由/范围外·保持 OPEN），外部关闭类两种（携带·保持 OPEN/新 AC）；新轮执行侧在开局对账或收口时按关闭事件回写 |
 | 执行契约与写者接管 schema | SUA `artifact-conventions.md` | ACG 内联字段骨架，运行时值由执行者填 |
-| 图标字典、执行就绪、结论可用性与当前判定链 | ACG `icon-governance.md` 主本 | SUA `reference/icon-governance.md` 为逐字镜像；任务书 8 图标/报告 12 图标；六值执行就绪由生成侧签发，当前判定与 SUPERSEDED 替代链由执行侧落地，报告只读 CURRENT |
+| 图标字典、执行就绪、结论可用性与当前判定链 | ACG `icon-governance.md` 主本 | SUA `references/icon-governance.md` 为逐字镜像；任务书 8 图标/报告 12 图标；六值执行就绪由生成侧签发，当前判定与 SUPERSEDED 替代链由执行侧落地，报告只读 CURRENT |
 | 经验回灌 | ACG 下轮吸收合法事实 | 未获项目文档写授权时只留建议，不阻塞 CLOSED |
 
 ## 3 静态快照协议

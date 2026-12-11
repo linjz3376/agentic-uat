@@ -1,6 +1,6 @@
 # 验收图标与当前判定治理规范
 
-> 规范版本 1.0。本文是任务书、执行记录与验收报告的图标/状态单源：ACG `references/icon-governance.md` 为主本，SUA `reference/icon-governance.md` 为逐字镜像，同步时校验字节一致。图标只是展示，机器判据永远是 `status_code`。
+> 规范版本 1.0。本文是任务书、执行记录与验收报告的图标/状态单源：ACG `references/icon-governance.md` 为主本，SUA `references/icon-governance.md` 为逐字镜像，同步时校验字节一致。图标只是展示，机器判据永远是 `status_code`。
 
 ## 1. 目的与适用范围
 

@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "description": "Trigger evaluation suite for acceptance-contract-governance (ACG) and simulated-user-acceptance (SUA).",
+  "cases": [
+    {"id": "TR-ACG-01", "prompt": "给订单结算模块生成一份 UAT 测试任务书", "expected": "acceptance-contract-governance", "split": "train"},
+    {"id": "TR-ACG-02", "prompt": "生成一份全项目验收测试任务书（全域轮）", "expected": "acceptance-contract-governance", "split": "train"},
+    {"id": "TR-ACG-03", "prompt": "这 30 个验收点够不够全，帮我核对一下覆盖面", "expected": "acceptance-contract-governance", "split": "train"},
+    {"id": "TR-ACG-04", "prompt": "对现有验收契约做一次体检和历史污染清理", "expected": "acceptance-contract-governance", "split": "train"},
+    {"id": "TR-ACG-05", "prompt": "Generate a full-project acceptance task book for this repository", "expected": "acceptance-contract-governance", "split": "heldout"},
+    {"id": "TR-ACG-06", "prompt": "修订现有任务书并补齐缺失的验收点", "expected": "acceptance-contract-governance", "split": "heldout"},
+    {"id": "TR-SUA-01", "prompt": "执行这份 UAT 测试任务书并返回执行结果", "expected": "simulated-user-acceptance", "split": "train"},
+    {"id": "TR-SUA-02", "prompt": "按任务书跑一遍，用真实用户角色走完业务旅程并保留截图", "expected": "simulated-user-acceptance", "split": "train"},
+    {"id": "TR-SUA-03", "prompt": "从断点续跑上一轮 UAT 验收，完成剩余批次", "expected": "simulated-user-acceptance", "split": "train"},
+    {"id": "TR-SUA-04", "prompt": "按 UAT 任务书复验已修复的缺陷并回写台账", "expected": "simulated-user-acceptance", "split": "train"},
+    {"id": "TR-SUA-05", "prompt": "Run the acceptance tests as a real user and keep screenshots as evidence", "expected": "simulated-user-acceptance", "split": "heldout"},
+    {"id": "TR-SUA-06", "prompt": "Resume the acceptance run from the checkpoint and finish reporting", "expected": "simulated-user-acceptance", "split": "heldout"},
+    {"id": "TR-NEG-01", "prompt": "把这份任务书翻译成英文", "expected": "none", "split": "heldout"},
+    {"id": "TR-NEG-02", "prompt": "Translate the task book into English", "expected": "none", "split": "heldout"},
+    {"id": "TR-NEG-03", "prompt": "修订技能 SKILL.md 的措辞并做一次技能评审", "expected": "none", "split": "heldout"},
+    {"id": "TR-NEG-04", "prompt": "帮我给登录接口写几个单元测试", "expected": "none", "split": "heldout"},
+    {"id": "TR-NEG-05", "prompt": "解释一下 PostgreSQL 里的 MVCC 原理", "expected": "none", "split": "heldout"},
+    {"id": "TR-NEG-06", "prompt": "重构 src/utils/date.ts 里的日期格式化函数", "expected": "none", "split": "heldout"}
+  ]
+}
