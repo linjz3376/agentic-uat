@@ -89,7 +89,7 @@
 - **判定只在账本行写入时生效**；无账本行的判定=未判定，不是 PARTIAL，不得进入报告计数。分组摘要不算对账。
 - **账本载体**：计划卡、进度快照、失败日志、义务账、判定变更账写入 execution-log；缺陷账写入 defects.md；Case 账写入 coverage-table；AC/Case 当前判定写入当前判定表（位置见 artifact-conventions.md §4.6）。任务书本体不改。
 - **义务账**：每个义务 ID（OB-ID）一行——原文锚/计划动作/实际动作/实际结果（产品入口或审计/交付）/证据/状态或偏差。
-- **Case 账**：Case 状态表每个计划 Case 一行（GATE_BLOCKED 为归因行，可不带执行 Run）；启用 coverage profile 时另有 Run 主表与 Run-Case 明细，Run 行可多于计划数。未启用 profile 时写「不适用+理由」。
+- **Case 账**：Case 状态表每个计划 Case 一行（GATE_BLOCKED 为归因行，可不带执行 Run）；启用 coverage profile 时另有 Run 主表与 Run-Case 明细，Run 行可多于计划数。未启用 coverage profile 时写「不适用+理由」。
 - **缺陷账**：每条判过 FAIL 的 AC/Case（含已被复测替代者）一份结构化复现记录（RR）；判定同时刻写不了 RR 的 FAIL 降为 PARTIAL——只降 AC 判定，观察到的入口侧失败仍以用户摘要登记为「RR 待补」的异常候选并挂补测任务单，补 RR 后经判定变更账恢复 FAIL。
 - **闭合闸**：三本账逐对象对账——行数等于计划对象数，或 N=0、不适用时有一行「N=0/不适用+理由」。缺失或未逐对象对账，不得 CLOSED。记账完整性与执行完整性分开：OMITTED、GATE_BLOCKED 也必须有行。
 - 本闸不改变硬停止与保底路径：全局 NO_GO、真实成本上限、报告落盘失败时仍按既有规则收口，最小快照的紧凑行或聊天版内联行即满足本闸。

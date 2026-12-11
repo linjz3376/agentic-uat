@@ -306,7 +306,7 @@ AI/LLM 类优先使用 golden set；未建时标人工判定并给核对要点�
 11d. 判非 PASS 前按终态论证（FAIL 三关加矩阵、非豁免 GATE_BLOCKED 三关加四问、PARTIAL 补证、HOLD_DECISION 规范关）；换维后不复现不等于通过，转为 PASS 须有非产品归因与证据，无法归因者按疑似间歇重复后判定为 FAIL 或 PARTIAL 并标疑似间歇，其 AC 不得判定为 PASS；默认归因不是产品。
 12. OMITTED 逐项记录原操作、未做原因、补做尝试（未尝试则如实标执行偏离）与无法补做依据（条件和预算仍具备时写 N/A，不伪造外部阻碍），不得批量归因；外部不可达/未授权/观测受限/延期/预算耗尽改归对应 GATE_BLOCKED 类。先补不依赖外部条件的独立项，不能补则任务单+INTERIM，可 CLOSED。UNREACHABLE 只需两次无进展+换层+换路径/排除依据+单项预算+原始记录（即计划卡三路径：路径 1 两次无进展+换层、路径 2 换路径尝试、路径 3 再尝试或排除依据）。
 13. 自残闸：cancel/stop/重启/接管性发送前查在途、选最小动作、评估不动手选项；错误后 60 秒禁中断。裸杀永远禁止，secrets 仅受控注入。
-14. 控件 P 执行前锁定；获接受的 DEFERRED 控件计入 S，其余未操作的计划控件计入 G=P−O−S 并逐控件归因；禁止事后把它们改列为抽样项或计入 S。控件数量只作审计，不代替旅程完成。
+14. 控件 P 执行前锁定；获接受 DEFERRED 的控件计入 S，其余未操作的计划控件计入 G=P−O−S 并逐控件归因；禁止事后把它们改列为抽样项或计入 S。控件数量只作审计，不代替旅程完成。
 15. 每域技术巡检按适用性执行；控制台/网络/日志/内部状态先记为 TECH-OBS，无 persona 入口失败关联不得形成 UAT FAIL。
 16. 每场景结束写「persona+业务目标+实际连续路径+完成/失败/受阻+用户可见结果+主证」，再按 Final-Report-Gate 出报告。
 17. 启用 coverage profile 时，Run 主表一行一次执行且 Run-ID 唯一；Run-Case 明细一行一个 Run×Case，逐断言 verdict/证据，联合键唯一；Case 状态表记 currentRun/N/A。PASS/FAIL/PARTIAL/HOLD_DECISION 要实际 Run-Case，SKIP_EVIDENCED 要存在性证据，GATE_BLOCKED 可以无执行 Run 但要有归因证明和解除条件。
@@ -501,7 +501,7 @@ UAT 身份前置=至少一条真实 persona 产品旅程有完成/失败/受阻�
    - 或 L1 动作被记为 UNAUTHORIZED（执行偏离）或 L2 未请求即记；
    - 或复测后未完成回写四件套或报告与当前判定表/台账不一致；或 P=O+S+G 不成立；
    - 或 S/G 缺稳定 ID、证据、合法映射。可 CLOSED。
-2. FINAL-WITH-GAPS：不满足 INTERIM 且任一 AC/Case 存在合法外部 GATE_BLOCKED、尚待裁定的 HOLD_DECISION 条目或控件 S/G；GATE_BLOCKED 全为 UNREACHABLE/UNAUTHORIZED/OBSERVABILITY_BLOCKED（UNAUTHORIZED 须附请求时间戳或明示禁止）或获接受的 DEFERRED；HOLD_DECISION 要件齐；S/G 逐项有同类合法映射。无缺口不得本态。
+2. FINAL-WITH-GAPS：不满足 INTERIM 且任一 AC/Case 存在合法外部 GATE_BLOCKED、尚待裁定的 HOLD_DECISION 条目或控件 S/G；GATE_BLOCKED 全为 UNREACHABLE/UNAUTHORIZED/OBSERVABILITY_BLOCKED（UNAUTHORIZED 须附请求时间戳或明示禁止）或获接受 DEFERRED；HOLD_DECISION 要件齐；S/G 逐项有同类合法映射。无缺口不得本态。
 3. FINAL：不满足前两类；AC/Case 两层均 GATE_BLOCKED 条目数为 0、PARTIAL 条目数为 0、尚待裁定的 HOLD_DECISION 条目数量为零、UI PASS 条目数为 0 时主证覆盖率写 N/A+理由，大于 0 时对应入口主证为 100%、计划产物完整、S+G=0 且 O=P。FAIL 不阻止 FINAL。
 - 结论可用性按顺序取首个命中：
   - 任一 PARTIAL、活动 👀（WAITING）、未关闭 NEEDS_CLARIFICATION/REVISION_REQUIRED/PROHIBITED、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、GATE_BLOCKED（归因 OMITTED/BUDGET_EXHAUSTED）、FAIL 缺三关或反证段、复测后未重签或报告与当前判定表/台账不一致，或报告状态为 INTERIM（含仅因轮次交付门禁未过）为 RETEST_REQUIRED（报告 INTERIM）；
