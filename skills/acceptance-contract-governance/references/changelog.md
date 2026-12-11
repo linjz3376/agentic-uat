@@ -2,6 +2,10 @@
 
 > 仅保留近期版本与里程碑摘要；完整沿革见 git log。
 
+## 1.13.13 维护规程迁出批（与 SUA 3.13.13 同步）
+
+- `maintainer-guide.md` 迁出技能分发目录至仓库 `docs/maintainer-guide.md`。
+
 ## 1.13.12 changelog 精简批（与 SUA 3.13.12 同步）
 
 - 两份 changelog 深度精简至千字以内，完整历史留 git log。

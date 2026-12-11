@@ -39,7 +39,6 @@
         "references/gate-samples/positive-round-contract.md",
         "references/gate-samples/positive-retest-writeback.md",
         "references/icon-governance.md",
-        "references/maintainer-guide.md",
         "references/pitfalls.md",
         "references/pollution-taxonomy.md",
         "references/provenance-gate.md",
@@ -55,7 +54,7 @@
         "templates/task-instruction.md"
       ],
       "name": "acceptance-contract-governance",
-      "version": "1.13.12"
+      "version": "1.13.13"
     },
     {
       "files": [
@@ -74,7 +73,7 @@
         "SKILL.md"
       ],
       "name": "simulated-user-acceptance",
-      "version": "3.13.12"
+      "version": "3.13.13"
     }
   ]
 }

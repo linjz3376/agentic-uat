@@ -3,7 +3,7 @@ name: acceptance-contract-governance
 description: "Use when 交付物是测试验收文档（acceptance contract / test task book）：验收点表（AC-ID 化）、测试任务书（块级/全域）、验收契约及其覆盖对账（test basis 四活源、需求归宿四桶）、验收契约治理（29119-3 拆分、历史污染清理）。范围路由：模块名→块级任务书；全项目/全域/全流程→全域轮。"
 license: MIT
 metadata:
-  version: "1.13.12"
+  version: "1.13.13"
   author: "linjz"
   platforms: "linux, macos, windows"
   tags: [qa, uat, acceptance, contract, test-plan, governance]
@@ -221,9 +221,9 @@ metadata:
 ## 参考索引（按职责取用）
 - 生成规程：`references/source-reconciliation.md`（需求定位与规格实现双向扫描、覆盖需求归宿四桶、无 PRD 降级）、`references/test-depth-dimensions.md`（十一维检查表）、`references/exception-baseline.md`（异常基线库，表 B 底座）、`references/coverage-metrics.md`（覆盖公式唯一来源）、`references/ac-id-rules.md`（编号规则与 golden set 结构）。
 - 交付闸：`references/executable-standards.md`（主标准与补充标准逐条判据）、`references/self-check-gates.md`（§30 交付前核对清单与 §31 至 §36 专项闸）、`references/provenance-gate.md`（AC 来源充分性审计）、`references/icon-governance.md`（图标与当前判定字段）、`references/gate-samples/`（正反样例）。
-- 治理与协作：`references/pollution-taxonomy.md`（历史污染治理）、`references/skill-interface.md`（两技能分工与口径所有权）、`references/pitfalls.md`（常见错误）、`references/terminology.md`（术语三档政策）、`references/maintainer-guide.md`（技能研发与发布规程）。
+- 治理与协作：`references/pollution-taxonomy.md`（历史污染治理）、`references/skill-interface.md`（两技能分工与口径所有权）、`references/pitfalls.md`（常见错误）、`references/terminology.md`（术语三档政策）。
 - 模板：`templates/task-instruction.md`（块级任务书）、`templates/project-instruction.md`（全域任务书）、`templates/parallel-unattended-appendix.md`（并行接管生成块）、`templates/project-skeleton.md`（常驻验收契约骨架）。
 
 ## 版本历史
 
-当前版本见 frontmatter 的 `version`；变更摘要见 `references/changelog.md`。技能自身研发/发布规程归 `references/maintainer-guide.md`，不参与任务生成。
+当前版本见 frontmatter 的 `version`；变更摘要见 `references/changelog.md`。
