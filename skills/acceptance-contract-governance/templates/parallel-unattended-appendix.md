@@ -16,8 +16,8 @@ RUNNING/WAITING ──收判完成且 READY=0、WAITING=0──→ REPORTING →
 - 每 AC 仅属 READY/WAITING/BLOCKED/DONE 一队；DONE=✅（PASS）/❌（FAIL）/PARTIAL/⏭️（SKIP_EVIDENCED）/⏸️（HOLD_DECISION），已判数=DONE+BLOCKED。
 - 动作受阻→保全证据→判定最小作用域→登记原因/依赖→写断点→移动队列→选择下一个 READY；READY 内先关键目标/高风险，再按旅程次序，不得空转。
 - 解除但未判→WAITING→READY；收判完成→DONE；失败/超时→BLOCKED。携带 WAITING 不得 REPORTING/CLOSED。活动 WAITING 必须有一次性收判/解除事件/超时处置；只有无 WAITING/长窗项才允许收判安排 N/A；无法安排立即转有归因 BLOCKED，继续其他 READY 或出 INTERIM。
-- GLOBAL_NO_GO/BUDGET_EXHAUSTED 时先把剩余 READY/WAITING 逐项转有归因 BLOCKED，双空后才报告。
-- 回合四件套：进度对账、判定登记清零、断点与四队列更新、一次性收判或 N/A；无长窗不建常驻巡逻。
+- GLOBAL_NO_GO/BUDGET_EXHAUSTED 时先把剩余 READY/WAITING 逐项转有归因 BLOCKED，READY 与 WAITING 都清空后才报告。
+- 回合收尾四件套：进度对账、判定登记清零、断点与四队列更新、一次性收判或 N/A；无长窗不建常驻巡逻。
 
 ### 扩展执行契约字段
 
@@ -44,7 +44,7 @@ RUNNING/WAITING ──收判完成且 READY=0、WAITING=0──→ REPORTING →
 
 1. 写者续租；租约过期且权威观察证明失效后，接管者用原子锁/等效 CAS 取得新 leaseEpoch=fencingToken。
 2. 枚举 pending triggerId，核目标/契约/epoch，迁移或重建一次性收判；旧收判包先读当前契约并安全重登记，不得静默丢弃或重复执行。
-3. 向 reconciliationSource 核 sideEffectIds、幂等键和数据基线，再决定续作/跳过/重放；不可逆副作用不明不得盲放。
+3. 向 reconciliationSource 核 sideEffectIds、幂等键和数据基线，再决定续作/跳过/重放；不可逆副作用不明时不得贸然放行。
 4. 旧 fencingToken 写入拒绝；旧写者只能重读契约后加入分片日志。无原子锁时单写者+只追加分片，不多写主状态。
 5. 无法安全接管或迁移触发器→相关 WAITING 转有归因 BLOCKED，恢复完整性缺口出 INTERIM 保底报告，不得空等。
 
