@@ -7,6 +7,10 @@
 
 > 条目格式（2026-11-23 owner 裁定）：一律 `## 版本号 标题` 标题级，全文统一——禁止 bullet/粗体 bullet 等混排形态。标题一律「版本号+批名」短形态，叙事性内容（立法经过/owner 引语/删除阀）一律下沉正文，禁止入题。
 
+## 3.13.11 主文本下沉批（与 ACG 1.13.11 同步）
+
+- 主文本按 10000 tokens 目标下沉（17104 → 8678 tokens，198 → 151 行）：入口锁定与 GUI 拟人硬闸细则逐字下沉至 `reference/gui-tui-cli.md`；执行模式与回合持续推进细则逐字下沉至 `reference/runbook.md`；授权执行细则逐字下沉至 `reference/authorization-and-autonomy.md`；缺陷论证、终态归因与复测细则逐字下沉至 `reference/defect-classification.md`；报告签发、三态判定与轮次闭合细则逐字下沉至 `reference/artifact-conventions.md`。主文本保留核心规则与显式读取条件，旧主文本 369 条分句 100% 保留零丢失。
+
 ## 3.13.10 精读润色批
 
 与 ACG 1.13.10 同步。以语言与技能编写的标准通读两份主文本，只改文字，不改规则设计；聚焦拟人操作、长链任务、自主决策与推敲论证。

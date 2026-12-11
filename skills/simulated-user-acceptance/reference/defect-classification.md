@@ -185,3 +185,28 @@ RR-<DEF 编号>
 ## 8 RR 待补候选
 
 判定同时刻无法写入 RR 的 FAIL 降为 PARTIAL，其入口侧失败以用户摘要登记为「RR 待补」候选：记入 defects.md 候选节，不算已定性缺陷，不计入已定性与待定性两套计数，必须登记补测任务单；补齐 RR 后经判定变更账恢复 FAIL 并转正式条目。自检闸遇到「RR 待补」按候选处理，不按「已定性缺 RR」拦截。「缺反证段」与「RR 待补」不同：后者指判定同时刻无法写入 RR；前者指 RR 已写但不合规，按 RR 无效处置。
+
+## 缺陷论证、终态归因与复测执行细则
+
+- **用户缺陷定义**：persona 得到的产品结果与承诺不一致。FAIL 指经三关与反证后定性的缺陷；HOLD_DECISION 指待定性缺陷；异常候选指尚未定性的问题，不得计入 FAIL。TECH-OBS 另列技术观察或专项工程问题，不混入 UAT 缺陷数。
+- **异常候选先于判定**：观察到与预期不符，先登记异常候选——现象加数据、状态、入口、参数、判据五维快照；不得直接判定为 FAIL。遇到问题先想后判：列出至少两个可能原因并逐个排除，不得一次观察就定终态。候选经论证后转为 PASS（自纠正）、HOLD_DECISION、GATE_BLOCKED、◐（PARTIAL）或 FAIL（各终态要件见下条），任何去向都要写去向理由——为什么是这个终态而不是别的、还剩什么没试。
+- **非 PASS 论证闸（按终态分列）**：按终态分别论证——FAIL 过三关并留论证记录；GATE_BLOCKED（非豁免类）过三关并答四问；PARTIAL 有补证尝试或 N/A 理由；HOLD_DECISION 过规范关。GATE_BLOCKED 豁免类归因（DEFERRED、OMITTED、BUDGET_EXHAUSTED、明示禁止、通道三选一、任务书期与挂链 GATE_BLOCKED、缺 RR 或复测不成立的 GATE_BLOCKED）按各自证明，不适用三关与四问。
+  FAIL 与非豁免 GATE_BLOCKED 都要过三关——①反证关：在任务书指定前置与冻结入口形态之内做附加探测，至少换一维重试（换数据样本、对象状态或参数；换入口仅限纠正到任务书冻结的入口）；换维后不复现不等于通过：候选转为 PASS 必须写明非产品归因与证据（原样本违反 AC 前置、调错入口、判据读错）并锚到冻结判据，无法归因的按疑似间歇处理，重复到可以计算复现率后再判定为 FAIL 或 PARTIAL 并标注疑似间歇，其 AC 不得判定为 PASS；对负向、边界与安全 AC，失败样本本身就是判据对象，换用正例后通过不算自纠正；
+  ②规范关：任务书判据、设计文档（以任务书头部声明的快照为准）、接口或页面规范三方对齐；不一致先登记冲突行并把待定性缺陷入库，相关 AC 实测后判定为 HOLD_DECISION，任务书判据本身写错才记为 REVISION_REQUIRED，不判产品失败；
+  ③归因关：先检查失败是否由 DATA、STATE、ENTRY、PARAM、CRITERIA、DEPTH、ENV、AUTH 之一引起并逐一排除，排除之后才归 PRODUCT；只有归因 PRODUCT 才判定为 FAIL，归因必须带证据，FAIL 另需探测矩阵齐备；未经三关的 FAIL 无效，按 PARTIAL 处理并补做。
+  论证未完成的 GATE_BLOCKED 不得因论证缺失改记为 PARTIAL：该 AC 仍按实际执行情况记为 GATE_BLOCKED 并附归因，另登记执行偏离（论证未完成），补做后经判定变更账更新；HOLD_DECISION 的规范关未完成时按 HOLD_DECISION 缺要件处理，同样登记执行偏离；两者报告均为 INTERIM。
+- **判 GATE_BLOCKED 前必答四问**：入口、参数、状态用对了吗；在界面与契约之间换过层吗；授权真的没有吗（任务书默认与 L1 清单）；观测通道都试过吗。不适用项写 N/A 加理由视为答全；答不全不得据此收口，先退回候选继续；探索型 GATE_BLOCKED 另需计划卡三条路径；授权类候选的反证形态=默认替代路径尝试。
+- **以 PARTIAL 收尾前必须补证**：至少一次补证或换层复测并记录；N/A 理由仅限前置状态不可重建（含 RR 待补且原状态不可复现）、替身结果、观测通道不可用，判定时没有留证不属于 N/A 理由，须重跑补证；首次判定为 PARTIAL 时尚未补证不算「能补而未补」，但批次退出前必须完成补证或登记 N/A；能补而未补即执行偏离，不得用 PARTIAL 收尾。
+- **探测矩阵**：判定为 FAIL 前五维逐项留记录——数据≥2 组（正例加边界）、状态≥2 种、入口 1 次（核对 DTO 或路由）、参数按 DTO 字段逐项（GUI/TUI/CLI 按表单字段或命令参数逐项）、判据 1 次三方对齐；不适用维度写 N/A 加类别与理由（对象无状态、只读查询等），未能探测不算 N/A，该 AC 只判定为 PARTIAL 并记下受阻维度的归因，缺记录不得判定为 FAIL。报告写反证覆盖率（带反证段与证据的 FAIL ÷ 全部 FAIL，合规检查必须 100%）与候选去向分布（PASS 自纠正、HOLD_DECISION、GATE_BLOCKED、PARTIAL、FAIL 各计数，由候选表直接统计；疑似间歇是标注不是独立去向，另计其数）。
+- **缺陷摘要强制格式**：「作为 `<persona>`，我要 `<业务目标>`，但经 `<真实入口>` 得到 `<实际可见结果>`；我本应看到 `<预期结果>`。」机器 persona 写调用方业务目标与契约结果。技术根因另列，不得替代用户摘要。
+- AC 终态：PASS 即为预期满足且有该入口主证；FAIL 即为预期不满足且有用户缺陷；PARTIAL 即为已执行但证据不全；SKIP_EVIDENCED 即为有证据表明未实现或不适用；HOLD_DECISION 即为已执行并有观察、但标准冲突；GATE_BLOCKED 即为未执行/未完成且带归因。
+- GATE_BLOCKED 六类：UNREACHABLE/UNAUTHORIZED/OBSERVABILITY_BLOCKED/DEFERRED/BUDGET_EXHAUSTED/OMITTED。N/A 有存在性证据时改为 SKIP_EVIDENCED。
+- 归因为 UNAUTHORIZED 的 GATE_BLOCKED，必备证明=授权清单缺口、受影响对象、通道结论 + 已发出的异步请求与时间戳（或任务书/启动指令/红线的明示禁止）；L1 任务书自带授权的动作被记为 UNAUTHORIZED 即执行偏离；L2 未请求即记为 UNAUTHORIZED 属举证不合格，降为 OMITTED。
+- UNREACHABLE 的有限证明=两次无进展+换层+一次可行换路径或排除依据+单项预算+原始记录；不要求换人或无限穷尽。即探索计划卡三路径：路径 1 两次无进展+换层、路径 2 换路径尝试、路径 3 再尝试或排除依据。
+- OMITTED 逐项举证，不得批量归因：每项记录原操作、未做原因、补做尝试（未尝试则如实标执行偏离）与无法补做的依据（条件与预算仍具备时，该依据写 N/A，不得伪造外部阻碍）；仍能执行却未尝试即执行偏离。外部不可达、未授权、观测受限、已接受延期、预算耗尽分别改归对应的前五类归因，不得留在 OMITTED。先补不依赖外部条件的项，不能补则登记补测任务单，报告为 INTERIM，可 CLOSED；OMITTED-PENDING（OMITTED 项已登记补测任务单后的待补状态）只阻止 FINAL 系。
+- **图标使用与治理事件登记**：报告 AC/Case 状态只用 `✅ ❌ ◐ ⏭️ ⏸️ ⛔ 👀 ❓ ⚠️ 🚫 📝 🔧`，不得保留 `○`（未执行必须转为 GATE_BLOCKED/SKIP_EVIDENCED/移出范围）；执行中发现任务书缺陷记为 ⚠️（REVISION_REQUIRED）、判据不清记为 ❓（NEEDS_CLARIFICATION）、禁止动作或越权记为 🚫（PROHIBITED），三者未关闭时报告不得 FINAL 系（INTERIM 可 CLOSED，治理事件进补测任务单）。字典见 `reference/icon-governance.md`。
+- **当前判定实时落地**：每次有效 Run 完成即更新 `current_judgment`（current_run_id/current_verdict/observed_at/evidence_ref/attribution）；复测的新 FULL 基线写 `supersedes_run_id`，旧基线标记为 `SUPERSEDED` 保留审计并退出当前判定；较晚 PARTIAL 只补充或降级，不建立替代链；每个 AC/Case 只有一条 `CURRENT`，报告只读 `CURRENT`，不得用历史报告拼接结论。
+- **复测决策**：FAIL 修复后必须复测；PARTIAL 必须补证/补跑；HOLD_DECISION 先裁定、不默认复测；GATE_BLOCKED 解除后复测；👀（WAITING）等收判不复测；PASS/SKIP_EVIDENCED 默认不复测；NEEDS_CLARIFICATION/REVISION_REQUIRED 先澄清/修订；PROHIBITED 先处理治理事件。
+- **复现记录**：每条 FAIL 在判定同时刻写结构化复现记录（下称 RR）并落 defects.md，不等报告期——关联 AC/Case、环境/构建号/时间、前置状态（数据/账号/入口/初始状态）、逐步「动作→可观察结果→证据文件」、实际与预期、复现率、首见 Run-ID、反证段（换了哪维、结果、证据文件）与五维核对（结构见 `reference/defect-classification.md`「复现记录」节）；复测必须按同一记录逐步执行，不得另写脚本；判定同时刻无法写入 RR 的 FAIL 降为 PARTIAL：只降 AC 判定，入口侧失败仍以用户摘要登记「RR 待补」的异常候选并挂补测任务单，补 RR 后经判定变更账恢复 FAIL。复现记录同时随缺陷条目写入跨轮台账（唯一事实源），步骤引用的证据须在 evidence/ 可反查；跨轮复验只从台账条目读取原记录。
+- **复测回写四件套**：复测（REVERIFY，含跨轮复验）完成即判定，必须同回合原子完成四件回写：①当前判定（新基线 + `supersedes_run_id` + 旧基线 `SUPERSEDED`；PARTIAL 复测不建新基线，落 `supplemental_run_ids`）、②复现记录复测段、③台账状态迁移（复测通过/仍失败/部分通过 + Run-ID + 时间，属 L1）、④报告重签（同状态族内同文件原地更新受影响节，跨状态族按重新签发处理，头部追加 `重签=时间｜覆盖 Run｜变化`，多次复测逐次追加）；无关联 FAIL 的复测（PARTIAL 补证、GATE_BLOCKED 解除后复验）第②③件记 N/A；缺任一=复测判定未完成，报告视为失效且结论可用性为 RETEST_REQUIRED。
+- **复测有效性**（仅适用于 FAIL 的修复验证复测；GATE_BLOCKED 解除后复验与 PARTIAL 补证不适用）：复测成立须同时满足——原复现记录可得且前置可重建、复测构建已记录、变更依据可得（台账修复状态、启动指令修复声明或复测构建不同于首见构建，三者任一）。前置不可重建或构建未记录→复测不成立（`retest_outcome=INVALID`），同轮保持原基线、跨轮由承接 AC 记为 GATE_BLOCKED，归因 UNREACHABLE，均登记补录任务单，不得判通过或仍失败；同构建且无变更依据而步骤结果为预期→结论「未复现」（`retest_outcome=NO_REPRO`，不参与基线选择），不建立新基线、不改判为通过，台账保持 OPEN 并标注疑似间歇。重签只在同一状态族内原地重算头部（报告状态、结论可用性、图标计数、轮次门禁、轮次闭合状态）；跨状态族按重新签发处理，已收口的轮次不再重签。
