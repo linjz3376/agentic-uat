@@ -151,15 +151,30 @@ BLOCKED → 归因审计
 
 任务书启用 coverage profile 时，以其冻结 Cell/Case/派生公式为唯一本轮口径，不在执行侧另造分母或热追随技能新版：
 
-1. **三层执行记录**：Run 主表一行一次执行，Run-ID 唯一，记录 run_kind/reverify_of/environment/criteriaHash/observed_at 与 retest_outcome（复测 Run 必填：PASS/STILL_FAIL/PARTIAL/NO_REPRO/INVALID）；Run-Case 明细一行一个 Run×Case，联合键唯一，逐断言 verdict/evidence；Case 状态表记 currentRun-ID/N/A、当前判定和证明。S-ID 只负责旅程映射，场景重排不改 Case/Cell/AC。
+1. **三层执行记录**：
+   - Run 主表一行一次执行，Run-ID 唯一，记录 run_kind/reverify_of/environment/criteriaHash/observed_at 与 retest_outcome（复测 Run 必填：PASS/STILL_FAIL/PARTIAL/NO_REPRO/INVALID）；
+   - Run-Case 明细一行一个 Run×Case，联合键唯一，逐断言 verdict/evidence；
+   - Case 状态表记 currentRun-ID/N/A、当前判定和证明。
+   - S-ID 只负责旅程映射，场景重排不改 Case/Cell/AC。
 2. **当前 Run 与复验**：
    - 同 Case 以本轮同环境同判据的最新 FULL 有效 Run-Case 作基线（`retest_outcome=NO_REPRO` 或 `INVALID` 的复测 Run 不参与基线选择），REVERIFY 以 `reverify_of` 核对原 Case/AC/Cell。
    - 较晚 PARTIAL Run-Case 只补充或降级：部分 PASS 不得整体改判为通过，部分 FAIL 必须覆盖旧 PASS 并阻止 Case/AC PASS；无完整基线时部分 PASS 只能 PARTIAL。
    - INITIAL FAIL→FULL REVERIFY PASS 可更新，INITIAL FAIL→PARTIAL 复测得 PASS 仍 FAIL，INITIAL PASS→FULL/PARTIAL FAIL 均 FAIL；
    - 所有 Run 与部分断言保留，跨轮原 Run 仅作身份索引。
 3. **状态适配证据**：PASS/FAIL/PARTIAL/HOLD_DECISION 必须有实际 Run-Case 和对应主证；SKIP_EVIDENCED 可以无产品执行 Run 但须有存在性/通道证据；GATE_BLOCKED 可以 Run=N/A，以归因证明和解除条件闭合，DEFERRED/OMITTED 不伪造执行 Run。Evidence 引用 Run×Case×assertion，重复复用也逐断言登记。
-4. **AC 聚合**：Case 聚合自身全部断言，AC 聚合所有主/次关联计划断言；次断言失败必须阻止对应 AC PASS。展示优先级为 FAIL→PARTIAL→HOLD_DECISION→GATE_BLOCKED→SKIP_EVIDENCED→全 PASS 才 PASS，混合通过+外部阻塞保持 GATE_BLOCKED 而非 PARTIAL；混合状态（MIXED，同一 AC 各 Case 去向不一致）必须附完整的归因集合与断言链接；缺明细时保守地按 INTERIM 处理，含 BUDGET_EXHAUSTED 或 OMITTED 的必须为 INTERIM；其余残余状态仍留在台账并计入报告。
-5. **引用决定分类**：凡被计划 Run-Case、Case 状态、AC 判定、报告主证表或覆盖分子引用的证据均须归格，改标 UNMAPPED_OBSERVATION 或撤销声明不能豁免。只有 EXPLORATORY、Case/AC/Cell=N/A 且无任何计划引用的观察才合法 UNMAPPED_OBSERVATION；普通无引用附件记为 UNREFERENCED_ARTIFACT，不机械改变三态但也零 credit。被计划引用后自动转待归格，映射不全为孤儿、零 credit，充作主证则 INTERIM。复杂/高风险 GATE_BLOCKED 必须挂 Cell/Case/AC、归因、解除条件和残余风险。
+4. **AC 聚合**：
+   - Case 聚合自身全部断言，AC 聚合所有主/次关联计划断言；
+   - 次断言失败必须阻止对应 AC PASS。
+   - 展示优先级为 FAIL→PARTIAL→HOLD_DECISION→GATE_BLOCKED→SKIP_EVIDENCED→全 PASS 才 PASS，混合通过+外部阻塞保持 GATE_BLOCKED 而非 PARTIAL；
+   - 混合状态（MIXED，同一 AC 各 Case 去向不一致）必须附完整的归因集合与断言链接；
+   - 缺明细时保守地按 INTERIM 处理，含 BUDGET_EXHAUSTED 或 OMITTED 的必须为 INTERIM；
+   - 其余残余状态仍留在台账并计入报告。
+5. **引用决定分类**：
+   - 凡被计划 Run-Case、Case 状态、AC 判定、报告主证表或覆盖分子引用的证据均须归格，改标 UNMAPPED_OBSERVATION 或撤销声明不能豁免。
+   - 只有 EXPLORATORY、Case/AC/Cell=N/A 且无任何计划引用的观察才合法 UNMAPPED_OBSERVATION；
+   - 普通无引用附件记为 UNREFERENCED_ARTIFACT，不机械改变三态但也零 credit。
+   - 被计划引用后自动转待归格，映射不全为孤儿、零 credit，充作主证则 INTERIM。
+   - 复杂/高风险 GATE_BLOCKED 必须挂 Cell/Case/AC、归因、解除条件和残余风险。
 6. **CLOSED 与三态**：CLOSED=全义务已逐项对账（已执行、合法归因或如实登记执行偏差）+ AC/Case 均终态或归因、判定登记、缺口记录和保底报告签发；全量对账不等于全部执行，证据完整性不另作 CLOSED 前置。未对账，或存在执行偏差但未登记，不得 CLOSED；无执行偏差时登记「无」。仍 READY 的 Case 先续跑，无法续跑则转有归因 BLOCKED。三态同时检查计划 AC 与计划 Case，按 §4.3 顺序判定表取首个命中。执行期新发现设计缺 Cell 时登记生成缺陷并尽量映射，无法修复则 INTERIM+CLOSED。
 
 历史 profile、Run 和证据只作独立治理的对照映射表/复验索引，不自动成为本轮证据；每轮重新执行并计算本轮指标，禁止跨轮拼接。
@@ -218,7 +233,11 @@ BLOCKED → 归因审计
 
 - 复测回写四件套缺任一 = 复测判定未完成，自检不通过，报告视为失效且结论可用性为 RETEST_REQUIRED。无关联 FAIL 的复测（PARTIAL 补证、GATE_BLOCKED 解除后复验）第②③件记 N/A；PARTIAL 复测不建新基线，按 §4.6 规则 2 落 `supplemental_run_ids`，第 1 件以补充记录满足。
 - 报告一致性闸（按 AC 粒度）：报告「逐 AC 状态」== 当前判定表 `current_verdict`（逐行）；当前判定表 == execution-log 最新 FULL 基线 Run-Case；台账按关联缺陷聚合到 AC——该 AC 关联缺陷全部「复测通过」则报告中不得仍为 FAIL，任一缺陷仍失败或仍为 OPEN 则不得为 PASS，「部分通过」时当前判定按 §4.6 规则 2 保持、不视为不一致。任一不一致=报告失效。本闸在本轮报告根内，以本轮签发时刻的台账状态核对；不得拿旧轮冻结报告与新轮台账相比。
-- 台账类活文档须独立成文件；看板已嵌在历史报告内的项目，首次复测回写时把它迁出为独立文件并在原处留指针（属 L1 报告根与台账写入），不改写历史报告正文，也不另建第二份同源文件。历史报告禁读。可读的只有台账条目的修复状态、首次发现时间与台账条目内的复现记录；可写的只有复测回写所需的台账类活文档更新（跨轮待办、看板）、跨轮待办条目的写入与关闭、本轮报告重签，以及上轮聊天版保底报告补落盘（读取上轮落在别处的最小报告或聊天全文，写入本轮报告根 appendix，或任务书声明的上轮报告根原位；该声明来源=操作者在生成意图中提供的上轮报告根路径）。跨轮总览/状态看板同样在复测回写四件套内更新。
+- 台账类活文档须独立成文件；
+  - 看板已嵌在历史报告内的项目，首次复测回写时把它迁出为独立文件并在原处留指针（属 L1 报告根与台账写入），不改写历史报告正文，也不另建第二份同源文件。
+  - 历史报告禁读。可读的只有台账条目的修复状态、首次发现时间与台账条目内的复现记录；
+  - 可写的只有复测回写所需的台账类活文档更新（跨轮待办、看板）、跨轮待办条目的写入与关闭、本轮报告重签，以及上轮聊天版保底报告补落盘（读取上轮落在别处的最小报告或聊天全文，写入本轮报告根 appendix，或任务书声明的上轮报告根原位；该声明来源=操作者在生成意图中提供的上轮报告根路径）。
+  - 跨轮总览/状态看板同样在复测回写四件套内更新。
 - 本轮报告由当前判定生成；复测次数不限，每次都重签，重签头逐次追加，后一次不得覆盖前一次。轮内复测尚未签发任何报告的，第 4 件记「待收口签发」，收口首次签发不是重签、不带重签头（头部写签发时间），签发的报告必须体现该次复测的当前判定与复测段。
 - **复测有效性前置**（defect-classification §4；仅适用于 FAIL 的修复验证复测，GATE_BLOCKED 解除后复验与 PARTIAL 补证不适用本前置）：
   - 原复现记录可得且前置可重建、复测构建已记录、变更依据可得，三者任一不满足即复测不成立（未执行则不建 Run，已执行则 Run 标 `retest_outcome=INVALID`）。

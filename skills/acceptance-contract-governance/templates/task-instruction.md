@@ -255,7 +255,10 @@ AI/LLM 类优先使用 golden set；未建时标人工判定并给核对要点�
   - DOC-only 不套三态/RG/轮次闭合，只记已核/未核+去向。
 - [ ] 每个产品 AC 为 DONE（PASS/FAIL/PARTIAL/SKIP_EVIDENCED/HOLD_DECISION）或 GATE_BLOCKED 六类归因；PARALLEL_UNATTENDED 另核 READY=0、WAITING=0，SINGLE_WRITER 在 execution-log 保留逻辑四态，不创建并行写者契约。
 - [ ] 启用 coverage profile 时计划 Case 全部终态/归因闭合，缺口、孤儿证据、高风险未覆盖格与探索转化债务逐条登记；证据完整性只影响三态，不作为 CLOSED 的额外前置，无法修复时签 INTERIM 保底报告。
-- [ ] 头部六值执行就绪与图标计数已生成且与登记表一致（判定见 §3.C）；报告头已写明结论可用性与 12 图标计数；当前判定有 `current_run_id` 与证据，复测新建 `run_kind=REVERIFY` 的 Run；成为新基线的有效复测 Run 写 `supersedes_run_id`，旧基线标记为 `SUPERSEDED` 保留审计且不参与当前报告（`retest_outcome` 为 `NO_REPRO`/`INVALID` 或较晚 PARTIAL 的复测不建新基线、不要求 `supersedes_run_id`），报告只读 `CURRENT`。
+- [ ] 头部六值执行就绪与图标计数已生成且与登记表一致（判定见 §3.C）；
+  - 报告头已写明结论可用性与 12 图标计数；
+  - 当前判定有 `current_run_id` 与证据，复测新建 `run_kind=REVERIFY` 的 Run；
+  - 成为新基线的有效复测 Run 写 `supersedes_run_id`，旧基线标记为 `SUPERSEDED` 保留审计且不参与当前报告（`retest_outcome` 为 `NO_REPRO`/`INVALID` 或较晚 PARTIAL 的复测不建新基线、不要求 `supersedes_run_id`），报告只读 `CURRENT`。
 - [ ] §2.1 三层授权逐项列明且无占位符，业务写入归 L1、L2 项不混入 L1 行；对账卡模板（含预授予与异步请求两段）、启动指令解释规则、L2 默认替代路径、异步同因升级（含最后剩余阻塞）与举证要求已内联；WAITING 只用于系统事件。
 - [ ] §9 含复测回写四件套、报告一致性闸与重签头；复测后未重签或与当前判定表/台账不一致即报告失效。
 - [ ] §9 含跨轮待办：收口前所有未关闭项写入跨轮待办（台账节或固定路径 `backlog.md`），每条带稳定 ID、负责人、期限与关闭事件，报告头声明路径；条目只由关闭事件关闭，测试缺口类的范围外条目与外部关闭类条目保持 OPEN；有造数必有 cleanup-list 且项项终态；下轮建议按递单格式。
