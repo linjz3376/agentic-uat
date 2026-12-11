@@ -188,7 +188,7 @@ BLOCKED → 归因审计
 | `current_run_id` | 是 | 最新 FULL 有效基线 Run；无完整基线时为最新 PARTIAL Run（`retest_outcome` 为 `NO_REPRO`/`INVALID` 的复测 Run 不参与基线选择） |
 | `current_verdict` | 是 | PASS/FAIL/PARTIAL/HOLD_DECISION/GATE_BLOCKED/SKIP_EVIDENCED/WAITING；执行层 verdict 可写 `BLOCKED=<归因>`，与 GATE_BLOCKED 同码 |
 | `observed_at`、`evidence_ref` | 是 | 判定时刻与入口主证；SKIP_EVIDENCED 用存在性证据 |
-| `attribution` | GATE_BLOCKED 必填 | 六类归因之一 |
+| `attribution` | GATE_BLOCKED 必填 | 六类归因之一（UNREACHABLE、UNAUTHORIZED、OBSERVABILITY_BLOCKED、OMITTED、BUDGET_EXHAUSTED、DEFERRED） |
 | `retest_reason` | 复测时必填 | FIX_VERIFICATION/EVIDENCE_COMPLETION/REGRESSION/DECISION_REQUIRED/OTHER |
 | `retest_outcome` | 复测时必填 | PASS/STILL_FAIL/PARTIAL/NO_REPRO/INVALID（PARTIAL 指结论部分通过，与 assertionCoverage=PARTIAL 是两个轴；非修复验证的复测同样按观察结果登记）；`NO_REPRO` 与 `INVALID` 的 Run 不参与基线选择 |
 | `supersedes_run_id` | 新基线替代旧基线时必填 | 被替代的上一基线 Run；较晚 PARTIAL 不写此字段 |
@@ -273,7 +273,7 @@ BLOCKED → 归因审计
 6. 报告附录声明扩展产物、脚本目录和 manifest。
 7. Markdown 相对链接零断链；树外引用有相对路径和「树外」标注。
 8. 台账快照有日期后缀及来源；跨轮台账不可达时按任务书头部快照和本轮新增重建。
-9. 缺陷十段式唯一事实源为跨轮台账；defects.md 为本轮汇总及新增副本。
+9. 缺陷条目（十段式，十列见 defect-classification 模板）唯一事实源为跨轮台账；defects.md 为本轮汇总及新增副本。
 10. 修复产物缺口后全扫同类实例；校验器须通过一正一反样例才可采信。
 11. 启用 coverage profile 时，必须做 Cell→Case 双向对账，Run-ID 唯一、Run×Case 联合键唯一；已执行 Case 有 Run-Case/主证，SKIP_EVIDENCED 有存在性证据，GATE_BLOCKED 有归因证明而不强制 Run；计划 Case 全闭合，计划引用无孤儿证据，高风险未覆盖格和探索转化债务有清单，无固定 Case 数目标或跨轮计入。
 12. 清场闭环：本轮有造数即必有 cleanup-list，且项项终态（CLEARED 带验证证据 / RESIDUAL 带原因、风险、建议处置）；RESIDUAL 已进报告 §5.3-9 与跨轮待办。
