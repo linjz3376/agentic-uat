@@ -376,18 +376,18 @@ Select-String -Path $DOC,$REPORT -Pattern '场景完成|场景级结论|按.*场
 
 | 样例 | 预期 |
 |---|---|
-| `positive-book.md` + `positive-report.md` | §16–§19 全部 PASS（不误伤） |
-| `negative-book.md` + `negative-report.md` | §16–§19 命中缺口（仍能拦截） |
-| `positive-id-subletters.md` | §1–§3 收集 002/002A/002B 三个唯一 ID，无重号/悬空 |
+| `positive-book.md` + `positive-report.md` | §16 至 §19 全部 PASS（不误伤） |
+| `negative-book.md` + `negative-report.md` | §16 至 §19 命中缺口（仍能拦截） |
+| `positive-id-subletters.md` | §1 至 §3 收集 002/002A/002B 三个唯一 ID，无重号/悬空 |
 | `negative-id-reference.md` | 合法主表 002A+非法引用 002AB 必须输出 INVALID_ID |
 | `positive-coverage-ledger.md` | 按表头读设计期第 4 列，尾格不误当桶位 |
-| `positive-execution-book.md` + `positive-report-with-gaps.md` | §21–§23、§32 通过；合法 FINAL-WITH-GAPS 与静态核对/Case 内抽样不被误杀 |
+| `positive-execution-book.md` + `positive-report-with-gaps.md` | §21 至 §23、§32 通过；合法 FINAL-WITH-GAPS 与静态核对/Case 内抽样不被误杀 |
 | `negative-report-waiting.md` | 共同前置 WAITING=1，必须拒绝报告状态和 CLOSED |
 | `negative-focus-book.md` | §24 拦截 DOC 冒充 AC、人类 CLI 误 MACHINE、域批吞并、技术信号直判缺陷、SINGLE_WRITER 携带并行接管 schema |
 | `positive-focus-book.md` + `positive-focus-report.md` | 合法人类 CLI/API、真机器只读、独立 AUDIT、连续旅程、TECH-OBS 不误伤 |
 | `positive-report-final-fail.md` | 全项有证据、UI PASS 条目数为 0、存在 FAIL，仍可 FINAL |
 | `negative-parallel-missing-field.md` | PARALLEL_UNATTENDED 仅缺 reconciliationSource 也必须 FAIL |
-| `negative-execution-book.md` | §21–§23 命中动态指针、沉默授权、全绿停止、全局化局部故障和无保底报告；§32 命中静态冒充动态、抽样跳旅程、批量 OMITTED、G0/DOC 漏做与主证未归档 |
+| `negative-execution-book.md` | §21 至 §23 命中动态指针、沉默授权、全绿停止、全局化局部故障和无保底报告；§32 命中静态冒充动态、抽样跳旅程、批量 OMITTED、G0/DOC 漏做与主证未归档 |
 | `coverage-repayment.md` | §25：资金多维 Pairwise+高风险强制格、复验复用 Case、外部审批阻塞归格（把证据映射到计划 Cell、Case、断言） |
 | `coverage-permission-governance.md` | §25：角色/资源/操作/租户组合、拒绝格不被抽样吞并、人类与机器入口分别留证 |
 | `coverage-user-order.md` | §25：常见用户办单的表单/代办/草稿/审批/幂等/通知状态归格（设计期） |
@@ -652,7 +652,7 @@ grep -nE 'ACTION|AC|SCENARIO|DOMAIN|GLOBAL|READY|WAITING|BUDGET_EXHAUSTED|OBSERV
 - [ ] **跨轮待办→AC 全承接机验**：固定路径 `backlog.md`（报告根上一级，任务书声明路径）或跨轮台账「跨轮待办」节的全部条目逐条进 §3.D 映射表：测试缺口类落到新 AC、GATE_BLOCKED 挂链、显式 N/A+理由（理由属三类之一）或范围外·保持 OPEN；外部关闭类落到携带·保持 OPEN 或新 AC；头部承接摘要与映射表逐类计数相等，「不在本任务书范围」未记 N/A、未关闭条目，外部关闭类未记 N/A 或范围外，全域轮测试缺口类「范围外」为 0，映射到的 AC-ID 均存在；漏承接=上一轮漏测项本轮继续漏测；无待办时头部写「无待办」
 - [ ] **路由→AC 全映射机验（全域轮强制）**：侦察路由/入口清单逐条在任务书全文命中 ≥1 次（或覆盖表 SKIP_EVIDENCED/N/A+理由随行）；报表/热图/队列监控/配置类长尾管理页不得静默缺席（命令见本文 §11）
 - [ ] **声称支持矩阵对账**：grep 前端 `accept=`/类型白名单 + PRD 能力清单，列出产品声称支持的每项格式/类型/协议——逐项在任务书里要么有保真验收点要么显式 N/A，禁止只测默认格式
-- [ ] **AC 来源充分性审计（生成后强制，模型自检）**：按 `references/provenance-gate.md` 的审计提示，由模型逐点核验：§3 每个 AC 是否有需求/设计源、现行入口源、维度源、探针证据；缺陷锚是否只写 `DEF-xxx`；来源是否引用历史测试文档；覆盖矩阵（当前 PRD 行 / 当前页面-路由-API / D1–D11）是否闭合。**技能不携带可执行脚本，不要求 Python/Node/Shell；外部工具只能是可选辅助。** 旧测试文档不参与生成、不参与对比、不参与新增、删除、对照映射分类；点数从当前源覆盖矩阵汇总。审计结论按该文件的 E 段格式输出。
+- [ ] **AC 来源充分性审计（生成后强制，模型自检）**：按 `references/provenance-gate.md` 的审计提示，由模型逐点核验：§3 每个 AC 是否有需求/设计源、现行入口源、维度源、探针证据；缺陷锚是否只写 `DEF-xxx`；来源是否引用历史测试文档；覆盖矩阵（当前 PRD 行 / 当前页面-路由-API / D1 至 D11）是否闭合。**技能不携带可执行脚本，不要求 Python/Node/Shell；外部工具只能是可选辅助。** 旧测试文档不参与生成、不参与对比、不参与新增、删除、对照映射分类；点数从当前源覆盖矩阵汇总。审计结论按该文件的 E 段格式输出。
 - [ ] **源头新鲜度已核验并写入头部**：生成前 VCS 落后核对实测（commit 短号或快照日期可见）；快照锚必须可复现——短号落笔前须 `git cat-file -e` 验证可解析，死锚禁止写入（反例见 §8 与 references/pitfalls.md「源头快照写了无法解析的提交短号」条）；离线快照写日期并注明「离线」
 - [ ] 深度维度覆盖表十一维全有点或显式 N/A+理由；D3 权限矩阵 🚫 无空洞；**D1 行不得仅由数量核对构成**——解析/展示类对象须有顺序/位置、渲染真显、回填真值、元数据一致中的适用项对号（数量全勾≠内容保真，参考 test-depth-dimensions.md 造假红线）
 - [ ] **需求分层与四桶机验**：先分 PRODUCT/AUDIT/MIXED；仅 PRODUCT 进四桶，AUDIT 独立已核/未核，MIXED 拆产品 AC/AUDIT 链接；PRODUCT 纯未覆盖>0=返工，AUDIT 不得因无产品 AC 落纯未覆盖；按表头读设计期桶位，尾格不作桶位
