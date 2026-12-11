@@ -628,7 +628,7 @@ grep -nE 'ACTION|AC|SCENARIO|DOMAIN|GLOBAL|READY|WAITING|BUDGET_EXHAUSTED|OBSERV
 - [ ] **页面内容清单节（§0.3）内联在正文**：每涉验页交互控件+数据呈现区逐项列明、逐项落 AC-ID 或 N/A+理由；执行者可仅读本清单即知「该页面有什么内容」——缺本节=生成侧页面覆盖机验产物未内联，返工
 - [ ] **人类界面主证**：GUI 主界面可达必须真实事件，GUI 有截图/DOM，TUI/CLI 有终端读屏/输出，人类 API 有调用方可见响应+最终业务结果；只验 confirm 不验取消不得过双路径；UI PASS 条目数为 0 时写 N/A+理由，条目数大于 0 时对应主证须 100%，不足则 INTERIM；任一 PARTIAL 均 INTERIM
 - [ ] **用户语言缺陷闸**：缺陷摘要含 persona/业务目标/真实入口/实际结果/预期结果；TECH-OBS 无入口失败关联不得形成 UAT FAIL；报告首节为关键旅程定性结论，覆盖指标退居审计节
-- [ ] **执行者手册含浏览器能力清单**（打开 URL/真实事件/判定时截图/下载事件/对话框/读 DOM 六项逐项实测打勾）+ 等待策略（等预期元素非盲等）+ 缺能力降级条款（有意跳过+能力缺口，不得静默改判）
+- [ ] **执行者手册含浏览器能力清单与可见窗口优先**（打开 URL/真实事件/判定时截图/下载事件/对话框/读 DOM/有头可见窗口优先七项逐项实测打勾；有显示环境禁止静默无头，合法降级无头须登记 `carrier_mode=HEADLESS` 与原因）+ 等待策略（等预期元素非盲等）+ 缺能力降级条款（有意跳过+能力缺口，不得静默改判）
 - [ ] **异常 SOP 含「浏览器能力不全」行**（prompt/下载/截图不支持→有意跳过+缺口记录+静默失败转异常候选）
 - [ ] **造数通道盘点**：交付含通道表；涉及入口存在性/可达性的 SKIP_EVIDENCED/UNREACHABLE/UNAUTHORIZED 有通道三选一结论（入口不存在、入口不可用并附原因、入口未授权），其他 GATE_BLOCKED 用各自归因证明；无「没找到」式结论，造数返回码不作判定证据，前缀与清场债务齐
 - [ ] **自主执行设计闸**：真实入口探针、载体预案、执行模式选择、三层授权清单（含 L2 预授予与默认替代路径）和迟发依赖 SOP 写入任务书；真人动作不空等；不可达不得预写 UNREACHABLE
@@ -752,7 +752,7 @@ grep -nE 'ACTION|AC|SCENARIO|DOMAIN|GLOBAL|READY|WAITING|BUDGET_EXHAUSTED|OBSERV
    - ②仅剩系统事件 WAITING 且一次性收判已登记；
    - ③硬停止（L3 动作、安全 NO_GO、操作者显式停止、宿主真实成本上限；其中 L3 动作，或执行剩余项所需的通道不可用，只在全部剩余项都受影响时才可结束回合）；
    - ④宿主强制中断（上下文压缩、会话被切断、宿主执行通道断开），此时写 `PAUSED_AT_TURN`；
-   - ⑤调度续跑（driver 已物化并验证，且下一回合触发已登记）。不属于这五种的结束记执行偏离 `EARLY_EXIT`，报告 INTERIM、轮次 UNCLOSED；补救指后续回合按断点续跑完成全部剩余可执行项或合法归因并登记，未补救前 RG2/RG3 不得通过且不得 CLOSED，补救完成后 RG2/RG3 可过并允许 CLOSED，但历史执行偏离不消除、报告仍 INTERIM、轮次仍 UNCLOSED。
+   - ⑤调度续跑（driver 已物化并验证，且下一回合触发已登记）。不属于这五种的结束记执行偏离 `EARLY_EXIT`，报告 INTERIM、轮次 UNCLOSED；补救指后续回合按断点续跑完成全部剩余可执行项或合法归因并登记，未补救前 RG2/RG3 不得通过且不得 CLOSED，补救完成后 RG2/RG3 可过并允许 CLOSED，但历史执行偏离不消除、报告仍 INTERIM、轮次仍 UNCLOSED。严禁以汇报阶段进度、询问是否继续、请示是否先修缺陷再续测、建议精简步骤或等待非 L2 确认等任何无故中断请示交还控制权。
    - 第 ⑤ 种另有限制：本回合已推进全部可推进项且有真实进展才可用；相同 READY 项无新观察不得连续两次按第 ⑤ 种结束；活动调度续跑不得 CLOSED 或 FINAL 系。进度汇报必须与继续执行同回合。
 6. 宿主强制中断或无法继续推进且无可用 driver 时：写 `turn_boundary=PAUSED_AT_TURN`（单回合仍可按 `self_loop` 推进时不得借口未配外部触发器写入），对外只写「已暂停·未闭合」；活动 `PAUSED_AT_TURN` 不得 CLOSED、不得 FINAL 系，RG2 不得通过；只有续跑解除后才进入收口判定。
 7. 预算语义：到达阈值只触发检查点并继续；只有 L3、安全 NO_GO、操作者显式停止、宿主真实成本上限才停止；`BUDGET_EXHAUSTED` 只用于宿主真实成本上限并附真实消耗与剩余项，计划预算、时长或回合数不得作为 GATE_BLOCKED 或收口理由。
@@ -785,7 +785,7 @@ grep -nE 'ACTION|AC|SCENARIO|DOMAIN|GLOBAL|READY|WAITING|BUDGET_EXHAUSTED|OBSERV
 4. 入口即判据：入口标识与入口形态随任务书冻结；执行期更改=新任务书开新轮；入口标错只登记 REVISION_REQUIRED 并冻结该 AC，不得改标继续；入口不可驱动按六类归因（UNREACHABLE 须有限证明、UNAUTHORIZED、OBSERVABILITY_BLOCKED、获接受 DEFERRED、真实成本上限 BUDGET_EXHAUSTED），本可执行却未做=OMITTED/执行偏离；不换通道完成同一 AC；造数返回码不作通过依据；接口代做后补页面回显不算 UI 通过。
 5. 输入保真度：交互保真类断言（焦点、逐键、键盘、悬停、拖拽、对话框）必须真实输入事件；**公开 UI 驱动语义**须同时满足——作用于同一渲染控件、属驱动器对该控件公开的 UI 语义操作（如文件控件 set_input_files）、未直接调用组件内部方法/事件处理器/前端业务函数、继承等效替代五项证明（同入口、同前置、同动作语义、同断言、同证据强度）；直接调用组件内部方法不算 UI 操作，记执行偏离；`evaluate` 派发 DOM 合成事件不得作交互保真主证，其余用途登记降级。
 6. 证据同类：GUI 形态主证只能是页面截图/DOM 与页面文案，接口响应只进辅证；TUI/CLI 用终端读屏，人类 API 用调用方可见响应；MACHINE 只认调用方契约证据；证据类型与入口形态不匹配一律 PARTIAL 并登记，不得判通过。
-7. 机检一致性：逐 AC 核对入口标识、入口形态、证据类型、动作来源；`entry_form`、`evidence_kind`、`input_fidelity`、`action_origin`、`equivalence_ref` 随当前判定登记；GUI 配接口主证、MACHINE 配页面截图、合成事件充当交互保真主证、接口代做后补页面回显均判不合格。
+7. 机检一致性与可见窗口载体优先：逐 AC 核对入口标识、入口形态、证据类型、动作来源与载体形态；`entry_form`、`evidence_kind`、`input_fidelity`、`action_origin`、`equivalence_ref` 随当前判定登记，`carrier_mode`（`VISIBLE_WINDOW|HEADLESS`）随 execution-log 登记；人类 GUI/TUI 优先采用可见窗口载体执行，有图形显示环境下静默改用无头模式记执行偏离（仅无显示环境、物理不支持或操作者显式指定方可降级无头并登记原因与能力差异，桌面端无无头降级）；GUI 配接口主证、MACHINE 配页面截图、合成事件充当交互保真主证、接口代做后补页面回显或批脚本退出码代判均判不合格。
 8. 模型推演：
    - ①UI 导入 AC 用 curl 调 import 接口 → 接口代 UI，改为 GATE_BLOCKED；
    - ②UI 排序 AC 用 list 接口看字段 → 同上；

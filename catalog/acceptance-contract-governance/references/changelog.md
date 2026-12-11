@@ -5,6 +5,7 @@
 ## 1.13.16 全量样例盲区清零批（与 SUA 3.13.16 同步）
 
 - 逐行补读其余 22 份 `gate-samples/` 正反样例，实现两技能 63/63 份文件 100% 精读清零；补齐 `positive-retest-writeback.md` 当前判定表至 18 列、`positive-round-contract.md` 复验任务书批次表与 driver 字段、`positive-execution-book.md` 硬停止四类与非豁免 `⛔` 三关记录，修缮 `coverage-repayment.md`、`coverage-user-order.md`、`negative-execution-book.md` 并全库收紧 `PAUSED_AT_TURN` 触发口径。
+- 强化三项执行与设计红线（同版补强）：确立「优先采用可见窗口载体执行」（`carrier_mode=VISIBLE_WINDOW|HEADLESS`，禁有显示环境静默无头，桌面端无无头降级）、禁止批脚本退出码代判与擅删步骤、封堵借口阶段汇报/发现缺陷/询问是否继续的无故中断请示。
 
 ## 1.13.15 四主线精读与下沉收口批（与 SUA 3.13.15 同步）
 

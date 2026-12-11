@@ -44,6 +44,7 @@
 | 授权层 | L1、L2、L3 |
 | 验收对象 | AC-ID、Case、Run、Cell、S-ID、G0、SBTM、TECH-OBS、AUDIT-ID、RR-ID |
 | 入口标识 | `[UI]`、`[MACHINE]`、`[DOC]` |
+| 载体形态 | `carrier_mode` 及取值 VISIBLE_WINDOW、HEADLESS |
 | GATE_BLOCKED 归因 | UNREACHABLE、UNAUTHORIZED、OBSERVABILITY_BLOCKED、DEFERRED、BUDGET_EXHAUSTED、OMITTED |
 | 门禁 | RG1 至 RG10 |
 | 判定字段 | current_judgment、current_run_id、current_verdict、observed_at、evidence_ref、attribution、supersedes_run_id、history_status、retest_reason、retest_outcome |

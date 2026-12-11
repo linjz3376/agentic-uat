@@ -68,7 +68,7 @@
 - 前一批退出即进入下一批，不等待操作者；批次之间不重复授权、不重新规划。
 - driver：`<self_loop|external_trigger|orchestrator>`；resume_prompt=`<轮次 ID｜报告根｜execution-log 路径｜读断点后继续，不重新规划、不重复授权、不重跑已判定项>`；cadence=`<间隔或事件条件，self_loop 写 N/A>`；owner=`<执行者/宿主调度/编排器>`；fallback=`<转 PAUSED_AT_TURN 的处置>`。`external_trigger` 须在 PREFLIGHT 实际创建并验证触发器（记录 ID、下次触发时间与证据），失败立即改 `self_loop` 继续，不等待。
 - 防偏航：不得为避免 `EARLY_EXIT` 或赶进度而降级入口（GUI 改为 CLI/API）、减少主次断言、跳过异常恢复或拆碎证据；续跑与判定质量冲突时保判定质量。单场景短任务本节批次表与 driver 可写一行 N/A（self_loop）。
-- 持续推进：还有 READY 批次且剩余项不全是系统事件 WAITING 时不得结束回合。回合只允许下列五种结束，其余结束记执行偏离 `EARLY_EXIT`，未补救（续跑完成并登记）前不得 CLOSED，补救后可 CLOSED 但报告仍 INTERIM：
+- 持续推进：还有 READY 批次且剩余项不全是系统事件 WAITING 时不得结束回合或交还控制权；严禁以汇报阶段进度、询问是否继续、请示是否先修缺陷再续测、征求调整顺序或精简步骤为由无故中断请示。回合只允许下列五种结束，其余结束记执行偏离 `EARLY_EXIT`，未补救（续跑完成并登记）前不得 CLOSED，补救后可 CLOSED 但报告仍 INTERIM：
   1. 全部批次退出或合法归因。
   2. 仅剩系统事件 WAITING，且一次性收判已登记。
   3. 硬停止（L3 动作、安全 NO_GO、操作者显式停止、宿主真实成本上限）：其中 L3 动作，或执行剩余项所需的通道不可用，只在全部剩余项都受影响时才可结束回合，否则按最小作用域阻塞并继续。
