@@ -107,7 +107,7 @@
   → 全程禁止：静默退回 API 探测 / fire-and-forget 无验证操作 / 无触发器空等
 ```
 
-降级必须在 execution-log 记「能力缺口+理由+替代手段」，与 artifact-conventions.md §5.3 第 15 项的控件有意跳过口径一致。已看到用户结果但缺判定时 UI 主证→最高 PARTIAL；完全无法观察产品结果→OBSERVABILITY_BLOCKED；二者都不得判 PASS，也都不得阻止其他独立项（即逻辑 READY 项）。
+降级必须在 execution-log 记「能力缺口+理由+替代手段」，与 artifact-conventions.md §5.3 第 15 项的控件有意跳过口径一致。已看到用户结果但缺判定时 UI 主证→最高 PARTIAL；完全无法观察产品结果→OBSERVABILITY_BLOCKED；二者都不得判定为 PASS，也都不得阻止其他独立项（即逻辑 READY 项）。
 
 ---
 

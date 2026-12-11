@@ -15,7 +15,7 @@
 |---|---|---|---|
 | 需求覆盖率 | 本轮实际发生产品验证的需求源条目数 / 需求源条目总数 | 对账表「执行期落判」证明至少一个承接**产品 AC（UI/MACHINE）**实际为 ✅（PASS）/❌（FAIL）/PARTIAL/⏸️（HOLD_DECISION）；DOC/AUDIT 永不计入。只有设计期「覆盖」桶或全部 AC 仍 GATE_BLOCKED 不得计入。HOLD_DECISION 有实测观察可计入，⏭️（SKIP_EVIDENCED）不计 | 覆盖对账表逐条登记的需求源条目总数 |
 | UI 证据覆盖率 | 有判定时**对应入口主证**的 UI PASS 数 / UI PASS 数 | 判定时的 GUI 截图/DOM、TUI/CLI 终端读屏/输出或人类 API 调用方可见响应+最终业务结果；事后补证不计 | 全部 UI PASS 数；0 时 N/A+理由；大于 0 且低于 100%→INTERIM |
-| 未触率 | 归因审计后仍为 GATE_BLOCKED 的唯一 AC 数 / AC 总数 | GATE_BLOCKED 六类归因全部计入，包括转 UNREACHABLE 后仍 GATE_BLOCKED 的项；只有补测后已不再 GATE_BLOCKED 才剔除 | §3 主表全集唯一数（scan 口径） |
+| 未触率 | 归因审计后仍为 GATE_BLOCKED 的唯一 AC 数 / AC 总数 | GATE_BLOCKED 六类归因全部计入，包括转为 UNREACHABLE 后仍 GATE_BLOCKED 的项；只有补测后已不再 GATE_BLOCKED 才剔除 | §3 主表全集唯一数（scan 口径） |
 
 **SKIP_EVIDENCED 不计入需求覆盖率分子**。SKIP_EVIDENCED 是「有证据的未实现/不适用」声明：它闭合该点（收官闸意义的终态归宿），但产品侧验证未发生，不构成覆盖率意义的落判。此细则把执行侧「有终态落判」操作化为「有产品验证落判」——两词之差即 38/45 与 45/45 之差。
 
@@ -96,7 +96,7 @@ ID 建议采用 `CELL-/CASE-/RUN-<域>-<序号>` 等稳定键，Case/Cell 不嵌
 - **当前有效 Run 与部分复验**：同一冻结 Case、同环境和判据哈希下，以本轮 observed_at 最新且映射/主证要件完整的 **FULL 有效 Run-Case** 作为当前基线（`retest_outcome` 为 `NO_REPRO`/`INVALID` 的复测 Run 不参与基线选择）；用于整体替换基线的复验必须覆盖该 Case 全部计划断言。较晚 PARTIAL Run-Case 只补充或降级当前断言，部分 PASS 不得把旧 FAIL 整体翻绿，但任何有效部分 FAIL 必须覆盖旧 PASS 并阻止对应 Case/AC PASS，其他 PARTIAL/HOLD_DECISION/GATE_BLOCKED 也按优先级进入报告。Case 状态指针保留最新完整基线 Run，后续部分 Run-Case 和断言明细全部入台账；无完整基线时部分 PASS 只能形成 PARTIAL，不得伪装完整通过。所有 Run 保留，INITIAL FAIL→FULL REVERIFY PASS 可取后者，INITIAL FAIL→PARTIAL PASS 仍取 FAIL，INITIAL PASS→FULL/PARTIAL FAIL 均取 FAIL；无效新 Run 只记缺口，不能任意挑选旧结论。
 - **REVERIFY 身份**：`reverify_of` 指向原 Run；每条新 Run-Case 必须与原 Run 中同 Case 明细的 AC/Cell 一致，原 Run 可含其他 Case，复验可选子集但不得改变身份。跨轮原 Run 只作身份索引，当前判定和 credit 只来自本轮有效 Run（跨轮未复现的复验例外：新轮当前判定记为 FAIL，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，本轮 `retest_outcome=NO_REPRO` 的复测 Run 是本轮实测依据，旧轮证据只经台账 RR 条目引用归格、不计本轮执行覆盖分子；引用旧轮 PASS/FAIL 结论而不在本轮执行才是跨轮拼接）。
 - **证据与次关联**：证据可复用，但每次复用须映射到相同事实支持的断言；多条件同时命中时，次 AC 只有在结果能区分其独立贡献或另有独立可观察断言时才可挂接，若结果已能由主条件完全解释，只归主因，不得叠加次规则 credit。改 S-ID、报告目录或文件名均不改变 Case 身份。
-- **引用决定证据分类**：凡被计划 Run-Case、Case 状态、AC 判定、报告主证表或覆盖分子引用的证据，均为计划关联证据，必须完整归格；事后改标 `UNMAPPED_OBSERVATION` 或撤销声明不能豁免。只有 run_kind=EXPLORATORY、Case/AC/Cell=N/A 且无任何计划引用的观察，才是合法 UNMAPPED_OBSERVATION；非 EXPLORATORY 且完全无计划引用的普通附件记 UNREFERENCED_ARTIFACT，也不得提供 credit，但同样不机械改变三态。任何附件一旦被计划引用即自动重归待归格证据，映射不全为孤儿、零 credit，充作主证则 INTERIM。
+- **引用决定证据分类**：凡被计划 Run-Case、Case 状态、AC 判定、报告主证表或覆盖分子引用的证据，均为计划关联证据，必须完整归格；事后改标 `UNMAPPED_OBSERVATION` 或撤销声明不能豁免。只有 run_kind=EXPLORATORY、Case/AC/Cell=N/A 且无任何计划引用的观察，才是合法 UNMAPPED_OBSERVATION；非 EXPLORATORY 且完全无计划引用的普通附件记为 UNREFERENCED_ARTIFACT，也不得提供 credit，但同样不机械改变三态。任何附件一旦被计划引用即自动重归待归格证据，映射不全为孤儿、零 credit，充作主证则 INTERIM。
 - **阻塞与探索**：已点名的复杂/高风险分支必须有 Cell/AC/Case 或合法 EXCLUDED 依据；GATE_BLOCKED 挂在具体 Case，保留归因、解除条件和残余风险。探索发现属于当前范围且确认需要新增覆盖时，转生成侧评审并列探索转化债务，未转化前不得宣称该域覆盖完整；候选未选项不冒充 OMITTED。
 - **CLOSED 与报告解耦**：CLOSED=全义务已逐项对账（已执行、合法归因或如实登记执行偏差）+ AC/Case 均终态或有归因 GATE_BLOCKED、判定登记完成、缺口已记录、保底报告已签发；全量对账不等于全部执行，证据完整性影响三态，不作为额外 CLOSED 条件。未对账，或存在执行偏差但未登记，不得 CLOSED；无执行偏差时登记「无」。执行期新发现设计缺 Cell/Case 时登记生成缺陷，能映射则映射并归因，不能修复则 INTERIM+CLOSED，不制造无出口。仍 READY 的 Case 先续跑，无法续跑则转有归因 BLOCKED后再报告。
 
@@ -113,7 +113,7 @@ Case 先聚合自身全部计划断言，AC 再聚合所有以它为**主或次 
 | 无上述，任一 SKIP_EVIDENCED | ⏭️ | 可闭合并可按原三态 FINAL，但不计执行覆盖，不宣称领域验证完整 |
 | 全部相关计划断言均 PASS | ✅ | 只有这一情形允许 AC PASS；次断言失败或未闭合不得豁免 |
 
-报告三态同时检查**计划 AC 与计划 Case 两个集合**：任一 PARTIAL、OMITTED/BUDGET_EXHAUSTED、轮次交付门禁任一项未过、映射/主证要件缺口、未关闭 ❓（NEEDS_CLARIFICATION）/⚠️（REVISION_REQUIRED）/🚫（PROHIBITED）治理事件或回测未更新当前判定、L1 动作被记 UNAUTHORIZED（执行偏离）或 L2 未请求即记、复测后未完成回写四件套或报告与当前判定表/台账不一致→INTERIM；尚待裁定的 HOLD_DECISION 条目要件缺失→INTERIM，要件齐→WITH-GAPS；任一合法外部 GATE_BLOCKED（UNAUTHORIZED 须附请求时间戳或明示禁止）→WITH-GAPS。FAIL/SKIP_EVIDENCED 不单独阻止 FINAL，但任一 AC 或 Case 的残余 GATE_BLOCKED/HOLD_DECISION 都不能被另一层 PASS 吞掉；FINAL 要求两层 GATE_BLOCKED 条目数为 0、PARTIAL 条目数为 0、尚待裁定的 HOLD_DECISION 条目数量为零且证据要件完整。基础未触率仍只按原 AC 公式计算。
+报告三态同时检查**计划 AC 与计划 Case 两个集合**：任一 PARTIAL、OMITTED/BUDGET_EXHAUSTED、轮次交付门禁任一项未过、映射/主证要件缺口、未关闭 ❓（NEEDS_CLARIFICATION）/⚠️（REVISION_REQUIRED）/🚫（PROHIBITED）治理事件或回测未更新当前判定、L1 动作被记为 UNAUTHORIZED（执行偏离）或 L2 未请求即记、复测后未完成回写四件套或报告与当前判定表/台账不一致→INTERIM；尚待裁定的 HOLD_DECISION 条目要件缺失→INTERIM，要件齐→WITH-GAPS；任一合法外部 GATE_BLOCKED（UNAUTHORIZED 须附请求时间戳或明示禁止）→WITH-GAPS。FAIL/SKIP_EVIDENCED 不单独阻止 FINAL，但任一 AC 或 Case 的残余 GATE_BLOCKED/HOLD_DECISION 都不能被另一层 PASS 吞掉；FINAL 要求两层 GATE_BLOCKED 条目数为 0、PARTIAL 条目数为 0、尚待裁定的 HOLD_DECISION 条目数量为零且证据要件完整。基础未触率仍只按原 AC 公式计算。
 
 ### 派生度量（不与基础三度量混用）
 

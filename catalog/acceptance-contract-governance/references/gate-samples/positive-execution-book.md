@@ -4,7 +4,7 @@
 - 执行就绪：READY_TO_EXECUTE（本样例无门槛项，含下方简化 AC 表，演示执行控制条款）；图标计数=按任务书 §3 状态列与登记表统计。
 - 拟人身份：归档员为完成票据归档，从待发清单连续执行选择→复核→提交→详情回显；最终给出完成/失败/受阻定性结论。
 - DOC/AUDIT 只在独立覆盖审计区，不进产品 AC、场景矩阵或需求验证分子。
-- 缺陷摘要包含 persona+业务目标+真实入口+实际/预期结果；控制台/日志先记 TECH-OBS，关联入口失败才形成 UAT ❌（FAIL）。
+- 缺陷摘要包含 persona+业务目标+真实入口+实际/预期结果；控制台/日志先记为 TECH-OBS，关联入口失败才形成 UAT ❌（FAIL）。
 - 冻结快照哈希：`<hash>`；运行时规范外部依赖=0。
 - Execution-Contract：writerId、leaseEpoch、fencingToken=leaseEpoch、acquiredAt、leaseExpiresAt、heartbeatAt、状态源、未登记判定、READY/WAITING/BLOCKED/DONE、预算、新鲜观察、一次性收判、报告字段。
 - 断点完整字段：AC-ID、queue、scope、currentStep、intent、acceptanceSignal、dependencies、blockCause、releaseCondition、resumeAfter、attemptCount、retryLevel、lastObservation、budgetUsed、sideEffectIds、idempotencyKeys、dataBaseline、reconciliationSource、nextAction、evidenceRefs、unregisteredJudgements。
@@ -12,8 +12,8 @@
 - 接管：CAS 新 epoch→枚举并迁移 pending triggerId→权威源核副作用→续跑；旧包安全重登记；无法迁移则相关 WAITING 转 BLOCKED 并出 INTERIM 保底报告。
 - 授权：三层——L1 任务书自带授权=只读导航、指定测试对象写入（前缀内）与报告根写入、清场本轮对象，启动即生效先干后记；L2 专项确认=优雅重启（具名对象+窗口+在途检查+恢复方式），不确认不执行；L3 恒定禁止=secrets 明文（仅提供方受控注入）、裸杀、共享删除；开局先出授权对账卡。
 - 阻塞：按 ACTION/AC/SCENARIO/DOMAIN/GLOBAL 取最小范围；凭据失效只移动相关 AC 至 BLOCKED，独立 READY 继续。
-- 有限归因：两次无进展后换层、换路径并达到单项预算，且有原始错误/时间戳/步骤记录，可判 UNREACHABLE；观测失败有原始错误或结构化尝试记录，可判 OBSERVABILITY_BLOCKED。
-- 预算：成本护栏不是停止令，到达阈值只记检查点并继续；仅真实成本上限耗尽才把剩余 READY/WAITING 逐项转 BUDGET_EXHAUSTED（附消耗记录），确认 READY=0、WAITING=0，再出 INTERIM 并 CLOSED。
+- 有限归因：两次无进展后换层、换路径并达到单项预算，且有原始错误/时间戳/步骤记录，可判定为 UNREACHABLE；观测失败有原始错误或结构化尝试记录，可判定为 OBSERVABILITY_BLOCKED。
+- 预算：成本护栏不是停止令，到达阈值只记检查点并继续；仅真实成本上限耗尽才把剩余 READY/WAITING 逐项转为 BUDGET_EXHAUSTED（附消耗记录），确认 READY=0、WAITING=0，再出 INTERIM 并 CLOSED。
 - 批次表（默认一场景一批）：
 
 | 批次 ID | 场景 | 范围（S/AC/Case） | 进入条件 | 退出条件 | 判定点与产物 |
@@ -22,7 +22,7 @@
 | B-02 | S2 回调核对 | S2；AC-DEMO-002；CASE-002 | B-01 已退出 | 同上，并写下一批 next_action | evidence/AC-DEMO-002/；execution-log#batch |
 
 - driver：`type=external_trigger`；`resume_prompt=轮次 <ID>｜报告根 <path>｜execution-log <path>/execution-log.md｜读断点后继续，不重新规划、不重复授权、不重跑已判定项`；`cadence=每 30 分钟或上一回合结束事件`；`owner=宿主调度`；`fallback=PAUSED_AT_TURN 并报已暂停·未闭合`；PREFLIGHT 已创建并验证触发器（triggerId、下次触发时间、验证证据），失败即改 self_loop。
-- 持续推进：仍有 READY 批次且剩余项不全是系统事件 WAITING 时不得结束回合；回合只允许五种结束——「全部批次退出 / 仅剩系统事件 WAITING / 硬停止（L3 或通道不可用须全部剩余项受影响）/ 宿主强制中断 / driver 已物化并验证且下一回合触发已登记的调度续跑」，其余记 `EARLY_EXIT` 并降 INTERIM，未补救前不得 CLOSED。本样例按第 ⑤ 种结束回合：触发器已物化、下一回合触发已登记、七项字段齐，属合法调度续跑。
+- 持续推进：仍有 READY 批次且剩余项不全是系统事件 WAITING 时不得结束回合；回合只允许五种结束——「全部批次退出 / 仅剩系统事件 WAITING / 硬停止（L3 或通道不可用须全部剩余项受影响）/ 宿主强制中断 / driver 已物化并验证且下一回合触发已登记的调度续跑」，其余记为 `EARLY_EXIT` 并降为 INTERIM，未补救前不得 CLOSED。本样例按第 ⑤ 种结束回合：触发器已物化、下一回合触发已登记、七项字段齐，属合法调度续跑。
 - 迟发依赖：记录影响与解除条件，聚合通知，不打回整书。
 - Final-Report-Gate：FINAL、FINAL-WITH-GAPS、INTERIM 分支分别核验；格式失败仍签保底报告。
 - 状态反例：自主全 ✅（PASS）且 READY=WAITING=0、无 ⏸️（HOLD_DECISION）/GATE_BLOCKED/控件缺口→FINAL；任一 MACHINE PARTIAL→INTERIM；HOLD_DECISION 缺待定性/默认建议→INTERIM。
