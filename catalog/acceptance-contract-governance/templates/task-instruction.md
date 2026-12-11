@@ -13,7 +13,7 @@
 - 对账摘要：需求 N 条→覆盖 K/⏭️ P/⏸️ Q/纯未覆盖 0
 - 组合覆盖摘要：启用 coverage profile 时填必需 Cell M→计划 Case C；仅全任务所有 AC 均无客观触发才整书 N/A并逐项留证明，任一 AC 触发即启用，其余独立 AC 以隐式单格简并；禁止先定 Case 数量倒推覆盖
 - 执行就绪：`<READY_TO_EXECUTE|PARTIAL_READY|NEEDS_CLARIFICATION|REVISION_REQUIRED|PROHIBITED|GATE_BLOCKED>`；图标计数=`○/⏭️/⛔/🚫/❓/⚠️/📝/🔧`；任一未关闭 ❓（NEEDS_CLARIFICATION）/⚠️（REVISION_REQUIRED）/🚫（PROHIBITED）或缺归因 ⛔（GATE_BLOCKED）不得标 READY_TO_EXECUTE
-- 文档可执行性闸（按顺序取首个命中）：`REVISION_REQUIRED`=有未关闭 REVISION_REQUIRED；`NEEDS_CLARIFICATION`=有未关闭 NEEDS_CLARIFICATION；`PROHIBITED`=有未关闭 PROHIBITED；`GATE_BLOCKED`=GATE_BLOCKED 缺归因/解除条件或全部剩余项受阻；`PARTIAL_READY`=仅有归因的局部 GATE_BLOCKED，独立 ○（PLANNED）可执行；`READY_TO_EXECUTE`=全部可执行项 PLANNED 且无阻断。未关闭 NEEDS_CLARIFICATION/REVISION_REQUIRED/PROHIBITED 前，受影响范围不得开测。
+- 文档可执行性闸（按顺序取首个命中，命中项的值即 `执行就绪` 的取值）：任一 REVISION_REQUIRED 未关闭时为 `REVISION_REQUIRED`；任一 NEEDS_CLARIFICATION 未关闭时为 `NEEDS_CLARIFICATION`；任一 PROHIBITED 未关闭时为 `PROHIBITED`；GATE_BLOCKED 缺归因/解除条件或全部剩余项受阻时为 `GATE_BLOCKED`；仅有归因的局部 GATE_BLOCKED 且独立 ○（PLANNED）可执行时为 `PARTIAL_READY`；全部可执行项为 PLANNED 且无阻断时为 `READY_TO_EXECUTE`。未关闭 NEEDS_CLARIFICATION/REVISION_REQUIRED/PROHIBITED 前，受影响范围不得开测。
 - 报告根：`<获准 report-root>`；产物 profile：`<布局/扩展>`，不得降低本任务书安全、主证和三态约束
 - 授权梯度：L1 任务书自带授权=<业务写入/沙箱消息/会话切换/声明通道造数/声明角色别名内的第二账号或提权/声明配置项内可回滚的远端配置/报告与台账写入/台账状态迁移写入/跨轮待办写入与条目关闭/补测重跑与路径切换/清场本轮对象/范围内 G0 探索/报告签发与重签/轮次门禁自检与收口回执/生产纯只读导航>，启动即生效、先干后记；L2 专项确认=<优雅重启（恒 L2，自动执行须执行前取得授权）/超阈值补数/跨轮台账改写（改写历史事实）/真实外部效果（非真实客户且可撤回）/未声明的账号或配置项与不可回滚的配置变更>，不确认不执行；L3 恒定禁止=<secrets 明文与改写删除密钥源/裸杀/生产副作用/发布部署/共享删除/目录外写/代码或任务书修改/被测项目与任务书仓库的 git/真实客户通知与交易>，任何指令不授予；泛化的开始测试指令不授予 L2/L3，具名 L2 授予、整档授予或头部预授予视为当轮确认；L2 异步请求不等待，默认按替代路径推进。
 - L2 预授予清单：<操作者点名的具名 L2 项｜对象/范围｜窗口｜来源=操作者原话或书面指令>；无则写「无」。生成侧只转录操作者点名的项，不得自拟；回执单列提示审阅；L3 项不得出现，L3 的任何预授予无效。操作者一句话整档授予时写「整档（来源=操作者原话）」，范围以 §2.1 逐项列明的 L2 行为界。
@@ -267,7 +267,7 @@ AI/LLM 类优先使用 golden set；未建时标人工判定并给核对要点�
 
 ### 报告判定输入（缺口决定 INTERIM，不反向阻止 CLOSED）
 
-- [ ] 入口证据已登记：UI PASS 的该形态主证（GUI=截图/DOM，TUI/CLI=终端读屏/输出，人类 API=调用方可见响应+最终业务结果）判定时已落 evidence/ 并可反查，未归档一律 PARTIAL；UI PASS=0 时写 N/A+理由；UI PASS>0 且主证不足 100% 时降 INTERIM；MACHINE 核契约；DOC 只进独立 coverage-audit。
+- [ ] 入口证据已登记：UI PASS 的该形态主证（GUI=截图/DOM，TUI/CLI=终端读屏/输出，人类 API=调用方可见响应+最终业务结果）判定时已落 evidence/ 并可反查，未归档一律 PARTIAL；UI PASS 条目数为 0 时写 N/A+理由；UI PASS 条目数大于 0 且主证不足 100% 时降 INTERIM；MACHINE 核契约；DOC 只进独立 coverage-audit。
 - [ ] 页面清单、计划控件 P/O/S/G、场景、G0/SBTM、计划 B 点、方法和基础覆盖三行有对账；启用 profile 时另有 Cell/Case/Run-Case 归格与派生度量；所有计划判定引用证据必须归格，合法无计划引用探索观察除外；任一 PARTIAL 均 INTERIM。
 - [ ] FAIL/HOLD_DECISION 分别登记已定性/待定性缺陷；缺陷修复不作为停止前置。
 - [ ] 造数、副作用 ID、幂等键、清场债务、恢复对账和传输清单已登记；未授权清理不执行。
@@ -288,14 +288,14 @@ AI/LLM 类优先使用 golden set；未建时标人工判定并给核对要点�
 11. SINGLE_WRITER 默认保留逻辑四态、长窗 WAITING、一次性收判、超时和最小断点，可原地续跑，不另出书/重复授权；按 §0.4 批次表串行执行，前批退出即进入下一批，每回合收尾写七项 `batch= / state= / next_action= / resume= / remaining_obligations= / evidence_landed= / cleanup_debt=`，driver 不可用时写 `PAUSED_AT_TURN`，活动状态不得 CLOSED，只报已暂停·未闭合，不得写完成；仍有 READY 批次时不得结束回合，违反记 `EARLY_EXIT`；无租约/CAS/多写者接管。只有真实并行/外部接管且头部为 PARALLEL_UNATTENDED 时，才使用已内联扩展契约。
 11b. 入口纪律：按 §3.E 的入口标识与入口形态执行，执行期不得更改；入口不可驱动记为 GATE_BLOCKED 并留证，不换通道；交互保真断言用真实输入事件，公开 UI 驱动语义须带同一渲染控件与五项等效证明，直接调用组件内部方法不算 UI 操作；DOM 合成事件不得作其主证；证据类型与入口形态不一致、或接口代做后补回显，即降 PARTIAL。
 11c. 执行循环按「想→核→做→记→对」：探索型未知点先写探索计划卡再动手，动作前做状态核查、不符才界面复位，判定同时刻记账，失败即记失败日志，批次退出前核对三本账；探索型 GATE_BLOCKED 归因须能指到计划卡三条路径记录（路径 3 可为排除依据）。
-11d. 判非 PASS 前按终态论证（FAIL 三关加矩阵、非豁免 GATE_BLOCKED 三关加四问、PARTIAL 补证、HOLD_DECISION 规范关）；换维后不复现不等于通过，转为 PASS 须有非产品归因与证据，无法归因者按疑似间歇重复后判定为 FAIL 或 PARTIAL 并标疑似间歇，其 AC 不得 PASS；默认归因不是产品。
+11d. 判非 PASS 前按终态论证（FAIL 三关加矩阵、非豁免 GATE_BLOCKED 三关加四问、PARTIAL 补证、HOLD_DECISION 规范关）；换维后不复现不等于通过，转为 PASS 须有非产品归因与证据，无法归因者按疑似间歇重复后判定为 FAIL 或 PARTIAL 并标疑似间歇，其 AC 不得判为 PASS；默认归因不是产品。
 12. OMITTED 逐项记录原操作、未做原因、补做尝试（未尝试则如实标执行偏离）与无法补做依据（条件和预算仍具备时写 N/A，不伪造外部阻碍），不得批量归因；外部不可达/未授权/观测受限/延期/预算耗尽改归对应 GATE_BLOCKED 类。先补不依赖外部条件的独立项，不能补则任务单+INTERIM，可 CLOSED。UNREACHABLE 只需两次无进展+换层+换路径/排除依据+单项预算+原始记录（即计划卡三路径：路径 1 两次无进展+换层、路径 2 换路径尝试、路径 3 再尝试或排除依据）。
 13. 自残闸：cancel/stop/重启/接管性发送前查在途、选最小动作、评估不动手选项；错误后 60 秒禁中断。裸杀永远禁止，secrets 仅受控注入。
 14. 控件 P 执行前锁定；获接受 DEFERRED 进 S，其余未操作计划项进 G=P−O−S 并逐控件归因；禁止事后改列抽样或 S。控件数量只作审计，不代替旅程完成。
 15. 每域技术巡检按适用性执行；控制台/网络/日志/内部状态先记 TECH-OBS，无 persona 入口失败关联不得形成 UAT FAIL。
 16. 每场景结束写「persona+业务目标+实际连续路径+完成/失败/受阻+用户可见结果+主证」，再按 Final-Report-Gate 出报告。
 17. 启用 coverage profile 时，Run 主表一行一次执行且 Run-ID 唯一；Run-Case 明细一行一个 Run×Case，逐断言 verdict/证据，联合键唯一；Case 状态表记 currentRun/N/A。PASS/FAIL/PARTIAL/HOLD_DECISION 要实际 Run-Case，SKIP_EVIDENCED 要存在性证据，GATE_BLOCKED 可以无执行 Run但要有归因证明和解除条件。
-18. 同一 Case 以本轮同环境同判据的最新完整 FULL 有效 Run-Case 作基线（`retest_outcome=NO_REPRO` 或 `INVALID` 的复测 Run 不参与基线选择；跨轮未复现时新轮当前判定记为 FAIL，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，本轮 NO_REPRO 复测 Run 为本轮实测依据）；REVERIFY 以 reverify_of 核原 Case/AC/Cell。较晚 PARTIAL 只补充或降级：部分 PASS 不整体翻绿，部分 FAIL 必须覆盖旧 PASS 并阻止 Case/AC PASS，无完整基线时部分 PASS 只能 PARTIAL。AC 聚合主/次所有断言，次失败不得判 AC PASS；任一残余 GATE_BLOCKED/HOLD_DECISION 不得被其他 PASS 吞没，MIXED 必须附完整 cause 集合，缺明细保守 INTERIM。场景重排不改 Case，计划引用证据必须归格，UNMAPPED_OBSERVATION 仅限无任何计划引用的 EXPLORATORY，普通无引用附件记 UNREFERENCED_ARTIFACT，改标签不能豁免。
+18. 同一 Case 以本轮同环境同判据的最新完整 FULL 有效 Run-Case 作基线（`retest_outcome=NO_REPRO` 或 `INVALID` 的复测 Run 不参与基线选择；跨轮未复现时新轮当前判定记为 FAIL，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，本轮 NO_REPRO 复测 Run 为本轮实测依据）；REVERIFY 以 reverify_of 核原 Case/AC/Cell。较晚 PARTIAL 只补充或降级：部分 PASS 不整体翻绿，部分 FAIL 必须覆盖旧 PASS 并阻止 Case/AC PASS，无完整基线时部分 PASS 只能 PARTIAL。AC 聚合主/次所有断言，次失败不得判 AC 为 PASS；任一残余 GATE_BLOCKED/HOLD_DECISION 不得被其他 PASS 吞没，MIXED 必须附完整 cause 集合，缺明细保守 INTERIM。场景重排不改 Case，计划引用证据必须归格，UNMAPPED_OBSERVATION 仅限无任何计划引用的 EXPLORATORY，普通无引用附件记 UNREFERENCED_ARTIFACT，改标签不能豁免。
 19. 轮次以任务书为单位（轮次 ID=任务书 ID，每次生成任务书即一轮的开始，命名不同即不同轮次）：启动时在轮次索引填启动时间与报告根；执行中断按最小断点在同轮同报告根续跑，不重新生成任务书、不重复授权；轮中被测构建变更登记偏离，任务书内容变更须由生成侧重新生成新命名任务书开新轮；签发前逐项核轮次交付门禁 RG1 至 RG10 并把结果写报告头，派生 `轮次闭合状态`，在轮次索引填运行状态、报告状态与闭合状态；收口回执末行写 `轮次闭合状态=<值>`，未闭合只写「已收口·未闭合」（活动 `PAUSED_AT_TURN` 只写「已暂停·未闭合」且不得 CLOSED；未补救 `EARLY_EXIT` 与未消费调度续跑同样不得 CLOSED）并列未闭合项与关闭事件，不得标记完成。
 
 ### 执行账本规格（行写入 execution-log、defects.md、coverage-table 与当前判定表；任务书本体不改；分组摘要不算对账）
@@ -316,7 +316,7 @@ AI/LLM 类优先使用 golden set；未建时标人工判定并给核对要点�
 - 不可逆动作先按 §2.1 与三层授权表逐项定层：共享删除与真实客户通知属 L3 恒不执行；沙箱测试消息与声明内可回滚的远端配置属 L1；超阈值补数、声明范围之外的账号或配置属 L2。可恢复性证明只决定执行顺序与清场，不授予也不放宽授权。
 - 三本账（义务/Case/缺陷）逐对象对账：行数等于计划对象数，或 N=0、不适用时有一行说明；缺失或未逐对象对账，不得 CLOSED。本闸不改变硬停止与保底路径，紧凑行或聊天版内联行即满足。
 - 判定变更原因枚举 NEW_EVIDENCE/CORRECTION/RULING；失败归因枚举 DATA/STATE/ENTRY/PARAM/CRITERIA/DEPTH/ENV/AUTH/PRODUCT，候选 ID 形如 F-批次-序号。
-- 非 PASS 论证闸（按终态分别论证：FAIL 过三关并另需探测矩阵；非豁免 GATE_BLOCKED 过三关并答四问；PARTIAL 有补证尝试或 N/A 理由；HOLD_DECISION 过规范关；GATE_BLOCKED 豁免类归因按各自证明）：①反证关——在任务书指定前置与冻结入口形态之内做附加探测，至少换一维重试（换数据样本、对象状态或参数；换入口仅限纠正到任务书冻结的入口）；换维后不复现不等于通过：候选转为 PASS 必须写明非产品归因与证据（原样本违反 AC 前置、调错入口、判据读错）并锚到冻结判据，无法归因的按疑似间歇重复到可算复现率后判定为 FAIL 或 PARTIAL 并标疑似间歇，其 AC 不得 PASS；负向、边界与安全 AC 的失败样本即判据对象，换正例通过不算自纠正；②规范关——任务书判据、设计文档（以任务书头部声明的快照为准）、接口或页面规范三方对齐；不一致先登记冲突行并把待定性缺陷入库，相关 AC 实测后判定为 HOLD_DECISION，任务书判据本身写错才记为 REVISION_REQUIRED，不判产品失败；③归因关——先归 DATA/STATE/ENTRY/PARAM/CRITERIA/DEPTH/ENV/AUTH 并排除后才归 PRODUCT。探测矩阵：数据≥2 组、状态≥2 种、入口 1 次 DTO 或路由核对、参数按 DTO 字段逐项（GUI/TUI/CLI 按表单字段或命令参数逐项）、判据 1 次三方对齐，不适用写 N/A 加类别与理由（对象无状态、只读查询等），未能探测不算 N/A，该 AC 只判定为 PARTIAL 并记下受阻维度的归因；缺记录不得判定为 FAIL。RR 必含反证段与五维核对，反证带证据文件。报告写反证覆盖率（合规检查，必须 100%，FAIL 为 0 时写 N/A）与候选去向分布（由候选表直接计数）。
+- 非 PASS 论证闸（按终态分别论证：FAIL 过三关并另需探测矩阵；非豁免 GATE_BLOCKED 过三关并答四问；PARTIAL 有补证尝试或 N/A 理由；HOLD_DECISION 过规范关；GATE_BLOCKED 豁免类归因按各自证明）：①反证关——在任务书指定前置与冻结入口形态之内做附加探测，至少换一维重试（换数据样本、对象状态或参数；换入口仅限纠正到任务书冻结的入口）；换维后不复现不等于通过：候选转为 PASS 必须写明非产品归因与证据（原样本违反 AC 前置、调错入口、判据读错）并锚到冻结判据，无法归因的按疑似间歇重复到可算复现率后判定为 FAIL 或 PARTIAL 并标疑似间歇，其 AC 不得判为 PASS；负向、边界与安全 AC 的失败样本即判据对象，换正例通过不算自纠正；②规范关——任务书判据、设计文档（以任务书头部声明的快照为准）、接口或页面规范三方对齐；不一致先登记冲突行并把待定性缺陷入库，相关 AC 实测后判定为 HOLD_DECISION，任务书判据本身写错才记为 REVISION_REQUIRED，不判产品失败；③归因关——先归 DATA/STATE/ENTRY/PARAM/CRITERIA/DEPTH/ENV/AUTH 并排除后才归 PRODUCT。探测矩阵：数据≥2 组、状态≥2 种、入口 1 次 DTO 或路由核对、参数按 DTO 字段逐项（GUI/TUI/CLI 按表单字段或命令参数逐项）、判据 1 次三方对齐，不适用写 N/A 加类别与理由（对象无状态、只读查询等），未能探测不算 N/A，该 AC 只判定为 PARTIAL 并记下受阻维度的归因；缺记录不得判定为 FAIL。RR 必含反证段与五维核对，反证带证据文件。报告写反证覆盖率（合规检查，必须 100%，FAIL 为 0 时写 N/A）与候选去向分布（由候选表直接计数）。
 - 先想后判：遇到问题先归类并列出至少两个可能原因，逐个排除后再定去向，不得一次观察就定终态。去向理由必填：候选行写清为什么是这个终态而不是别的、还剩什么没试。
 - GATE_BLOCKED 前四问：入口、参数、状态用对了吗；在界面与契约之间换过层吗；授权真的没有吗（任务书默认与 L1 清单）；观测通道都试过吗。不适用项写 N/A 加理由视为答全；答不全不得据此收口，先退回候选继续；到批次退出或收口仍未完成时，该 AC 仍记为 GATE_BLOCKED 并附归因、另登记执行偏离；探索型 GATE_BLOCKED 另需计划卡三条路径；授权类候选的反证形态=默认替代路径尝试。GATE_BLOCKED 豁免类归因（DEFERRED、OMITTED、BUDGET_EXHAUSTED、明示禁止、通道三选一、任务书期与挂链 GATE_BLOCKED、缺 RR 或复测不成立的 GATE_BLOCKED）按各自证明，不适用三关与四关。
 - PARTIAL 前必须补证：至少一次补证或换层复测并记录；N/A 理由仅限前置状态不可重建（含 RR 待补且原状态不可复现）、替身结果、观测通道不可用，判定时未留证不是 N/A 理由、须重跑补证；首次判定为 PARTIAL 时补证未发生不算能补未补，批次退出前须完成补证或登记 N/A；能补未补=执行偏离，不得用 PARTIAL 收尾；探测矩阵某一维受阻同样只判定为 PARTIAL，并记下受阻维度的归因。
@@ -398,7 +398,7 @@ HOLD_DECISION 挂起判定，不挂起实测/READY/报告；不得把「我没�
 ### 9.1 覆盖公式与逐需求对账（冻结公式）
 
 - 需求覆盖率=本轮实际发生产品验证的需求条目数/需求条目总数；仅当至少一个承接 AC 本轮为 PASS/FAIL/PARTIAL/HOLD_DECISION 才计入，设计期覆盖桶或全 GATE_BLOCKED 不计；SKIP_EVIDENCED 不计。
-- UI 证据覆盖率=有判定时对应入口主证的 UI PASS 数/UI PASS 数；UI PASS=0 时 N/A+理由，大于 0 且不足 100% 时 INTERIM。
+- UI 证据覆盖率=有判定时对应入口主证的 UI PASS 数/UI PASS 数；UI PASS 条目数为 0 时 N/A+理由，条目数大于 0 且不足 100% 时 INTERIM。
 - 未触率=归因审计后仍为 GATE_BLOCKED 的唯一 AC 数/AC 总数；GATE_BLOCKED 六类归因全计，只有补测后不再 GATE_BLOCKED 才剔除；AC 总数为 0 时 N/A+理由。
 - 启用 coverage profile 时另算：必需格归格率=有主 Case 的必需 Cell/必需 Cell（生成期 100%）；计划子用例执行覆盖率=当前有效 Run-Case 有本轮有效产品验证的唯一计划 Case/计划 Case（同 Case 多 Run 只计一次）；计划子用例闭合率=终态或 GATE_BLOCKED 六类归因的计划 Case/计划 Case（报告前置 100%）。高风险未覆盖格、孤儿证据数、探索转化债务逐条列出，分母 0=N/A+理由，不设产品质量及格线。
 
