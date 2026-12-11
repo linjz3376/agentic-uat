@@ -69,7 +69,7 @@ metadata:
       - 把任务书翻译成英文
 ---
 
-# 验收契约与测试任务指令文档治理（Acceptance Contract Governance）
+# 验收契约与测试任务书治理（Acceptance Contract Governance）
 
 ## Overview
 
