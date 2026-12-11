@@ -156,7 +156,7 @@ SKIP_EVIDENCED 可闭合 Case 但不计执行覆盖率，高风险未覆盖格�
 
 1. 任一未关闭 `⚠️ REVISION_REQUIRED` → `REVISION_REQUIRED`，受影响范围不得执行。
 2. 任一未关闭 `❓ NEEDS_CLARIFICATION` → `NEEDS_CLARIFICATION`，受影响范围不得执行。
-3. 任一未关闭 `🚫 PROHIBITED` → `PROHIBITED`，先移除、改范围或取得明确授权。
+3. 任一未关闭 `🚫 PROHIBITED` → `PROHIBITED`，先移除、改范围或改走替身/沙箱等效样例；恒定禁止项（L3）不得以授权解除。
 4. 任一 `⛔ GATE_BLOCKED` 缺归因/解除条件，或全部剩余可执行项均受阻 → `GATE_BLOCKED`。
 5. `⛔`（GATE_BLOCKED）均有归因和解除条件且仅阻塞自身作用域，至少一项 PLANNED 可执行 → `PARTIAL_READY`。
 6. 其余：全部可执行项为 PLANNED，至少一条真实 persona 产品旅程，SKIP_EVIDENCED 均有存在性证据 → `READY_TO_EXECUTE`。
@@ -169,8 +169,8 @@ SKIP_EVIDENCED 可闭合 Case 但不计执行覆盖率，高风险未覆盖格�
 
 报告头部必须含两值 `结论可用性=<CONCLUSION_USABLE|RETEST_REQUIRED>`，并附 12 图标计数：`✅/❌/◐/⏭️/⏸️/⛔/👀/❓/⚠️/🚫/📝/🔧`。按顺序取首个命中：
 
-1. 任一 `◐ PARTIAL`、活动 `👀 WAITING`、未关闭 NEEDS_CLARIFICATION/REVISION_REQUIRED/PROHIBITED、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、GATE_BLOCKED（归因 OMITTED/BUDGET_EXHAUSTED）、复测后未重签或报告与当前判定表/台账不一致，或报告状态为 INTERIM（含仅因轮次交付门禁未过） → `RETEST_REQUIRED`，报告状态按既有规则为 INTERIM。
-2. 任一 `⏸️ HOLD_DECISION` 缺待定性/默认建议，或 GATE_BLOCKED 缺六类归因 → `RETEST_REQUIRED`。
+1. 任一 `◐ PARTIAL`、活动 `👀 WAITING`、`PAUSED_AT_TURN` 待续、未关闭 NEEDS_CLARIFICATION/REVISION_REQUIRED/PROHIBITED、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、GATE_BLOCKED（归因 OMITTED/BUDGET_EXHAUSTED）、FAIL 缺三关或反证段、复测后未重签或报告与当前判定表/台账不一致，或报告状态为 INTERIM（含仅因轮次交付门禁未过） → `RETEST_REQUIRED`，报告状态按既有规则为 INTERIM。
+2. 任一 `⏸️ HOLD_DECISION` 缺待定性/默认建议，或 GATE_BLOCKED 缺六类归因或（非豁免类）缺四问答案或 N/A 理由，或 PARTIAL 缺补证尝试或 N/A 理由 → `RETEST_REQUIRED`。
 3. 无上述缺口，且报告状态为 FINAL 或 FINAL-WITH-GAPS → `CONCLUSION_USABLE`。FAIL 有完整证据时仍为可用结论，不因为产品失败而要求复测。
 
 复测（REVERIFY）必须实时落地：判定同时刻新建 Run，`run_kind=REVERIFY`、`reverify_of` 指向原 Run，Run-Case 明细逐断言写入。Case 当前判定按最新 FULL 有效基线更新（`retest_outcome` 为 `NO_REPRO` 或 `INVALID` 的复测 Run 不参与基线选择）：新基线写 `supersedes_run_id`，旧基线标 `history_status: SUPERSEDED` 并写 `superseded_by_run_id`；较晚 PARTIAL 只补充或降级当前判定，不建立替代链。历史 Run、证据和旧判定只追加保留、不删除不改写，但只有 `CURRENT` 记录参与当前覆盖率、当前结论和三态判定。字段与判定链见 `icon-governance.md` §9。复测成立须过有效性前置（原复现记录可得且前置可重建、复测构建已记录、变更依据可得），「未复现」不建立替代链、不改判为通过。

@@ -2,6 +2,10 @@
 
 > 仅保留近期版本与里程碑摘要；完整沿革见 git log。
 
+## 1.13.15 四主线精读与下沉收口批（与 SUA 3.13.15 同步）
+
+- 聚焦拟人操作、长链任务、自主决策、推敲论证全量精读并校准口径：修复 `coverage-metrics.md` PROHIBITED 误允许授权与结论可用性漏项、`task-instruction.md` / `project-instruction.md` §0.4 硬停止漏三类、§6 场景顺序与 `### 9.3` 错位、模板外链与 `failure_attribution` 漏列；理顺「窗口包」定义与非 PASS 三关分工；清理下沉批自引用与错节名。
+
 ## 1.13.14 行业规范对齐批（与 SUA 3.13.14 同步）
 
 - 模板目录迁至 `assets/`；`project-instruction.md` 改为继承 `task-instruction.md` 公共骨架（减 83% 重复）；新增 `evals/` 行为与触发评测基建。
