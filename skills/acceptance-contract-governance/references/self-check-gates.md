@@ -752,9 +752,8 @@ grep -nE 'ACTION|AC|SCENARIO|DOMAIN|GLOBAL|READY|WAITING|BUDGET_EXHAUSTED|OBSERV
    - ②仅剩系统事件 WAITING 且一次性收判已登记；
    - ③硬停止（L3 动作、安全 NO_GO、操作者显式停止、宿主真实成本上限；其中 L3 动作，或执行剩余项所需的通道不可用，仅当全部剩余项均受影响时才可结束回合）；
    - ④宿主强制中断（上下文压缩、会话被切断、宿主执行通道断开），此时写 `PAUSED_AT_TURN`；
-   - ⑤调度续跑（driver 已物化并验证，且下一回合触发已登记）。不属于这五种的结束记执行偏离 `EARLY_EXIT`，报告 INTERIM、轮次 UNCLOSED，未补救时 RG2/RG3 不过、补救后可过但报告仍 INTERIM；未补救（续跑完成并登记）前不得 CLOSED，补救后可 CLOSED 但报告仍 INTERIM。第
-   - ⑤ 种另有限制：本回合已推进全部可推进项且有真实进展才可用；相同 READY 项无新观察不得连续两次按第
-   - ⑤ 种结束；活动调度续跑不得 CLOSED 或 FINAL 系。进度汇报必须与继续执行同回合。
+   - ⑤调度续跑（driver 已物化并验证，且下一回合触发已登记）。不属于这五种的结束记执行偏离 `EARLY_EXIT`，报告 INTERIM、轮次 UNCLOSED，未补救时 RG2/RG3 不过、补救后可过但报告仍 INTERIM；未补救（续跑完成并登记）前不得 CLOSED，补救后可 CLOSED 但报告仍 INTERIM。
+   - 第 ⑤ 种另有限制：本回合已推进全部可推进项且有真实进展才可用；相同 READY 项无新观察不得连续两次按第 ⑤ 种结束；活动调度续跑不得 CLOSED 或 FINAL 系。进度汇报必须与继续执行同回合。
 6. 无 driver 或宿主强制中断时：写 `turn_boundary=PAUSED_AT_TURN`，对外只写「已暂停·未闭合」；活动 PAUSED_AT_TURN 不得 CLOSED、不得 FINAL 系，RG2 不得通过；只有续跑解除后才进入收口判定。
 7. 预算语义：到达阈值只触发检查点并继续；只有 L3、安全 NO_GO、操作者显式停止、宿主真实成本上限才停止；`BUDGET_EXHAUSTED` 只用于宿主真实成本上限并附真实消耗与剩余项，计划预算、时长或回合数不得作为 GATE_BLOCKED 或收口理由。
 8. 子代理 handoff：字段固定为 batch_id、scope、frozen_criteria_ref、auth_snapshot、obligation_subset、evidence_dir、judgment_table、exit_condition、next_batch；子代理只回结论、判定表与证据路径，主执行者保留总台账并核证据可反查。
