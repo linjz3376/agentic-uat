@@ -91,7 +91,7 @@ Q4 两源都合理，无法判断谁对？
 
 ### 异常候选与非 PASS 论证闸
 
-观察到与预期不符先登记异常候选（现象加数据、状态、入口、参数、判据五维快照），不得直接判定为 FAIL。候选依次过：①反证关——在任务书指定前置与冻结入口形态之内做附加探测，至少换一维重试（换数据样本、对象状态或参数；换入口仅限纠正到任务书冻结的入口）；换维后不复现不等于通过，转为 ✅（PASS）必须有非产品归因与证据，无法归因者按疑似间歇重复到可算复现率后判定为 FAIL 或 ◐（PARTIAL），负向、边界与安全 AC 的失败样本即判据对象；②规范关——任务书判据、设计文档（以任务书头部声明的快照为准）、接口或页面规范三方对齐，不一致先登记冲突行并把待定性缺陷入库，相关 AC 实测后判定为 ⏸️（HOLD_DECISION），任务书判据本身写错才记为 ⚠️（REVISION_REQUIRED）；③归因关——先归 DATA、STATE、ENTRY、PARAM、CRITERIA、DEPTH、ENV、AUTH 之一并排除，最后才归 PRODUCT。归因 PRODUCT 且探测矩阵（数据≥2 组、状态≥2 种、入口 1 次 DTO 或路由核对、参数按 DTO 字段逐项、判据 1 次三方对齐，不适用写 N/A 加理由）齐备才判定为 FAIL；未经三关的 FAIL 无效，按 PARTIAL 处理并补做。默认归因不是产品。GATE_BLOCKED、PARTIAL、HOLD_DECISION 按各自要件论证（非豁免 GATE_BLOCKED 三关加四问、PARTIAL 补证或 N/A 理由、HOLD_DECISION 规范关；GATE_BLOCKED 豁免类归因按各自证明），见 `execution-ledgers.md` §5。
+观察到与预期不符先登记异常候选（现象加数据、状态、入口、参数、判据五维快照），不得直接判定为 FAIL。候选依次过：①反证关——在任务书指定前置与冻结入口形态之内做附加探测，至少换一维重试（换数据样本、对象状态或参数；换入口仅限纠正到任务书冻结的入口）；换维后不复现不等于通过，转为 ✅（PASS）必须有非产品归因与证据，无法归因者按疑似间歇重复到可算复现率后判定为 FAIL 或 ◐（PARTIAL），对负向、边界与安全 AC，失败样本本身就是判据对象；②规范关——任务书判据、设计文档（以任务书头部声明的快照为准）、接口或页面规范三方对齐，不一致先登记冲突行并把待定性缺陷入库，相关 AC 实测后判定为 ⏸️（HOLD_DECISION），任务书判据本身写错才记为 ⚠️（REVISION_REQUIRED）；③归因关——先归 DATA、STATE、ENTRY、PARAM、CRITERIA、DEPTH、ENV、AUTH 之一并排除，最后才归 PRODUCT。归因 PRODUCT 且探测矩阵（数据≥2 组、状态≥2 种、入口 1 次 DTO 或路由核对、参数按 DTO 字段逐项、判据 1 次三方对齐，不适用写 N/A 加理由）齐备才判定为 FAIL；未经三关的 FAIL 无效，按 PARTIAL 处理并补做。默认归因不是产品。GATE_BLOCKED、PARTIAL、HOLD_DECISION 按各自要件论证（非豁免 GATE_BLOCKED 三关加四问、PARTIAL 补证或 N/A 理由、HOLD_DECISION 规范关；GATE_BLOCKED 豁免类归因按各自证明），见 `execution-ledgers.md` §5。
 
 ### 复现记录（每条 FAIL 一份，判定同时刻写入 defects.md 并随缺陷条目入跨轮台账，不等报告期）
 
