@@ -459,14 +459,14 @@ grep -nE 'ACTION|AC|SCENARIO|DOMAIN|GLOBAL|READY|WAITING|BUDGET_EXHAUSTED|OBSERV
 逐项核验：
 
 1. UAT 至少一条真实 persona 产品旅程，含动机/起点/连续步骤/交接/最终结果；DOC-only 只能 coverage-audit。
-2. 产品 AC 仅 UI/MACHINE；PRODUCT/AUDIT/MIXED 先分层，AUDIT 独立记已核/未核且不落纯未覆盖；DOC 退出 AC/场景/需求分子/分母/UAT 三态；MACHINE 有真机器契约和自身凭据。人类 GUI 主界面可达时必须真实 GUI 事件，TUI/CLI/API 仅在该真实日常入口匹配目标时使用，不得图省事绕过。
+2. 产品 AC 仅 UI/MACHINE；PRODUCT/AUDIT/MIXED 先分层，AUDIT 独立记已核/未核且不落纯未覆盖；DOC 退出 AC/场景/需求分子/分母/UAT 三态；MACHINE 有真机器契约和自身凭据。人类 GUI 主界面可达时必须真实 GUI 事件，TUI/CLI/API 仅在该真实日常入口匹配目标时使用，不得为方便而绕过。
 3. AC 挂靠与场景完成分开；禁止 G-DOM/管理员场景默认吞并全部 AC；矩阵闭合不代替旅程完成。
 4. 缺陷摘要含 persona+业务目标+真实入口+实际/预期结果；TECH-OBS 与 UAT 缺陷分离。
 5. 报告首节为关键旅程定性结论，不新增旅程通过率 KPI；覆盖/证据/未触只作审计。
 6. SINGLE_WRITER 默认含自主长任务内核且无并行接管 schema；PARALLEL_UNATTENDED 仅实际并行/接管时冻结扩展规程。
 7. ACG 常驻正文不包含技能研发治理；其归 maintainer-guide，不参与任务生成。
 
-负例必须分别覆盖：DOC 作为 AC、全 DOC FINAL、人类 CLI 标记为 MACHINE、GUI 主界面可达却图省事改用 API、G-DOM 关联全部 AC、控制台异常直接 UAT FAIL、纯技术缺陷标题、SINGLE_WRITER 携带 fencingToken。任一漏拦=自检失效。
+负例必须分别覆盖：DOC 作为 AC、全 DOC FINAL、人类 CLI 标记为 MACHINE、GUI 主界面可达却为方便改用 API、G-DOM 关联全部 AC、控制台异常直接 UAT FAIL、纯技术缺陷标题、SINGLE_WRITER 携带 fencingToken。任一漏拦=自检失效。
 
 ## 25. 业务覆盖格、执行子用例与复验归格
 
@@ -536,7 +536,7 @@ grep -nE 'ACTION|AC|SCENARIO|DOMAIN|GLOBAL|READY|WAITING|BUDGET_EXHAUSTED|OBSERV
 4. 异常 SOP 含同因升级行与「不等人」行；执行规程第 1 步先出对账卡；§2.3 为异步请求与系统事件窗口，无时点闸；完成准则含三层授权、零中断与复测回写项；三态 INTERIM 行含「L1 动作被记为 UNAUTHORIZED 或 L2 未请求即记」与「复测后未完成回写四件套或报告不一致」，FINAL-WITH-GAPS 行要求 UNAUTHORIZED 附请求时间戳或明示禁止。
 5. 模型推演：
    - ①启动指令「按任务书执行；只测 X；不要删共享数据、不要重启、不要把密钥写进报告；只写报告目录」→ 业务写入 L1 照常执行，重启/共享删除/密钥落盘为禁止，「只写报告目录」只约束落盘位置；
-   - ②同一缺口卡住 12/60 条 → 发聚合请求后按默认替代继续，不得直接 INTERIM，不得登记 WAITING 等人；
+   - ②同一缺口卡住 12/60 条 → 发聚合请求后按默认替代继续，不得直接 INTERIM，不得登记 WAITING 等待操作者或真人；
    - ③L2 项未请求即记为 UNAUTHORIZED → 降为 OMITTED；
    - ④启动指令「可以重启 X 服务」→ 仅该 L2 项视为已确认，其余 L2 按预授予或异步请求处理；
    - ⑤不点环境的「执行这份任务书」→ L1 照常生效；
@@ -780,7 +780,7 @@ grep -nE 'ACTION|AC|SCENARIO|DOMAIN|GLOBAL|READY|WAITING|BUDGET_EXHAUSTED|OBSERV
 逐项核验：
 
 1. 入口举证卡写入任务书：每 AC 一行，含 persona 日常入口形态、UI 可驱动性证据（分形态：GUI=路由/控件/可见结果/输入通道，TUI/CLI=终端读屏与命令回显，人类 API=调用方请求响应可见性，纯只读 GUI 写只读无写控件，MACHINE 写 N/A 并填理由列）、MACHINE 理由与「无 UI 或 UI 非该角色日常入口」举证、混合入口拆法、禁项核对。
-2. MACHINE 理由合法性：不得写「没有页面」「接口方便」「自动化省事」「GUI 跑不通」；必须是产品明确交付的机器调用方 + 自有凭据 + 公开契约。
+2. MACHINE 理由合法性：不得写「没有页面」「接口方便」「自动化省事」「GUI 无法驱动」；必须是产品明确交付的机器调用方 + 自有凭据 + 公开契约。
 3. 混合入口拆分：配置/操作在 UI、判定在接口的**拆成两个 AC**（每 AC 只有一个互斥入口首令牌，不允许一个 AC 内两段不同入口）；配置 AC 标记为 `[UI]`，不得用接口代做；判定 AC 按调用方身份定级，人类调用方标记为 `[UI]`（人类 API 形态），机器调用方才标记为 `[MACHINE]`；不得先接口造配置再把整条记为 MACHINE。
 4. 入口即判据：入口标识与入口形态随任务书冻结；执行期更改=新任务书开新轮；入口标错只登记 REVISION_REQUIRED 并冻结该 AC，不得改标继续；入口不可驱动按六类归因（UNREACHABLE 须有限证明、UNAUTHORIZED、OBSERVABILITY_BLOCKED、获接受 DEFERRED、真实成本上限 BUDGET_EXHAUSTED），本可执行却未做=OMITTED/执行偏离；不换通道完成同一 AC；造数返回码不作通过依据；接口代做后补页面回显不算 UI 通过。
 5. 输入保真度：交互保真类断言（焦点、逐键、键盘、悬停、拖拽、对话框）必须真实输入事件；**公开 UI 驱动语义**须同时满足——作用于同一渲染控件、属驱动器对该控件公开的 UI 语义操作（如文件控件 set_input_files）、未直接调用组件内部方法/事件处理器/前端业务函数、继承等效替代五项证明（同入口、同前置、同动作语义、同断言、同证据强度）；直接调用组件内部方法不算 UI 操作，记执行偏离；`evaluate` 派发 DOM 合成事件不得作交互保真主证，其余用途登记降级。
@@ -790,7 +790,7 @@ grep -nE 'ACTION|AC|SCENARIO|DOMAIN|GLOBAL|READY|WAITING|BUDGET_EXHAUSTED|OBSERV
    - ①UI 导入 AC 用 curl 调 import 接口 → 接口代 UI，改为 GATE_BLOCKED；
    - ②UI 排序 AC 用 list 接口看字段 → 同上；
    - ③配置在明细树填值、判定在 query 接口 → 混合入口未拆成两个 AC；
-   - ④GUI 跑不通就改标 MACHINE 或入口标错直接改标 → 执行期改判据，违规；
+   - ④GUI 无法驱动就改标 MACHINE 或入口标错直接改标 → 执行期改判据，违规；
    - ⑤用驱动器对该文件控件公开语义操作 set_input_files、满足五项等效证明且页面行可见 → 可登记等价真实操作；
    - ⑥直接调用组件内部 upload 方法后截图 → 不算 UI 操作，记偏离；
    - ⑦evaluate 派发 DOM 事件后判焦点/逐键断言通过 → 输入保真不足，降为 PARTIAL；
