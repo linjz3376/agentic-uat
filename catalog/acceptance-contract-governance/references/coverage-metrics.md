@@ -19,7 +19,7 @@
 
 **SKIP_EVIDENCED 不计入需求覆盖率分子**。SKIP_EVIDENCED 是「有证据的未实现/不适用」声明：它闭合该点（收官闸意义的终态归宿），但产品侧验证未发生，不构成覆盖率意义的落判。此细则把执行侧「有终态落判」操作化为「有产品验证落判」——两词之差即 38/45 与 45/45 之差。
 
-示例：45 条需求 = 覆盖 34 + ⏭️ 7 + ⏸️ 4 + 纯未覆盖 0 → 需求覆盖率 = (34+4)/45 = 84.4%；另 7 条 SKIP_EVIDENCED 为产品未实现，不压测试责任、也不垫覆盖率。
+示例：设计期四桶为 45 条需求＝覆盖 34＋⏭️ 7＋⏸️ 4＋纯未覆盖 0。若执行期落判为：覆盖桶 34 条均有产品 AC 判定、⏸️ 桶 4 条均已实测并判定为 HOLD_DECISION，则需求覆盖率＝(34+4)/45＝84.4%。另 7 条 SKIP_EVIDENCED 为产品未实现，不压测试责任，也不垫高覆盖率。
 
 分母为 0 → 写 N/A+理由；机算优先，工具缺失手工对账留痕。三指标仅作审计，报告首节必须逐关键 persona 写业务目标、实际连续旅程及完成/失败/受阻的定性结论，不新增旅程通过率 KPI。
 
@@ -59,9 +59,9 @@ AUDIT 条目不进入本节四桶，独立报告已核/未核数；MIXED 先拆�
    - 主表有而 U_D 无 = **漏标维度** → 返工；
    - U_D 有而主表无 = **幽灵标注** → 返工。
 
-裸正则只抓首号，会把 `201~218` 误读为单点 201、`203/204` 误读为 203；反例见 references/pitfalls.md「AC-ID 区间与并号裸正则展开」条。**本闸禁止裸正则上岗**（凡含正则的闸先一正一负活体测，见 SKILL.md Verification Checklist 总则）。
+只用首号匹配的正则会把 `AC-IMP-201` 至 `218` 这类区间误读为单点 201、把 `203/204` 误读为 203；反例见 `references/pitfalls.md`「AC-ID 区间与并号裸正则展开」条。**本闸禁止单条正则直接判定**：凡含正则的闸，先用一条正例和一条反例做活体测（见 `references/self-check-gates.md` 通用纪律②）。
 
-## 3.3 按需业务覆盖 profile：Cell、Case、Run 与证据
+### 3.3 按需业务覆盖 profile：Cell、Case、Run 与证据
 
 只要任一 AC 存在至少两个需联合判定的业务条件、显式判定表/状态转换、高风险组合、场景重分组，或需跨场景/复验归格，就必须在相应范围展开本节；触发看业务判定关系，不看 AC 文本拆分结果，禁止把联合判定拆成表面独立 AC 绕过。仅当全任务所有 AC 均无任一触发时才允许整书 N/A，并逐项留证明；混合任务中其余独立 AC 用隐式单格简并。业务维度、值和约束只存在于任务书实例，技能核心不得硬编码还款、权限、办单或任何行业字段。
 
@@ -93,7 +93,7 @@ ID 建议采用 `CELL-/CASE-/RUN-<域>-<序号>` 等稳定键，Case/Cell 不嵌
 - **Run 主表**：一行一次执行，`Run-ID | run_kind | reverify_of | retest_outcome | environment | criteriaHash | observed_at`；Run-ID 唯一，run_kind 仅 INITIAL/REVERIFY/EXPLORATORY，不写跨 Case 总 verdict；`retest_outcome` 复测 Run 必填（PASS/STILL_FAIL/PARTIAL/NO_REPRO/INVALID，非复测为 null）。
 - **Run-Case 明细**：一行一个 `Run-ID×Case-ID`，联合键唯一，记录主 AC/主 Cell、`AC-ID#assertion=verdict` 集合和证据；一个 Run 可服务多个 Case，但每个 Case 独立 verdict/evidence，禁止单行多值 Case 或共享一个总判定。Evidence 引用联合键+assertion，重复复用也须逐断言登记。
 - **Case 状态表**：`Case-ID | currentRun-ID/N/A | current verdict | proof/解除条件`。PASS/FAIL/PARTIAL/HOLD_DECISION 必须有实际 Run-Case 和对应主证（跨轮未复现的复验例外：新轮当前判定记为 FAIL，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，本轮 `retest_outcome=NO_REPRO` 的复测 Run 是本轮实测依据，旧轮证据只经台账 RR 条目引用归格、不计本轮执行覆盖分子；引用旧轮 PASS/FAIL 结论而不在本轮执行才是跨轮拼接）；SKIP_EVIDENCED 可以无产品执行 Run但须有存在性/通道证据；GATE_BLOCKED 可以 Run=N/A，以归因证明和解除条件闭合，DEFERRED/OMITTED 不得被迫伪造执行 Run。
-- **当前有效 Run 与部分复验**：同一冻结 Case、同环境和判据哈希下，以本轮 observed_at 最新且映射/主证要件完整的 **FULL 有效 Run-Case** 作为当前基线（`retest_outcome` 为 `NO_REPRO`/`INVALID` 的复测 Run 不参与基线选择）；用于整体替换基线的复验必须覆盖该 Case 全部计划断言。较晚 PARTIAL Run-Case 只补充或降级当前断言，部分 PASS 不得把旧 FAIL 整体翻绿，但任何有效部分 FAIL 必须覆盖旧 PASS 并阻止对应 Case/AC PASS，其他 PARTIAL/HOLD_DECISION/GATE_BLOCKED 也按优先级进入报告。Case 状态指针保留最新完整基线 Run，后续部分 Run-Case 和断言明细全部入台账；无完整基线时部分 PASS 只能形成 PARTIAL，不得伪装完整通过。所有 Run 保留，INITIAL FAIL→FULL REVERIFY PASS 可取后者，INITIAL FAIL→PARTIAL PASS 仍取 FAIL，INITIAL PASS→FULL/PARTIAL FAIL 均取 FAIL；无效新 Run 只记缺口，不能任意挑选旧结论。
+- **当前有效 Run 与部分复验**：同一冻结 Case、同环境和判据哈希下，以本轮 observed_at 最新且映射/主证要件完整的 **FULL 有效 Run-Case** 作为当前基线（`retest_outcome` 为 `NO_REPRO`/`INVALID` 的复测 Run 不参与基线选择）；用于整体替换基线的复验必须覆盖该 Case 全部计划断言。较晚 PARTIAL Run-Case 只补充或降级当前断言，部分 PASS 不得把旧 FAIL 整体翻绿，但任何有效部分 FAIL 必须覆盖旧 PASS 并阻止对应 Case/AC PASS，其他 PARTIAL/HOLD_DECISION/GATE_BLOCKED 也按优先级进入报告。Case 状态指针保留最新 FULL 基线 Run，后续部分 Run-Case 和断言明细全部入台账；无完整基线时部分 PASS 只能形成 PARTIAL，不得伪装完整通过。所有 Run 保留，INITIAL FAIL→FULL REVERIFY PASS 可取后者，INITIAL FAIL→PARTIAL PASS 仍取 FAIL，INITIAL PASS→FULL/PARTIAL FAIL 均取 FAIL；无效新 Run 只记缺口，不能任意挑选旧结论。
 - **REVERIFY 身份**：`reverify_of` 指向原 Run；每条新 Run-Case 必须与原 Run 中同 Case 明细的 AC/Cell 一致，原 Run 可含其他 Case，复验可选子集但不得改变身份。跨轮原 Run 只作身份索引，当前判定和 credit 只来自本轮有效 Run（跨轮未复现的复验例外：新轮当前判定记为 FAIL，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，本轮 `retest_outcome=NO_REPRO` 的复测 Run 是本轮实测依据，旧轮证据只经台账 RR 条目引用归格、不计本轮执行覆盖分子；引用旧轮 PASS/FAIL 结论而不在本轮执行才是跨轮拼接）。
 - **证据与次关联**：证据可复用，但每次复用须映射到相同事实支持的断言；多条件同时命中时，次 AC 只有在结果能区分其独立贡献或另有独立可观察断言时才可挂接，若结果已能由主条件完全解释，只归主因，不得叠加次规则 credit。改 S-ID、报告目录或文件名均不改变 Case 身份。
 - **引用决定证据分类**：凡被计划 Run-Case、Case 状态、AC 判定、报告主证表或覆盖分子引用的证据，均为计划关联证据，必须完整归格；事后改标 `UNMAPPED_OBSERVATION` 或撤销声明不能豁免。只有 run_kind=EXPLORATORY、Case/AC/Cell=N/A 且无任何计划引用的观察，才是合法 UNMAPPED_OBSERVATION；非 EXPLORATORY 且完全无计划引用的普通附件记为 UNREFERENCED_ARTIFACT，也不得提供 credit，但同样不机械改变三态。任何附件一旦被计划引用即自动重归待归格证据，映射不全为孤儿、零 credit，充作主证则 INTERIM。
@@ -113,7 +113,7 @@ Case 先聚合自身全部计划断言，AC 再聚合所有以它为**主或次 
 | 无上述，任一 SKIP_EVIDENCED | ⏭️ | 可闭合并可按原三态 FINAL，但不计执行覆盖，不宣称领域验证完整 |
 | 全部相关计划断言均 PASS | ✅ | 只有这一情形允许 AC PASS；次断言失败或未闭合不得豁免 |
 
-报告三态同时检查**计划 AC 与计划 Case 两个集合**：任一 PARTIAL、OMITTED/BUDGET_EXHAUSTED、轮次交付门禁任一项未过、映射/主证要件缺口、未关闭 ❓（NEEDS_CLARIFICATION）/⚠️（REVISION_REQUIRED）/🚫（PROHIBITED）治理事件或回测未更新当前判定、L1 动作被记为 UNAUTHORIZED（执行偏离）或 L2 未请求即记、复测后未完成回写四件套或报告与当前判定表/台账不一致→INTERIM；尚待裁定的 HOLD_DECISION 条目要件缺失→INTERIM，要件齐→WITH-GAPS；任一合法外部 GATE_BLOCKED（UNAUTHORIZED 须附请求时间戳或明示禁止）→WITH-GAPS。FAIL/SKIP_EVIDENCED 不单独阻止 FINAL，但任一 AC 或 Case 的残余 GATE_BLOCKED/HOLD_DECISION 都不能被另一层 PASS 吞掉；FINAL 要求两层 GATE_BLOCKED 条目数为 0、PARTIAL 条目数为 0、尚待裁定的 HOLD_DECISION 条目数量为零且证据要件完整。基础未触率仍只按原 AC 公式计算。
+报告三态同时检查计划 AC 与计划 Case 两个集合，按 SUA `reference/artifact-conventions.md` §4.3 顺序判定表取首个命中：任一 PARTIAL、OMITTED/BUDGET_EXHAUSTED、映射或主证要件缺失、治理事件未关闭等，先判 INTERIM；仅余合法外部 GATE_BLOCKED（UNAUTHORIZED 须附请求时间戳或明示禁止）、要件齐的 HOLD_DECISION 时为 FINAL-WITH-GAPS；无缺口才 FINAL。FAIL 与 SKIP_EVIDENCED 不单独阻止 FINAL，但任一 AC 或 Case 的残余 GATE_BLOCKED/HOLD_DECISION 都不能被另一层的 PASS 抵消。基础未触率仍只按原 AC 公式计算。
 
 ### 派生度量（不与基础三度量混用）
 
@@ -128,7 +128,7 @@ Case 先聚合自身全部计划断言，AC 再聚合所有以它为**主或次 
 | 孤儿证据数 | 被任一计划 Run-Case、Case 状态、AC 判定、报告主证表或覆盖分子引用但缺有效映射的证据数 | 覆盖 credit=0，改标签不豁免；无任何计划引用的合法探索观察另列，不混入分子 |
 | 探索转化债务 | 范围内已确认新风险但未完成 Cell/AC/Case 评审的观察数 | 阻止「该域覆盖完整」声明，不反向篡改已冻结任务书执行结论 |
 
-SKIP_EVIDENCED 可闭合 Case 但不计执行覆盖率，高风险未覆盖格须单列其「有证据未实现/不适用」性质；它仍可按原三态进入 FINAL，但不得据此宣称领域产品验证完整。FAIL 有有效产品验证，不属于未覆盖格，只表示产品结果不满足预期。GATE_BLOCKED、未执行与 SKIP_EVIDENCED 不得混写成同一种产品或执行结论。
+SKIP_EVIDENCED 可闭合 Case 但不计执行覆盖率，高风险未覆盖格须单列其「有证据未实现/不适用」性质；SKIP_EVIDENCED 仍可按原三态进入 FINAL，但不得据此宣称领域产品验证完整。FAIL 有有效产品验证，不属于未覆盖格，只表示产品结果不满足预期。GATE_BLOCKED、未执行与 SKIP_EVIDENCED 不得混写成同一种产品或执行结论。
 
 持续维护的是当前维度模型、映射和未覆盖债务，不是继承历史 PASS。每轮仍从当前 test basis 重建冻结快照；历史 profile/报告仅在独立治理/crosswalk 中作派生对照，不作生成基底，历史证据不自动成为本轮证据，禁止跨轮拼接任何上述比例。
 
@@ -136,7 +136,7 @@ SKIP_EVIDENCED 可闭合 Case 但不计执行覆盖率，高风险未覆盖格�
 
 图标只作展示，`status_code` 是机器判据；不得为文档级结论新造图标含义。任务书与报告必须在头部给出文字码结论和现有图标计数，使读者无需翻全文即可判断能否执行、结论是否可用、是否需要回测。
 
-### 3.4.1 任务书执行就绪
+#### 3.4.1 任务书执行就绪
 
 任务书头部必须含六值 `执行就绪=<READY_TO_EXECUTE|PARTIAL_READY|NEEDS_CLARIFICATION|REVISION_REQUIRED|PROHIBITED|GATE_BLOCKED>`，并附图标计数：`○/⏭️/⛔/🚫/❓/⚠️/📝/🔧`。按顺序取首个命中：
 
@@ -151,7 +151,7 @@ SKIP_EVIDENCED 可闭合 Case 但不计执行覆盖率，高风险未覆盖格�
 
 任务书 AC 状态列禁止出现 `✅/❌/◐/⏸️/👀`；源冲突不得预写 `⏸️`，只能写 `○ + 冲突登记 + 默认处置 + 裁定责任人`，执行后再判定为 HOLD_DECISION。需求四桶的 `⏸️` 桶位是需求处置分类，承接 AC 在任务书期仍为 PLANNED。
 
-### 3.4.2 报告结论可用性与回测
+#### 3.4.2 报告结论可用性与回测
 
 报告头部必须含两值 `结论可用性=<CONCLUSION_USABLE|RETEST_REQUIRED>`，并附 12 图标计数：`✅/❌/◐/⏭️/⏸️/⛔/👀/❓/⚠️/🚫/📝/🔧`。按顺序取首个命中：
 
@@ -159,7 +159,7 @@ SKIP_EVIDENCED 可闭合 Case 但不计执行覆盖率，高风险未覆盖格�
 2. 任一 `⏸️ HOLD_DECISION` 缺待定性/默认建议，或 GATE_BLOCKED 缺六类归因 → `RETEST_REQUIRED`。
 3. 无上述缺口，且报告状态为 FINAL 或 FINAL-WITH-GAPS → `CONCLUSION_USABLE`。FAIL 有完整证据时仍为可用结论，不因为产品失败而要求回测。
 
-回测（REVERIFY）必须实时落地：判定同时刻新建 Run，`run_kind=REVERIFY`、`reverify_of` 指向原 Run，Run-Case 明细逐断言写入。Case 当前判定按最新完整 FULL 有效基线更新（`retest_outcome` 为 `NO_REPRO` 或 `INVALID` 的复测 Run 不参与基线选择）：新基线写 `supersedes_run_id`，旧基线标 `history_status: SUPERSEDED` 并写 `superseded_by_run_id`；较晚 PARTIAL 只补充或降级当前判定，不建立替代链。历史 Run、证据和旧判定只追加保留、不删除不改写，但只有 `CURRENT` 记录参与当前覆盖率、当前结论和三态判定。字段与判定链见 `icon-governance.md` §9。复测成立须过有效性前置（原复现记录可得且前置可重建、复测构建已记录、变更依据可得），「未复现」不建立替代链、不翻绿。
+回测（REVERIFY）必须实时落地：判定同时刻新建 Run，`run_kind=REVERIFY`、`reverify_of` 指向原 Run，Run-Case 明细逐断言写入。Case 当前判定按最新 FULL 有效基线更新（`retest_outcome` 为 `NO_REPRO` 或 `INVALID` 的复测 Run 不参与基线选择）：新基线写 `supersedes_run_id`，旧基线标 `history_status: SUPERSEDED` 并写 `superseded_by_run_id`；较晚 PARTIAL 只补充或降级当前判定，不建立替代链。历史 Run、证据和旧判定只追加保留、不删除不改写，但只有 `CURRENT` 记录参与当前覆盖率、当前结论和三态判定。字段与判定链见 `icon-governance.md` §9。复测成立须过有效性前置（原复现记录可得且前置可重建、复测构建已记录、变更依据可得），「未复现」不建立替代链、不翻绿。
 
 报告头部同时含派生的 `轮次闭合状态=<UNCLOSED|GAPPED|COMPLETE>`（icon-governance §8.4）：INTERIM 或 RETEST_REQUIRED 为未闭合、FINAL-WITH-GAPS 为带缺口闭合、FINAL 为已闭合。该字段不新增报告状态，不参与任何覆盖度量的分子分母；未闭合不得标记完成。
 
@@ -171,7 +171,7 @@ SKIP_EVIDENCED 可闭合 Case 但不计执行覆盖率，高风险未覆盖格�
 - 禁止以 AC 数、场景数、截图数或 REVERIFY 数冒充业务组合覆盖；禁止把 Pairwise 样本写成穷尽组合，禁止先指定子用例总数再倒推 Cell。
 - 禁止一次执行向多个 Case/AC 重复计数而无逐断言映射；主 Case/主 AC 用于去重，次关联必须能指出共享事实支持的不同断言。
 - 禁止将范围内孤儿证据计入任何覆盖分子，禁止将未归格 GATE_BLOCKED、待验或探索观察写成已覆盖；合法外部缺口可以 FINAL-WITH-GAPS，但不得写成无缺口。
-- 禁止以 UNMAPPED_OBSERVATION 标签覆盖既有计划引用，禁止忽略次断言失败，禁止绕过最新完整基线与部分 Run 时序选择有利的旧判定；所有历史 Run 留痕，当前判定只按冻结时序规则聚合。
+- 禁止以 UNMAPPED_OBSERVATION 标签覆盖既有计划引用，禁止忽略次断言失败，禁止绕过最新 FULL 基线与部分 Run 时序选择有利的旧判定；所有历史 Run 留痕，当前判定只按冻结时序规则聚合。
 
 ## 5. 设计期 vs 执行期分工总表
 

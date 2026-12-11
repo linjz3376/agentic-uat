@@ -17,7 +17,7 @@
 
 ## 2. 核心原则
 
-1. **文字码是判据，图标只是展示**
+1. **`status_code` 是判据，图标只是展示**
    机器对账、报告判定、覆盖统计必须以 `status_code` 为准；图标不得单独作为判据。
 
 2. **一个图标只表达一个含义**
@@ -39,10 +39,10 @@
 7. **分层不等于分叉：以下记号不是状态图标**
    - 需求归宿四桶（覆盖/⏭️/⏸️/纯未覆盖）中的 `⏸️` 是需求级处置桶位，表示该需求的承接 AC 已进冲突登记表；这些 AC 在任务书状态列仍是 `○`，实测后才落 `⏸️`。
    - 深度维度 D3 权限矩阵等业务矩阵格内的 `✅/❌/🚫` 是产品预期记号（允许/拒绝/禁止），不进状态列、登记表与图标计数。
-   - 执行层 Run/Case 的 `BLOCKED=<归因>` 写法与状态码 `GATE_BLOCKED` 是同一状态；三态规则中的“六类 BLOCKED”即此码。
+   - 执行层 Run/Case 的 `BLOCKED=<归因>` 写法与状态码 `GATE_BLOCKED` 是同一状态；三态规则中的「六类 BLOCKED」即此码。
 
 8. **只有一套执行就绪词汇**
-   任务书头部只使用 §7.3 的六值 `执行就绪`，不得另造短格式或第二套 readiness 枚举。
+   任务书头部只使用 §7.3 的六值 `执行就绪`，不得另造短格式或第二套执行就绪枚举。
 
 ## 3. 图标总字典
 
@@ -101,7 +101,7 @@
 1. `⚠️ REVISION_REQUIRED`：先修订任务书。
 2. `❓ NEEDS_CLARIFICATION`：先澄清口径。
 3. `🚫 PROHIBITED`：先移除、改范围或改走替身/沙箱等效样例；恒定禁止项（L3）不得以授权解除。
-4. `⛔ GATE_BLOCKED`：先解除闸门；独立 READY 项可继续。
+4. `⛔ GATE_BLOCKED`：先解除闸门；独立项可继续。
 5. `🔧 TECH_OBS`：仅当其是执行前置时，先完成前置。
 
 推荐处理顺序：
@@ -153,7 +153,7 @@ OMITTED
 | 继续执行 | ○ ◐ | 按任务书或补证继续 |
 | 需要澄清 | ❓ | 生成侧澄清 |
 | 需要修订 | ⚠️ | 回生成侧修订 |
-| 禁止执行 | 🚫 | 移除、改范围或改走替身/沙箱；恒定禁止项不得以授权解除（需确认的是 ⛔ 的专项项，进开局对账卡请求一次） |
+| 禁止执行 | 🚫 | 先移除、改范围或改走替身/沙箱等效样例；恒定禁止项不得以授权解除（需确认的是 ⛔ 的专项项，进开局对账卡请求一次） |
 | 需要解锁 | ⛔ | 解除依赖/审批/环境 |
 | 需要裁定 | ⏸️ | 裁定标准冲突 |
 | 需要收判 | 👀 | 一次性收判，禁止常驻轮询 |
@@ -197,11 +197,13 @@ OMITTED
 | 1 | 任一 `⚠️` 未关闭 | `REVISION_REQUIRED` | 受影响范围不得执行 |
 | 2 | 任一 `❓` 未关闭 | `NEEDS_CLARIFICATION` | 受影响范围不得执行 |
 | 3 | 任一 `🚫` 未关闭 | `PROHIBITED` | 先移除、改范围或改走替身/沙箱；恒定禁止项不得以授权解除 |
-| 4 | 任一 `⛔` 缺归因/解除条件，或全部剩余可执行项均受阻 | `GATE_BLOCKED` | 没有可执行的独立项 |
-| 5 | `⛔` 均有归因和解除条件且仅阻塞自身作用域，至少一项 ○ 可执行 | `PARTIAL_READY` | 独立项可执行 |
-| 6 | 其余：全部可执行项为 ○，至少一条真实 persona 产品旅程，`⏭️` 均有存在性证据 | `READY_TO_EXECUTE` | 可直接开测 |
+| 4 | 任一 `⛔` 缺归因或解除条件，或全部剩余可执行项均受阻 | `GATE_BLOCKED` | 没有可执行的独立项 |
+| 5 | `⛔` 均有归因和解除条件、仅阻塞自身作用域，且至少一项 ○（PLANNED）可执行 | `PARTIAL_READY` | 独立项可执行 |
+| 6 | 其余：无未关闭的 `❓`/`⚠️`/`🚫`、无 `⛔`；全部可执行项为 ○（PLANNED），至少一条真实 persona 产品旅程为 PLANNED，`⏭️` 均有存在性证据 | `READY_TO_EXECUTE` | 可直接开测 |
 
 头部同时附图标计数：`○/⏭️/⛔/🚫/❓/⚠️/📝/🔧`；分隔符 `=`、`:`、`：` 皆可。执行前置 `🔧` 未完成时按 `⛔` 计入上表判定：缺解除条件为 `GATE_BLOCKED`，有解除条件且仅阻塞自身作用域为 `PARTIAL_READY`。治理标记的 `closure` 非 N/A 即视为已关闭，不参与判定。存在非 ○ 项时，任务书必须有状态与图标登记表，至少含 `status_code/display_icon/intervention/owner/due_or_trigger/evidence_ref/attribution/closure`。
+
+本表是六值 `执行就绪` 的唯一定义处：任务书模板 §3.C 内联的条件文字与本表逐字相同，交付前核对清单（self-check-gates §26）与本文 §12 只写摘要并指向本表。
 
 ## 8. 结论可用性闸
 
@@ -234,7 +236,7 @@ OMITTED
 
 ### 8.3 结论可用性口径
 
-报告头部必须写两值 `结论可用性`，按顺序取首个命中：
+报告头部必须写 `结论可用性` 字段，取两值之一，按顺序取首个命中（口径与 SUA artifact-conventions §4.6 规则 5 一致）：
 
 ```text
 结论可用性=<CONCLUSION_USABLE|RETEST_REQUIRED>
@@ -250,7 +252,7 @@ OMITTED
 
 ### 8.4 轮次闭合状态口径
 
-报告头部必须写三值 `轮次闭合状态`，由报告状态与结论可用性派生，不得手工改写：
+报告头部必须写 `轮次闭合状态` 字段，取三值之一，由报告状态与结论可用性派生，不得手工改写：
 
 ```text
 轮次闭合状态=<UNCLOSED|GAPPED|COMPLETE>
@@ -264,7 +266,7 @@ OMITTED
 | 未签发报告，或仅有聊天版保底（恒 INTERIM） | — | `UNCLOSED` | 无落盘报告即未闭合；聊天版只作临时结论 |
 | 其他组合（FINAL 系 + RETEST_REQUIRED、INTERIM + CONCLUSION_USABLE 等） | — | `UNCLOSED` | 按 §8.3 不应出现的非法组合；出现即报告失效并降 INTERIM |
 
-运行状态 `CLOSED` 是执行生命周期标记，不是闭合状态；`CLOSED` 与 `UNCLOSED` 可以并存，但活动 `PAUSED_AT_TURN` 不得 CLOSED。`UNCLOSED` 的对外表述统一为「已收口·未闭合」并列未闭合项与关闭事件，活动 `PAUSED_AT_TURN` 例外，只写「已暂停·未闭合」；未闭合项只含阻止结论可用的项（PARTIAL、OMITTED/BUDGET_EXHAUSTED、证据缺口、门禁未过项），缺口清单与跨轮待办中的外部关闭类条目另列、不计入；`GAPPED` 附缺口清单，`COMPLETE` 写「无未闭合项」。头部同时写 `轮次门禁=通过 N/未过 M（未过项 ID）`（门禁十项见 SUA artifact-conventions §5.6），门禁、报告状态与闭合状态三者不一致=报告失效。本字段不新增报告状态，也不是图标；重签后必须重算。
+运行状态 `CLOSED` 是执行生命周期标记，不是闭合状态；`CLOSED` 与 `UNCLOSED` 可以并存，但处于活动状态的 `PAUSED_AT_TURN` 不得 CLOSED。`UNCLOSED` 的对外表述统一为「已收口·未闭合」并列未闭合项与关闭事件，处于活动状态的 `PAUSED_AT_TURN` 例外，只写「已暂停·未闭合」；未闭合项只含阻止结论可用的项（PARTIAL、OMITTED/BUDGET_EXHAUSTED、证据缺口、门禁未过项），缺口清单与跨轮待办中的外部关闭类条目另列、不计入；`GAPPED` 附缺口清单，`COMPLETE` 写「无未闭合项」。头部同时写 `轮次门禁=通过 N/未过 M（未过项 ID）`（门禁十项见 SUA artifact-conventions §5.6），门禁、报告状态与闭合状态三者不一致=报告失效。本字段不新增报告状态，也不是图标；重签后必须重算。
 
 ## 9. 回测决策与当前判定
 
@@ -284,13 +286,13 @@ OMITTED
 
 ### 9.2 当前判定实时落地
 
-每次有效 Run 完成后，必须立即更新当前判定：
+每次有效 Run 完成后，必须立即更新当前判定。FULL Run 指断言全部执行的 Run；较晚 PARTIAL Run 指晚于当前基线的 PARTIAL Run：
 
 ```yaml
 current_judgment:
   ac_id: <AC-ID>
   case_id: <Case-ID>
-  current_run_id: <最新完整 FULL 有效基线 Run-ID；无完整基线时为最新 PARTIAL Run-ID>
+  current_run_id: <最新 FULL 有效基线 Run-ID；无完整基线时为最新 PARTIAL Run-ID>
   current_verdict: PASS | FAIL | PARTIAL | HOLD_DECISION | GATE_BLOCKED | SKIP_EVIDENCED | WAITING
   observed_at: <ISO-8601>
   evidence_ref: <Evidence-ID>
@@ -310,17 +312,17 @@ current_judgment:
 
 规则：
 
-- `current_run_id` 必须是最新完整 FULL 有效基线 Run（`retest_outcome` 为 `NO_REPRO`/`INVALID` 的复测 Run 不参与基线选择）；无完整基线时才是最新 PARTIAL Run；
-- `current_verdict` 必须来自该 Run 的实际判定，并按既有规则被较晚 PARTIAL 补充或降级（部分 ✅不整体翻绿，部分 ❌必须覆盖旧 ✅）；
-- 只有新的完整 FULL Run 取代旧基线时才写 `supersedes_run_id`；较晚 PARTIAL 只进 `supplemental_run_ids`，不建立替代关系；
+- `current_run_id` 必须是最新 FULL 有效基线 Run（`retest_outcome` 为 `NO_REPRO`/`INVALID` 的复测 Run 不参与基线选择）；无完整基线时才是最新 PARTIAL Run；
+- `current_verdict` 必须来自该 Run 的实际判定，并会被较晚 PARTIAL Run 补充或降级（部分 ✅ 不整体改判为通过，部分 ❌ 必须覆盖旧 ✅）；
+- 只有新的 FULL Run 取代旧基线时才写 `supersedes_run_id`；较晚 PARTIAL 只进 `supplemental_run_ids`，不建立替代关系；
 - 被 `supersedes_run_id` 指向的旧基线 Run 标 `history_status: SUPERSEDED` 并写 `superseded_by_run_id`，不得删除、覆盖或改写其 Run、证据与判定；
 - 每个 AC/Case 同时只能有一条 `history_status: CURRENT` 记录；
-- 复测 Run 必须登记 `retest_outcome`；`NO_REPRO`（同构建且无变更依据而结果为预期）与 `INVALID`（复测有效性前置不成立：原记录不可得、前置不可重建或复测构建未记录）的 Run 不参与基线选择、不写 `current_run_id`、不建立替代链、不落 `supplemental_run_ids`，当前判定保持原基线；只有复测有效性成立且 `retest_outcome` 不属于上述两值的完整 FULL Run（下称有效 Run）才成为新基线。未登记 `retest_outcome` 的复测 Run 不得作为基线。`retest_outcome` 的 PARTIAL 指结论「部分通过」，与 Run 的 assertionCoverage=PARTIAL（断言覆盖不全）是两个轴；非修复验证的复测（补证、回归、解除后复验）同样按观察结果登记 PASS/STILL_FAIL/INVALID。跨轮未复现时，新轮当前判定的 `current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引（跨轮未复现的复验例外：新轮当前判定记 ❌，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，本轮 `retest_outcome=NO_REPRO` 的复测 Run 是本轮实测依据，旧轮证据只经台账 RR 条目引用归格、不计本轮执行覆盖分子；引用旧轮 ✅/❌ 结论而不在本轮执行才是跨轮拼接）；
+- 复测 Run 必须登记 `retest_outcome`；`NO_REPRO`（同构建且无变更依据而结果为预期）与 `INVALID`（复测有效性前置不成立：原记录不可得、前置不可重建或复测构建未记录）的 Run 不参与基线选择、不写 `current_run_id`、不建立替代链、不落 `supplemental_run_ids`，当前判定保持原基线；只有复测有效性成立且 `retest_outcome` 不属于上述两值的FULL Run（下称有效 Run）才成为新基线。未登记 `retest_outcome` 的复测 Run 不得作为基线。`retest_outcome` 的 PARTIAL 指结论「部分通过」，与 Run 的 assertionCoverage=PARTIAL（断言覆盖不全）是两个轴；非修复验证的复测（补证、回归、解除后复验）同样按观察结果登记 PASS/STILL_FAIL/INVALID。跨轮未复现时，新轮当前判定的 `current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引（跨轮未复现的复验例外：新轮当前判定记 ❌，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，本轮 `retest_outcome=NO_REPRO` 的复测 Run 是本轮实测依据，旧轮证据只经台账 RR 条目引用归格、不计本轮执行覆盖分子；引用旧轮 ✅/❌ 结论而不在本轮执行才是跨轮拼接）；
 - 「唯一 CURRENT」与下一条的读取规则在本轮报告根内成立：跨轮复验在新轮建立自己的当前判定，旧轮记录保留为身份索引、不回改；
 - 报告只读取 `history_status: CURRENT` 的记录；历史 report 只作审计/索引，不参与当前覆盖率、当前结论或三态判定；
 - 回测 Run 未写 `supersedes_run_id`，或当前判定缺 `current_run_id`/证据，视为回测闭环未完成，按映射/证据要件缺失进入 INTERIM（`retest_outcome` 为 `NO_REPRO` 或 `INVALID` 的 Run 不成为基线，不适用本条）。
 - 复测回写四件套必须同回合完成：当前判定、复现记录复测段、台账状态、报告重签头（`重签=时间｜覆盖 Run｜变化`）；报告逐 AC 状态 == 当前判定表 == 台账状态。复测后未重签或任一不一致=报告失效，结论可用性为 RETEST_REQUIRED。
-- ❌ 的修复验证复测成立须过有效性前置（原复现记录可得且前置可重建、复测构建已记录、变更依据可得；⛔ 解除后复验与 ◐ 补证不适用本前置）；「未复现」与前置不可重建不建立替代链、不翻绿。重签重算头部（报告状态、结论可用性、图标计数、轮次门禁、轮次闭合状态）；一致性闸（报告逐 AC 状态 == 当前判定表 == 台账状态）按本轮报告根内、以本轮签发时刻的台账状态核对。重签只在同一状态族内原地更新；跨状态族按重新签发处理（新状态族文件名，旧版本移入 appendix 并留指针）；重签只发生在本轮收口前，已收口轮次的报告根冻结。头部与条目状态不一致=报告失效。
+- ❌ 的修复验证复测成立须过有效性前置（原复现记录可得且前置可重建、复测构建已记录、变更依据可得；⛔ 解除后复验与 ◐ 补证不适用本前置）；「未复现」与前置不可重建不建立替代链、不改判为通过。重签重算头部（报告状态、结论可用性、图标计数、轮次门禁、轮次闭合状态）；一致性闸（报告逐 AC 状态 == 当前判定表 == 台账状态）在本轮报告根内，以本轮签发时刻的台账状态核对。重签只在同一状态族内原地更新；跨状态族按重新签发处理（新状态族文件名，旧版本移入 appendix 并留指针）；重签只发生在本轮收口前，已收口轮次的报告根冻结。头部与条目状态不一致=报告失效。
 
 ### 9.3 历史 Run 表
 
@@ -355,7 +357,7 @@ history_run:
 
 ## 10. 机器可读字段
 
-每个 AC/Case/Run 必须至少包含：
+每个 AC/Case/Run 的状态记录必须包含以下适用字段；`report_header` 为报告级字段，不进 AC/Case 状态列：
 
 ```yaml
 status_code: PLANNED | PASS | FAIL | PARTIAL | SKIP_EVIDENCED | HOLD_DECISION | GATE_BLOCKED | PROHIBITED | WAITING | NEEDS_CLARIFICATION | REVISION_REQUIRED | NOTE | TECH_OBS
@@ -378,7 +380,7 @@ report_header: 报告状态 | 结论可用性 | 轮次闭合状态 | 轮次门�
 
 规则：
 
-- `status_code` 分两族：生命周期 9 值（`PLANNED` 与报告 8 值）进状态列与 `current_verdict`；治理标记 5 值（`NEEDS_CLARIFICATION`/`REVISION_REQUIRED`/`PROHIBITED`/`NOTE`/`TECH_OBS`）只进登记表与 `governance_flags`，同一 AC 可同时有生命周期状态与治理标记。
+- `status_code` 取 13 个值，分两族：生命周期 8 值（`PLANNED`、`PASS`、`FAIL`、`PARTIAL`、`SKIP_EVIDENCED`、`HOLD_DECISION`、`GATE_BLOCKED`、`WAITING`）进状态列与 `current_verdict`；治理标记 5 值（`NEEDS_CLARIFICATION`/`REVISION_REQUIRED`/`PROHIBITED`/`NOTE`/`TECH_OBS`）只进登记表与 `governance_flags`，同一 AC 可同时有生命周期状态与治理标记。
 - `display_icon` 必须由 `status_code` 派生，不得手写冲突值。
 - `closure` 为 N/A 即未关闭；未关闭的 `❓/⚠️/🚫` 阻止受影响范围执行，并使报告不得进入 FINAL 系。
 - 治理标记不落 `current_verdict`：受其影响的 AC 按 `HOLD_DECISION`（已实测、标准冲突或不清）或 `GATE_BLOCKED`（未能执行；`🚫` 对应归因 UNAUTHORIZED）落当前判定，标记本身进 `governance_flags` 与 12 图标计数。
@@ -398,8 +400,8 @@ report_header: 报告状态 | 结论可用性 | 轮次闭合状态 | 轮次门�
 - `⛔` 必须有归因和解除条件。
 - `🚫` 必须有禁止依据。
 - `❓/⚠️` 必须有责任人和期限。
-- 存在未关闭 `❓/⚠️/🚫` 时，受影响范围不得标记为可执行。
-- 头部必须有六值 `执行就绪`，且与登记表逐项一致（任一未关闭 ⚠️/❓/🚫 不得标 READY 系；存在局部 ⛔ 或未完成的执行前置 🔧 不得标 READY_TO_EXECUTE）。
+- 存在未关闭 `❓/⚠️/🚫` 时，受影响范围不得执行。
+- 头部必须有六值 `执行就绪`，且与登记表逐项一致；取值按 §7.3 判定（READY 系指 READY_TO_EXECUTE 与 PARTIAL_READY）。
 - 存在非 ○ 状态时，必须有状态与图标登记表。
 
 ### 11.2 报告校验
@@ -493,7 +495,7 @@ history_run:
 | 用 `⏭️` 表示未测 | `⏭️` 必须有未实现/不适用证据 |
 | 用 `👀` 表示普通待办 | 任务书普通待办用 `○`，报告中不得出现 `○`；`👀` 只用于收判等待 |
 | 用 `🔧` 直接判 UAT 缺陷 | 先记 TECH-OBS，关联入口失败才判 ❌ |
-| 另造 readiness 短格式或第二套枚举 | 头部只用六值 `执行就绪` |
+| 另造执行就绪短格式或第二套枚举 | 头部只用六值 `执行就绪` |
 | 回测后只追加历史、不更新当前判定 | 写 `current_run_id` 和 `supersedes_run_id`，旧基线标 `SUPERSEDED` |
 | 把较晚 PARTIAL Run 当成新基线并建立替代链 | PARTIAL 只进 `supplemental_run_ids` |
 | 用历史 report 拼接当前报告 | 报告只读 `history_status: CURRENT` |
@@ -501,8 +503,8 @@ history_run:
 
 ## 14. 变更控制
 
-- 新增、删除、重定义图标必须升级本规范版本。
-- 不得重新定义既有图标含义；只能新增或废弃。
+- 新增或废弃图标必须升级本规范版本。
+- 不得重新定义、不得直接删除既有图标；只能新增或废弃。
 - 废弃图标必须保留至少一个版本的迁移说明。
 - 图标变更必须同步更新：任务书模板、报告模板、校验器、示例和机器字段字典。
 - ACG 主本与 SUA 镜像必须字节一致；任何一侧单独修订视为同步未完成。
