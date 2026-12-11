@@ -317,7 +317,13 @@ current_judgment:
 - 只有新的 FULL Run 取代旧基线时才写 `supersedes_run_id`；较晚 PARTIAL 只进 `supplemental_run_ids`，不建立替代关系；
 - 被 `supersedes_run_id` 指向的旧基线 Run 标 `history_status: SUPERSEDED` 并写 `superseded_by_run_id`，不得删除、覆盖或改写其 Run、证据与判定；
 - 每个 AC/Case 同时只能有一条 `history_status: CURRENT` 记录；
-- 复测 Run 必须登记 `retest_outcome`；`NO_REPRO`（同构建且无变更依据而结果为预期）与 `INVALID`（复测有效性前置不成立：原记录不可得、前置不可重建或复测构建未记录）的 Run 不参与基线选择、不写 `current_run_id`、不建立替代链、不落 `supplemental_run_ids`，当前判定保持原基线；只有复测有效性成立且 `retest_outcome` 不属于上述两值的FULL Run（下称有效 Run）才成为新基线。未登记 `retest_outcome` 的复测 Run 不得作为基线。`retest_outcome` 的 PARTIAL 指结论「部分通过」，与 Run 的 assertionCoverage=PARTIAL（断言覆盖不全）是两个轴；非修复验证的复测（补证、回归、解除后复验）同样按观察结果登记 PASS/STILL_FAIL/INVALID。跨轮未复现时，新轮当前判定的 `current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引（跨轮未复现的复验例外：新轮当前判定记 ❌，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，本轮 `retest_outcome=NO_REPRO` 的复测 Run 是本轮实测依据，旧轮证据只经台账 RR 条目引用归格、不计本轮执行覆盖分子；引用旧轮 ✅/❌ 结论而不在本轮执行才是跨轮拼接）；
+- 复测 Run 必须登记 `retest_outcome`；
+  - `NO_REPRO`（同构建且无变更依据而结果为预期）与 `INVALID`（复测有效性前置不成立：原记录不可得、前置不可重建或复测构建未记录）的 Run 不参与基线选择、不写 `current_run_id`、不建立替代链、不落 `supplemental_run_ids`，当前判定保持原基线；
+  - 只有复测有效性成立且 `retest_outcome` 不属于上述两值的FULL Run（下称有效 Run）才成为新基线。
+  - 未登记 `retest_outcome` 的复测 Run 不得作为基线。
+  - `retest_outcome` 的 PARTIAL 指结论「部分通过」，与 Run 的 assertionCoverage=PARTIAL（断言覆盖不全）是两个轴；
+  - 非修复验证的复测（补证、回归、解除后复验）同样按观察结果登记 PASS/STILL_FAIL/INVALID。
+  - 跨轮未复现时，新轮当前判定的 `current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引（跨轮未复现的复验例外：新轮当前判定记 ❌，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，本轮 `retest_outcome=NO_REPRO` 的复测 Run 是本轮实测依据，旧轮证据只经台账 RR 条目引用归格、不计本轮执行覆盖分子；引用旧轮 ✅/❌ 结论而不在本轮执行才是跨轮拼接）；
 - 「唯一 CURRENT」与下一条的读取规则在本轮报告根内成立：跨轮复验在新轮建立自己的当前判定，旧轮记录保留为身份索引、不回改；
 - 报告只读取 `history_status: CURRENT` 的记录；历史 report 只作审计/索引，不参与当前覆盖率、当前结论或三态判定；
 - 复测 Run 未写 `supersedes_run_id`，或当前判定缺 `current_run_id`/证据，视为复测闭环未完成，按映射/证据要件缺失进入 INTERIM（`retest_outcome` 为 `NO_REPRO` 或 `INVALID` 的 Run 不成为基线，不适用本条）。

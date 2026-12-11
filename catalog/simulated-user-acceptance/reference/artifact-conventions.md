@@ -106,7 +106,12 @@ interim-report-<YYYY-MM-DD>.md；同日多份追加 -2、-3 并登记
 - L1 任务书自带授权的动作不得记为 UNAUTHORIZED（执行偏离，报告 INTERIM 且不得 FINAL-WITH-GAPS）；L2 未请求即记=举证不合格降为 OMITTED；同一授权缺口影响的 AC 达到 3 条与计划 AC 的 10% 两个阈值中较低的一个，或为最后一个剩余阻塞时必须先发聚合请求，不中断、按默认替代继续，未发请求前不得收口，收口仍未答复记为 ⛔（GATE_BLOCKED），归因 UNAUTHORIZED（见 authorization-and-autonomy.md §6、§7）。
 - UNREACHABLE 不要求换人、换时间或穷尽所有合法手段；替代努力到 §4 的有限边界即可停止当前项。
 - 同域同条件已有成功而差异不明→先重观察；仍无法说明且本可执行→OMITTED，不得滥用 UNREACHABLE。
-- 判 GATE_BLOCKED 前必答四问（入口、参数、状态用对了吗；界面与契约之间换过层吗；授权真的没有吗；观测通道都试过吗）：非豁免类 GATE_BLOCKED 答不全不得据此收口，不适用项写 N/A 加理由视为答全，退回候选继续；到批次退出或收口仍未完成时，该 AC 仍记为 GATE_BLOCKED 并附归因、另登记执行偏离；探索型 GATE_BLOCKED 另需探索计划卡三条路径；GATE_BLOCKED 豁免类归因（DEFERRED、OMITTED、BUDGET_EXHAUSTED、明示禁止、通道三选一、任务书期与挂链 GATE_BLOCKED、缺 RR 或复测不成立的 GATE_BLOCKED）按各自证明，不适用三关与四关。GATE_BLOCKED、◐（PARTIAL）、⏸️（HOLD_DECISION）、❌（FAIL）四种非 ✅（PASS）终态按各自要件论证并带证据（FAIL 三关加矩阵，非豁免 GATE_BLOCKED 三关加四问，PARTIAL 补证尝试或 N/A 理由，HOLD_DECISION 规范关），见 `execution-ledgers.md` §5。
+- 判 GATE_BLOCKED 前必答四问（入口、参数、状态用对了吗；界面与契约之间换过层吗；授权真的没有吗；观测通道都试过吗）：
+  - 非豁免类 GATE_BLOCKED 答不全不得据此收口，不适用项写 N/A 加理由视为答全，退回候选继续；
+  - 到批次退出或收口仍未完成时，该 AC 仍记为 GATE_BLOCKED 并附归因、另登记执行偏离；
+  - 探索型 GATE_BLOCKED 另需探索计划卡三条路径；
+  - GATE_BLOCKED 豁免类归因（DEFERRED、OMITTED、BUDGET_EXHAUSTED、明示禁止、通道三选一、任务书期与挂链 GATE_BLOCKED、缺 RR 或复测不成立的 GATE_BLOCKED）按各自证明，不适用三关与四关。
+  - GATE_BLOCKED、◐（PARTIAL）、⏸️（HOLD_DECISION）、❌（FAIL）四种非 ✅（PASS）终态按各自要件论证并带证据（FAIL 三关加矩阵，非豁免 GATE_BLOCKED 三关加四问，PARTIAL 补证尝试或 N/A 理由，HOLD_DECISION 规范关），见 `execution-ledgers.md` §5。
 
 ### 4.3 报告三态（共同前置+顺序判定）
 
@@ -147,7 +152,11 @@ BLOCKED → 归因审计
 任务书启用 coverage profile 时，以其冻结 Cell/Case/派生公式为唯一本轮口径，不在执行侧另造分母或热追随技能新版：
 
 1. **三层执行记录**：Run 主表一行一次执行，Run-ID 唯一，记录 run_kind/reverify_of/environment/criteriaHash/observed_at 与 retest_outcome（复测 Run 必填：PASS/STILL_FAIL/PARTIAL/NO_REPRO/INVALID）；Run-Case 明细一行一个 Run×Case，联合键唯一，逐断言 verdict/evidence；Case 状态表记 currentRun-ID/N/A、当前判定和证明。S-ID 只负责旅程映射，场景重排不改 Case/Cell/AC。
-2. **当前 Run 与复验**：同 Case 以本轮同环境同判据的最新 FULL 有效 Run-Case 作基线（`retest_outcome=NO_REPRO` 或 `INVALID` 的复测 Run 不参与基线选择），REVERIFY 以 `reverify_of` 核对原 Case/AC/Cell。较晚 PARTIAL Run-Case 只补充或降级：部分 PASS 不得整体改判为通过，部分 FAIL 必须覆盖旧 PASS 并阻止 Case/AC PASS；无完整基线时部分 PASS 只能 PARTIAL。INITIAL FAIL→FULL REVERIFY PASS 可更新，INITIAL FAIL→PARTIAL 复测得 PASS 仍 FAIL，INITIAL PASS→FULL/PARTIAL FAIL 均 FAIL；所有 Run 与部分断言保留，跨轮原 Run 仅作身份索引。
+2. **当前 Run 与复验**：
+   - 同 Case 以本轮同环境同判据的最新 FULL 有效 Run-Case 作基线（`retest_outcome=NO_REPRO` 或 `INVALID` 的复测 Run 不参与基线选择），REVERIFY 以 `reverify_of` 核对原 Case/AC/Cell。
+   - 较晚 PARTIAL Run-Case 只补充或降级：部分 PASS 不得整体改判为通过，部分 FAIL 必须覆盖旧 PASS 并阻止 Case/AC PASS；无完整基线时部分 PASS 只能 PARTIAL。
+   - INITIAL FAIL→FULL REVERIFY PASS 可更新，INITIAL FAIL→PARTIAL 复测得 PASS 仍 FAIL，INITIAL PASS→FULL/PARTIAL FAIL 均 FAIL；
+   - 所有 Run 与部分断言保留，跨轮原 Run 仅作身份索引。
 3. **状态适配证据**：PASS/FAIL/PARTIAL/HOLD_DECISION 必须有实际 Run-Case 和对应主证；SKIP_EVIDENCED 可以无产品执行 Run但须有存在性/通道证据；GATE_BLOCKED 可以 Run=N/A，以归因证明和解除条件闭合，DEFERRED/OMITTED 不伪造执行 Run。Evidence 引用 Run×Case×assertion，重复复用也逐断言登记。
 4. **AC 聚合**：Case 聚合自身全部断言，AC 聚合所有主/次关联计划断言；次断言失败必须阻止对应 AC PASS。展示优先级为 FAIL→PARTIAL→HOLD_DECISION→GATE_BLOCKED→SKIP_EVIDENCED→全 PASS 才 PASS，混合通过+外部阻塞保持 GATE_BLOCKED 而非 PARTIAL；混合状态（MIXED，同一 AC 各 Case 去向不一致）必须附完整的归因集合与断言链接；缺明细时保守地按 INTERIM 处理，含 BUDGET_EXHAUSTED 或 OMITTED 的必须为 INTERIM；其余残余状态仍留在台账并计入报告。
 5. **引用决定分类**：凡被计划 Run-Case、Case 状态、AC 判定、报告主证表或覆盖分子引用的证据均须归格，改标 UNMAPPED_OBSERVATION 或撤销声明不能豁免。只有 EXPLORATORY、Case/AC/Cell=N/A 且无任何计划引用的观察才合法 UNMAPPED_OBSERVATION；普通无引用附件记为 UNREFERENCED_ARTIFACT，不机械改变三态但也零 credit。被计划引用后自动转待归格，映射不全为孤儿、零 credit，充作主证则 INTERIM。复杂/高风险 GATE_BLOCKED 必须挂 Cell/Case/AC、归因、解除条件和残余风险。
@@ -180,10 +189,21 @@ BLOCKED → 归因审计
 2. 较晚 PARTIAL Run 只补充或降级当前判定（部分 PASS 不整体改判为通过，部分 FAIL 必须覆盖旧 PASS），不建立替代链、不冒充新基线。
 3. 每个 AC/Case 同时只有一条 `CURRENT`；「唯一 CURRENT」在本轮报告根内成立——跨轮复验在新轮建立自己的当前判定，旧轮记录保留为身份索引、不回改。报告、覆盖率分子与三态判定只读 `CURRENT`，历史 report 只作审计/索引。
 4. 复测 Run 未写 `supersedes_run_id`，或当前判定缺 `current_run_id`/证据，视为复测闭环未完成，按映射/证据要件缺失进入 INTERIM（`retest_outcome` 为 `NO_REPRO` 或 `INVALID` 的 Run 不成为基线，不适用本条）。
-5. 结论可用性按顺序取首个命中（本条是结论可用性的唯一定义处，SUA 主文本与任务书模板 §9.1 与本条逐条对齐）：任一 PARTIAL、活动 👀（WAITING）、未关闭 NEEDS_CLARIFICATION/REVISION_REQUIRED/PROHIBITED、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、GATE_BLOCKED（归因 OMITTED/BUDGET_EXHAUSTED）、FAIL 缺三关或反证段、复测后未重签或报告与当前判定表/台账不一致，或报告状态为 INTERIM（含仅因轮次交付门禁未过）为 RETEST_REQUIRED（报告 INTERIM）；任一 HOLD_DECISION 缺待定性/默认建议、GATE_BLOCKED 缺六类归因或（非豁免类）缺四问答案或 N/A 理由、PARTIAL 缺补证尝试或 N/A 理由为 RETEST_REQUIRED；否则 FINAL/FINAL-WITH-GAPS 为 CONCLUSION_USABLE。RETEST_REQUIRED 泛指需要补证、裁定或复测之一，不等于必须重跑。
+5. 结论可用性按顺序取首个命中（本条是结论可用性的唯一定义处，SUA 主文本与任务书模板 §9.1 与本条逐条对齐）：
+   - 任一 PARTIAL、活动 👀（WAITING）、未关闭 NEEDS_CLARIFICATION/REVISION_REQUIRED/PROHIBITED、孤儿证据被用作主证、计划 Case 映射/证据要件缺失、GATE_BLOCKED（归因 OMITTED/BUDGET_EXHAUSTED）、FAIL 缺三关或反证段、复测后未重签或报告与当前判定表/台账不一致，或报告状态为 INTERIM（含仅因轮次交付门禁未过）为 RETEST_REQUIRED（报告 INTERIM）；
+   - 任一 HOLD_DECISION 缺待定性/默认建议、GATE_BLOCKED 缺六类归因或（非豁免类）缺四问答案或 N/A 理由、PARTIAL 缺补证尝试或 N/A 理由为 RETEST_REQUIRED；
+   - 否则 FINAL/FINAL-WITH-GAPS 为 CONCLUSION_USABLE。
+   - RETEST_REQUIRED 泛指需要补证、裁定或复测之一，不等于必须重跑。
 6. 复测决策：FAIL 修复后必须复测；PARTIAL 必须补证/补跑；HOLD_DECISION 先裁定、不默认复测；GATE_BLOCKED 解除后复测；WAITING 等收判不复测；PASS/SKIP_EVIDENCED 默认不复测；NEEDS_CLARIFICATION/REVISION_REQUIRED 先澄清/修订；PROHIBITED 先处理治理事件。
 7. 复测回写：复测 Run 完成即判定，必须同回合完成 §4.7 的复测回写四件套；缺任一=复测判定未完成（等同未登记判定）。
-8. 判定原子性：判定只在账本行写入时生效，无账本行的判定=未判定、不进报告计数，分组摘要不算对账；任何已有判定变更追加变更行（原判定、新判定、冻结判据锚、原因、时间、Run-ID）；判定同时刻写不了 RR 的 FAIL 降为 PARTIAL 并登记「RR 待补」异常候选；报告头、覆盖表、台账数字只从账本生成或引用同一来源。账本载体：计划卡、进度快照、失败日志、义务账、判定变更账写 execution-log，缺陷账写 defects.md，Case 账写 coverage-table，当前判定写当前判定表；变更原因枚举 NEW_EVIDENCE/CORRECTION/RULING。FAIL 要件：经三关（反证、规范、归因）且 RR 含反证段与五维核对，否则无效并降为 PARTIAL；默认归因不是产品。
+8. 判定原子性：
+   - 判定只在账本行写入时生效，无账本行的判定=未判定、不进报告计数，分组摘要不算对账；
+   - 任何已有判定变更追加变更行（原判定、新判定、冻结判据锚、原因、时间、Run-ID）；
+   - 判定同时刻写不了 RR 的 FAIL 降为 PARTIAL 并登记「RR 待补」异常候选；
+   - 报告头、覆盖表、台账数字只从账本生成或引用同一来源。
+   - 账本载体：计划卡、进度快照、失败日志、义务账、判定变更账写 execution-log，缺陷账写 defects.md，Case 账写 coverage-table，当前判定写当前判定表；
+   - 变更原因枚举 NEW_EVIDENCE/CORRECTION/RULING。
+   - FAIL 要件：经三关（反证、规范、归因）且 RR 含反证段与五维核对，否则无效并降为 PARTIAL；默认归因不是产品。
 
 ### 4.7 复测回写四件套与报告重签
 
@@ -200,7 +220,12 @@ BLOCKED → 归因审计
 - 报告一致性闸（按 AC 粒度）：报告「逐 AC 状态」== 当前判定表 `current_verdict`（逐行）；当前判定表 == execution-log 最新 FULL 基线 Run-Case；台账按关联缺陷聚合到 AC——该 AC 关联缺陷全部「复测通过」则报告中不得仍为 FAIL，任一缺陷仍失败或仍为 OPEN 则不得为 PASS，「部分通过」时当前判定按 §4.6 规则 2 保持、不视为不一致。任一不一致=报告失效。本闸在本轮报告根内，以本轮签发时刻的台账状态核对；不得拿旧轮冻结报告与新轮台账相比。
 - 台账类活文档须独立成文件；看板已嵌在历史报告内的项目，首次复测回写时把它迁出为独立文件并在原处留指针（属 L1 报告根与台账写入），不改写历史报告正文，也不另建第二份同源文件。历史报告禁读。可读的只有台账条目的修复状态、首次发现时间与台账条目内的复现记录；可写的只有复测回写所需的台账类活文档更新（跨轮待办、看板）、跨轮待办条目的写入与关闭、本轮报告重签，以及上轮聊天版保底报告补落盘（读取上轮落在别处的最小报告或聊天全文，写入本轮报告根 appendix，或任务书声明的上轮报告根原位；该声明来源=操作者在生成意图中提供的上轮报告根路径）。跨轮总览/状态看板同样在复测回写四件套内更新。
 - 本轮报告由当前判定生成；复测次数不限，每次都重签，重签头逐次追加，后一次不得覆盖前一次。轮内复测尚未签发任何报告的，第 4 件记「待收口签发」，收口首次签发不是重签、不带重签头（头部写签发时间），签发的报告必须体现该次复测的当前判定与复测段。
-- **复测有效性前置**（defect-classification §4；仅适用于 FAIL 的修复验证复测，GATE_BLOCKED 解除后复验与 PARTIAL 补证不适用本前置）：原复现记录可得且前置可重建、复测构建已记录、变更依据可得，三者任一不满足即复测不成立（未执行则不建 Run，已执行则 Run 标 `retest_outcome=INVALID`）。前置不可重建或构建未记录→同轮保持原基线、跨轮由承接 AC 记为 GATE_BLOCKED，归因 UNREACHABLE，均附原始记录并登记补录或补测任务单，台账保持 open，不得判通过或仍失败；同构建且无变更依据而按原步骤结果为预期→「未复现」（`retest_outcome=NO_REPRO`）：该 Run 不参与基线选择与一致性闸；四件套照走，但第 1 件为「保持原基线并注明」（跨轮在新轮当前判定记为 FAIL，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，证据=台账 RR 条目 + 本轮未复现记录；`retest_outcome=NO_REPRO` 记在本轮复测 Run 上，不写为 `current_run_id`）、第 3 件为「保持 open 并标注疑似间歇」，不建立替代链、不落 `supplemental_run_ids`、不改判为通过；同构建且无变更依据而结果仍为缺陷→「仍失败」，走正常四件套。
+- **复测有效性前置**（defect-classification §4；仅适用于 FAIL 的修复验证复测，GATE_BLOCKED 解除后复验与 PARTIAL 补证不适用本前置）：
+  - 原复现记录可得且前置可重建、复测构建已记录、变更依据可得，三者任一不满足即复测不成立（未执行则不建 Run，已执行则 Run 标 `retest_outcome=INVALID`）。
+  - 前置不可重建或构建未记录→同轮保持原基线、跨轮由承接 AC 记为 GATE_BLOCKED，归因 UNREACHABLE，均附原始记录并登记补录或补测任务单，台账保持 open，不得判通过或仍失败；
+  - 同构建且无变更依据而按原步骤结果为预期→「未复现」（`retest_outcome=NO_REPRO`）：该 Run 不参与基线选择与一致性闸；
+  - 四件套照走，但第 1 件为「保持原基线并注明」（跨轮在新轮当前判定记为 FAIL，`current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，证据=台账 RR 条目 + 本轮未复现记录；`retest_outcome=NO_REPRO` 记在本轮复测 Run 上，不写为 `current_run_id`）、第 3 件为「保持 open 并标注疑似间歇」，不建立替代链、不落 `supplemental_run_ids`、不改判为通过；
+  - 同构建且无变更依据而结果仍为缺陷→「仍失败」，走正常四件套。
 - **跨轮复验**在新轮执行（承接它的新任务书与新报告根，§5.6），原记录从台账条目内的 RR 读取；四件套落在新轮报告与台账，旧轮产物不改写；复测成为新基线时旧基线只在新轮历史 Run 表登记为 `SUPERSEDED`（身份索引），未复现则保持原基线、不建替代链——新轮 FAIL 的 `current_run_id` 写旧轮基线 `<轮次 ID>:<Run-ID>` 作身份索引，本轮 NO_REPRO 复测 Run 为本轮实测依据（引用旧轮 PASS/FAIL 结论而不在本轮执行才是跨轮拼接）。
 - 重签后头部与条目状态不一致（报告状态未随重签重算、闭合状态与派生表不符）=报告失效；跨状态族重签仍沿用旧文件名、或对已收口轮次重签，同为报告失效。
 
@@ -282,7 +307,10 @@ BLOCKED → 归因审计
 
 **跨轮待办规则**：
 
-- 收口前把所有未关闭项写入跨轮待办：补测任务单（GATE_BLOCKED 六类归因相关）、未触项、待裁定（HOLD_DECISION 与待定性缺陷）、治理事件（REVISION_REQUIRED/NEEDS_CLARIFICATION/PROHIBITED）、未签风险接受、残留数据、下轮建议递单、补落盘。条目分两类：**测试缺口类**（补测任务单、未触项、待裁定、治理事件——必须被某份任务书承接后才能关闭）与**外部关闭类**（未签风险接受、下轮建议递单、残留数据、补落盘——不由「承接 AC 登记当前判定」关闭，而由签署/接收回执/清场验证/补落盘关闭；残留的清场可由执行侧作为本轮清场对象执行，属 L1）。待办条目是**执行缺口与裁定需求**：它决定下轮范围（必须承接），不是历史缺陷内容或分布（不决定加钻深度，加钻仍只由 PRD+十一维+现行侦察推导）；待裁定条目只带缺陷编号与待裁定点，不带历史缺陷内容。
+- 收口前把所有未关闭项写入跨轮待办：
+  - 补测任务单（GATE_BLOCKED 六类归因相关）、未触项、待裁定（HOLD_DECISION 与待定性缺陷）、治理事件（REVISION_REQUIRED/NEEDS_CLARIFICATION/PROHIBITED）、未签风险接受、残留数据、下轮建议递单、补落盘。
+  - 条目分两类：**测试缺口类**（补测任务单、未触项、待裁定、治理事件——必须被某份任务书承接后才能关闭）与**外部关闭类**（未签风险接受、下轮建议递单、残留数据、补落盘——不由「承接 AC 登记当前判定」关闭，而由签署/接收回执/清场验证/补落盘关闭；残留的清场可由执行侧作为本轮清场对象执行，属 L1）。
+  - 待办条目是**执行缺口与裁定需求**：它决定下轮范围（必须承接），不是历史缺陷内容或分布（不决定加钻深度，加钻仍只由 PRD+十一维+现行侦察推导）；待裁定条目只带缺陷编号与待裁定点，不带历史缺陷内容。
 - 载体与路径：有跨轮台账时写其「跨轮待办」节；无台账义务、或跨轮台账不可达/不可写时写固定路径 `backlog.md`（报告根上一级，任务书头部声明，全项目唯一、只追加）；轻量模式直接写台账节。两者都是台账类活文档，须独立成文件、不并入报告；报告头部声明实际路径。发现多份时合并对账：以任务书声明的一份为准，其余文件中仍 OPEN 且条目 ID 不在其中的条目迁入并保留来源轮次，原文件首行留「已迁入 <路径>」指针。
 - 写入与关闭都属 L1（本轮对象的状态迁移）：写入在收口前完成；关闭只由对应关闭事件触发，由新轮执行侧在开局对账（已解决的治理事件、补落盘、被承接的递单）或收口时，按任务书内联的承接映射表逐条回写。任何条目不得因「新轮结束」「已读过」「不在本任务书范围」自动关闭；仍 OPEN 的原样保留并更新状态说明。
 
@@ -296,7 +324,14 @@ BLOCKED → 归因审计
 | 下轮建议递单 | 外部关闭 | 被承接为 AC（签发即发生，开局对账时回写；承接 AC 判定为 GATE_BLOCKED/PARTIAL 时由该 AC 自己的补测条目承接），或接收方在条目上回执（接收人/日期/去向工单或文件路径）；无回执即未接收 | 承接映射表或条目上的接收回执 |
 | 补落盘 | 外部关闭 | 该轮报告与 execution-log 已补落盘（或按聊天全文重建并标注），该轮未关闭项已登记为待办条目、未入台账缺陷已登记进跨轮台账 | 被补落盘报告头的时间 + 对账卡「补落盘新增条目 N」 |
 
-- 下轮生成必须逐条承接。测试缺口类的承接方式只有四种：**新 AC**、**GATE_BLOCKED 挂链**、**显式 N/A+理由**、**范围外·保持 OPEN**（等待对应域的任务书）；N/A 理由只接受三类：需求已撤销或变更（附 PRD/设计条款）、已被本任务书其他验收点覆盖（附 AC-ID）、裁定人书面关闭（附裁定人与日期）；「不在本任务书范围」不是 N/A 理由，必须走「范围外·保持 OPEN」且条目不关闭；全域轮对测试缺口类没有「范围外」出口。外部关闭类的承接方式只有两种：**携带·保持 OPEN**（转录进头部与映射表以保持可见，等待外部关闭事件，任何轮都合法）或**新 AC**（本任务书确实承接，如递单转为验收点、残留列为本轮清场对象）；不得记 N/A，也不用「范围外」。治理事件：已解决的记显式 N/A+理由（需求已变更附条款，或裁定人书面关闭附裁定人与日期），该理由的附件即核验锚；未解决的承接为新 AC 或 GATE_BLOCKED 挂链。只写在本轮报告里的待办视为未交付。
+- 下轮生成必须逐条承接。测试缺口类的承接方式只有四种：
+  - **新 AC**、**GATE_BLOCKED 挂链**、**显式 N/A+理由**、**范围外·保持 OPEN**（等待对应域的任务书）；
+  - N/A 理由只接受三类：需求已撤销或变更（附 PRD/设计条款）、已被本任务书其他验收点覆盖（附 AC-ID）、裁定人书面关闭（附裁定人与日期）；
+  - 「不在本任务书范围」不是 N/A 理由，必须走「范围外·保持 OPEN」且条目不关闭；
+  - 全域轮对测试缺口类没有「范围外」出口。
+  - 外部关闭类的承接方式只有两种：**携带·保持 OPEN**（转录进头部与映射表以保持可见，等待外部关闭事件，任何轮都合法）或**新 AC**（本任务书确实承接，如递单转为验收点、残留列为本轮清场对象）；不得记 N/A，也不用「范围外」。
+  - 治理事件：已解决的记显式 N/A+理由（需求已变更附条款，或裁定人书面关闭附裁定人与日期），该理由的附件即核验锚；未解决的承接为新 AC 或 GATE_BLOCKED 挂链。
+  - 只写在本轮报告里的待办视为未交付。
 
 **清场规则**：清场属 L1（本轮对象），签发前执行并以权威源回读验证；无法清场的逐项记为 RESIDUAL（原因/风险/归属/建议处置），同时进报告 §5.3-9 与跨轮待办（条目类型=残留）；不得清他人数据。
 
@@ -392,7 +427,13 @@ BLOCKED → 归因审计
 | 未签发报告，或仅有聊天版保底（恒 INTERIM） | — | `UNCLOSED`（未闭合） |
 | 其他组合（FINAL 系 + RETEST_REQUIRED、INTERIM + CONCLUSION_USABLE 等） | — | `UNCLOSED`（非法组合，报告失效并降为 INTERIM） |
 
-- `COMPLETE` 与 `GAPPED` 可独立验收：验收方只凭本轮报告根即可验收，不需要读取其他轮的报告或证据；`GAPPED` 的验收须同时对缺口清单（合法外部 GATE_BLOCKED、待裁定 HOLD_DECISION、控件 S/G）作出接受或退回。未闭合项=阻止结论可用的项（PARTIAL、OMITTED/BUDGET_EXHAUSTED、证据缺口、门禁未过项）；待裁定 HOLD_DECISION、合法外部 GATE_BLOCKED 与控件 S/G 属缺口清单，递单、未签风险接受、残留数据、补落盘属外部关闭类待办；缺口清单与外部关闭类待办都另列、不计入未闭合项数。未闭合项清单：`UNCLOSED` 列全部未闭合项（项、原因、关闭事件、去向），`GAPPED` 列缺口清单，`COMPLETE` 写「无未闭合项」；三者都另列缺口清单与外部关闭类待办。
+- `COMPLETE` 与 `GAPPED` 可独立验收：
+  - 验收方只凭本轮报告根即可验收，不需要读取其他轮的报告或证据；
+  - `GAPPED` 的验收须同时对缺口清单（合法外部 GATE_BLOCKED、待裁定 HOLD_DECISION、控件 S/G）作出接受或退回。
+  - 未闭合项=阻止结论可用的项（PARTIAL、OMITTED/BUDGET_EXHAUSTED、证据缺口、门禁未过项）；
+  - 待裁定 HOLD_DECISION、合法外部 GATE_BLOCKED 与控件 S/G 属缺口清单，递单、未签风险接受、残留数据、补落盘属外部关闭类待办；
+  - 缺口清单与外部关闭类待办都另列、不计入未闭合项数。
+  - 未闭合项清单：`UNCLOSED` 列全部未闭合项（项、原因、关闭事件、去向），`GAPPED` 列缺口清单，`COMPLETE` 写「无未闭合项」；三者都另列缺口清单与外部关闭类待办。
 - **未闭合不得标记完成**：`UNCLOSED` 时运行状态可为 CLOSED（执行已收口），但任何对外表述（聊天回执、通知、看板、台账备注、收口回执）不得写「完成」「已完成」「已验收」「已交付完成」「全部通过」，统一写「已收口·未闭合」并列未闭合项、原因与关闭事件。活动 `PAUSED_AT_TURN` 时不得 CLOSED，对外只写「已暂停·未闭合」；「已收口·未闭合」只用于已收口的其他 UNCLOSED。收口回执=execution-log 末尾的固定回执块（运行状态、轮次门禁、未闭合项清单、对外表述、轮次闭合状态），末行固定 `轮次闭合状态=<值>`；聊天回执复述其末行与未闭合项清单。
 - 门禁结果、报告状态与闭合状态三者必须一致：任一未过项对应报告却为 FINAL 系，或头部闭合状态与派生表不符，均为报告失效。
 
@@ -421,7 +462,12 @@ BLOCKED → 归因审计
 
 ### 6.0 模式边界与共享状态机
 
-- SINGLE_WRITER（默认）：单写者短任务与长任务同权，execution-log 始终含逻辑 READY/WAITING/BLOCKED/DONE、当前批次、当前步骤、下一动作、解除条件、resumeAfter、一次性收判、超时、预算、副作用和证据；PREFLIGHT 必含开局授权对账卡（没有对账卡不得进入 RUNNING，见 authorization-and-autonomy.md §5）；不创建 obs/contract，不携带租约/CAS/fencingToken。长窗在同任务/授权内原地续跑，不另生成任务书、不重复请示；批次按 §6.5 串行推进。最小停止链=当前动作完成或最小作用域 GATE_BLOCKED→继续下一独立项→全义务已逐项对账（已执行、合法归因或如实登记执行偏差）且全部计划产品 AC 为 DONE/BLOCKED、批次全部退出、无待续/可执行独立项→REPORTING→CLOSED。预算不是停止链的一环。
+- SINGLE_WRITER（默认）：
+  - 单写者短任务与长任务同权，execution-log 始终含逻辑 READY/WAITING/BLOCKED/DONE、当前批次、当前步骤、下一动作、解除条件、resumeAfter、一次性收判、超时、预算、副作用和证据；
+  - PREFLIGHT 必含开局授权对账卡（没有对账卡不得进入 RUNNING，见 authorization-and-autonomy.md §5）；
+  - 不创建 obs/contract，不携带租约/CAS/fencingToken。
+  - 长窗在同任务/授权内原地续跑，不另生成任务书、不重复请示；批次按 §6.5 串行推进。
+  - 最小停止链=当前动作完成或最小作用域 GATE_BLOCKED→继续下一独立项→全义务已逐项对账（已执行、合法归因或如实登记执行偏差）且全部计划产品 AC 为 DONE/BLOCKED、批次全部退出、无待续/可执行独立项→REPORTING→CLOSED。预算不是停止链的一环。
 - PARALLEL_UNATTENDED：仅实际并行写者或外部接管时启用租约、CAS、fencingToken、分片归并与触发器迁移；长窗本身不是启用理由。任务书只冻结实际所选模式。
 
 ```text

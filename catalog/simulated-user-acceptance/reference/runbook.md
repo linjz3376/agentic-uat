@@ -44,7 +44,13 @@
 
 - **批次**：默认一个场景（S-ID）一个批次，跨场景交接单独成批或归目标场景；每个批次退出（该批 AC 已有终态或合法归因、判定已入表、证据已归格、断点已更新）即进入下一批，不等操作者。
 - **续跑驱动器（driver）三型**：`self_loop` 同回合内连续推进；`external_trigger` 由宿主定时/事件重入同一会话；`orchestrator` 由上级编排器派发。任务书声明 type、自包含 `resume_prompt`、cadence、owner、fallback。
-- **持续推进**：只要还有 READY 批次且剩余项不全是系统事件 WAITING，不得结束回合；回合只允许五种结束（清单与限制以 `reference/artifact-conventions.md` §6.5 为准）：①全部批次退出或合法归因；②仅剩系统事件 WAITING 且一次性收判已登记；③硬停止；④宿主强制中断；⑤调度续跑（driver 已物化并验证且下一回合触发已登记）。不属于这五种的结束记执行偏离 `EARLY_EXIT`，未补救前不得 CLOSED；第⑤种另有限制（本回合有真实进展才可用、相同 READY 项无新观察不得连续两次按第⑤种结束、活动调度续跑不得进入 REPORTING/CLOSED/FINAL 系）。禁止以进度汇报、等待确认、篇幅或时长、预算阈值结束回合；也不得为续跑降级入口、减少断言或跳过异常与恢复。
+- **持续推进**：只要还有 READY 批次且剩余项不全是系统事件 WAITING，不得结束回合；回合只允许五种结束（清单与限制以 `reference/artifact-conventions.md` §6.5 为准）：
+  - ①全部批次退出或合法归因；
+  - ②仅剩系统事件 WAITING 且一次性收判已登记；
+  - ③硬停止；
+  - ④宿主强制中断；
+  - ⑤调度续跑（driver 已物化并验证且下一回合触发已登记）。
+  - 不属于这五种的结束记执行偏离 `EARLY_EXIT`，未补救前不得 CLOSED；第⑤种另有限制（本回合有真实进展才可用、相同 READY 项无新观察不得连续两次按第⑤种结束、活动调度续跑不得进入 REPORTING/CLOSED/FINAL 系）。禁止以进度汇报、等待确认、篇幅或时长、预算阈值结束回合；也不得为续跑降级入口、减少断言或跳过异常与恢复。
 - **每回合收尾**：execution-log 写七项 `batch= / state= / next_action= / resume= / remaining_obligations= / evidence_landed= / cleanup_debt=`，`resume=` 含轮次 ID、报告根、execution-log 路径与续跑纪律；其中不得出现「请说继续」这类依赖操作者口令的写法。driver 不可用时写 `turn_boundary=PAUSED_AT_TURN`，处于活动状态的 `PAUSED_AT_TURN` 不得 CLOSED，只写「已暂停·未闭合」。
 - **触发器物化**：`external_trigger` 必须在 PREFLIGHT 实际创建并验证，记录触发器 ID、下次触发时间与验证证据；失败立即改 `self_loop` 继续，不等待。
 - **恢复**：先读最近进度快照与 execution-log 及权威状态，再按 `resume=` 续跑；不重新规划、不重复授权、不重跑已判定项，不因压缩丢失细节而提前收口。
