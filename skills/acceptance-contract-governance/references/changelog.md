@@ -2,6 +2,10 @@
 
 > 仅保留近期版本与里程碑摘要；完整沿革见 git log。
 
+## 1.14.2 两阶段硬隔离封口批（与 SUA 3.14.2 同步）
+
+- 同步 SUA 3.14.2 两阶段硬隔离铁律：在 `SKILL.md`、`assets/task-instruction.md`、`assets/project-instruction.md`、`self-check-gates.md` G4、`skill-interface.md`、`pitfalls.md` 与 `negative-execution-book.md` 焊死「阶段 A（`RUNNING` 纯执行取证）期间 `STOP_GATE` 实算 `READY > 0` 且无四类硬停止时，严禁进入 `JUDGING/REPORTING`、严禁创建 `interim-report` 或写收口回执（违者记 `EARLY_EXIT` 且所签报告作废）」，仅 `READY == 0` 或真实硬停止才解锁阶段 B 集中判定签发。
+
 ## 1.14.1 长链物理闸门强化批（与 SUA 3.14.1 同步）
 
 - 同步 SUA 3.14.1 长链物理兜底机制：任务书模板（`task-instruction.md`、`project-instruction.md`）、`SKILL.md` 与 `self-check-gates.md` G4 升级为「B0 强制全清障 + 必物化每 5–10 分钟外部续跑守护（`CLOSED` 删除）+ 回复前停止闸（`STOP_GATE`，`READY > 0` 禁回复）+ 3–5 条 AC/批小步拆分与双防爆架构」。

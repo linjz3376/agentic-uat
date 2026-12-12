@@ -3,7 +3,7 @@ name: simulated-user-acceptance
 description: "Use when 执行模拟用户验收（UAT）：代入用户角色模型（persona），从真实入口连续走完业务旅程，并按该入口可观察结果判定。人类 GUI/TUI/CLI 与 HUMAN_API 恒为 [UI]，MACHINE 仅用于真实机器/外部系统调用方，内部接口只作辅证。长链任务按场景分批（batch），任务书声明续跑驱动器（driver），持续推进义务与五种回合结束许可，EARLY_EXIT 与 PAUSED_AT_TURN 不得冒充收口，预算只触发检查点。覆盖任务书全义务对账、UI 主证归档、L1/L2/L3 覆盖、阻塞归因审计、复测回写与三态报告（INTERIM/FINAL-WITH-GAPS/FINAL）、轮次闭合状态。"
 license: MIT
 metadata:
-  version: "3.14.1"
+  version: "3.14.2"
   author: "linjz"
   platforms: "linux, macos, windows"
   category: [qa, uat, execution]
@@ -78,7 +78,7 @@ metadata:
 2. **依书直推，B0 全清障硬关门**：严格履行任务书冻结范围，不得擅删步骤或因前序 FAIL 放弃后续独立场景。全部广域前置（影响 ≥20% AC 或整类入口：主账号、低权账号、契约测试主体、核心造数与告警通道、对账卡）必须在 B0 打通或取得不可达/未授权铁证才准进入 B1。
 3. **物理级长链兜底（把「自觉」换成「闸门」）**：
    - **B0 强制物化外部续跑守护**：凡多批次或计划 AC >10，**B0 必须实际调用宿主定时/调度机制（如 `automation`）创建每 5–10 分钟巡检的续跑守护任务（带 `expires`）并将真实 `trigger_id` 写入 `execution-log.md` 才准进 B1**——即使任务书旧写 `driver=self_loop`，只要宿主具备定时能力也必须自动升级物化（仅宿主经实测物理无定时能力才记录原报错降级 `self_loop`）；轮次 `CLOSED` 时同回合删除守护。
-   - **回复前停止闸（Pre-Reply Stop-Gate）**：每次准备向用户输出回复前，**必须先读账本实算并输出 `STOP_GATE: DONE=x | READY=y | WAITING=z | BLOCKED=w`**；只要 `READY > 0` 且无四类硬停止，**严禁向用户输出总结回复**，立即执行下一批首个工具动作（批间禁总结文本）。
+   - **两阶段硬隔离与回复前停止闸（彻底焊死早退逃生口）**：运行期硬分为**阶段 A（`RUNNING` 纯执行取证期）**与**阶段 B（`JUDGING → REPORTING` 集中判定收口期）**。阶段 A 目标唯一——逐批清空全部 `READY`、判定同时刻落 1 行紧凑事实与原始证据/反证素材；每次准备向用户回复前必须先实算并输出 `STOP_GATE: DONE=x | READY=y | WAITING=z | BLOCKED=w`。**只要 `READY > 0` 且无四类真实硬停止，严禁进入 `JUDGING/REPORTING`、严禁创建或写入 `interim-report`/`final-report`、严禁输出收口回执与阶段总结**（违者记 `EARLY_EXIT` 且所签报告作废），立即执行下一批首个工具动作；仅当 `READY == 0` 或命中四类真实硬停止才解锁阶段 B 统一汇总判定与签发报告。
    - **小步批次（3–5 条 AC/批）与防上下文耗尽**：禁止 20 条塞成一大批（单场景 >5 条自动拆为子批 `S1-a/S1-b`）；宿主支持且未禁用子代理时按 3–5 条小批分包隔离上下文（父控总账），禁用子代理时由外部续跑守护分段跨回合自动接力至 `READY=0`。
 4. **默认放权，禁止无故中断请示**：L1 先执行后记录，L2 异步请求不等待并走默认替代，L3 任何指令不授予。进入 RUNNING 后严禁以汇报进度、询问是否继续、请示是否先修缺陷或精简步骤为由中断执行；WAITING 只留给系统事件。
 5. **推敲论证，诚实收口**：非 PASS 必须论证留证；判定同时刻落账；报告只读 `CURRENT` 当前判定，并明示「本轮结论仅在已测条款/字段/枚举范围内成立，未覆盖项不代表无缺陷」。
@@ -104,7 +104,7 @@ metadata:
   - 禁止「命令即签」「沉默即 GO」（仅约束 L2/L3）；L1 记 UNAUTHORIZED 属执行偏离，L2 未请求即记降 OMITTED；意识到自身误操作后 60 秒内禁执行中断类动作。细则见 `references/authorization-and-autonomy.md`。
 - **执行模式与长链驱动**：默认 `SINGLE_WRITER`（含逻辑四态、批次表、续跑 driver、长窗收判、最小断点）；仅真实并行写者或外部接管选 `PARALLEL_UNATTENDED`（另带租约/CAS/fencing/分片接管）。单写者长窗原地 `RUNNING⇄WAITING` 续跑，不重生成任务书、不切并行。
 - **批次节奏与五种合法回合结束**：按 **3 至 5 条 AC/批** 串行推进（单场景 >5 条自动拆子批 `S1-a/S1-b` 不破坏旅程连续性；禁 20 条塞成一大批）。**每批开局固定 2 步轻量仪式**：①1 秒检查会话有效（TTL 过期即刻重认证，属常规恢复不记偏离）；②清理残留弹窗/遮罩。首次踩到的前端交互怪癖 3 行写入本轮 `tooling/ui-quirks.md` 供后续批次复用。
-  **回复前停止闸**：每次准备向用户回复前，必须先读取 `coverage-table.md`/`execution-log.md` 实算并打印 `STOP_GATE: DONE=x | READY=y | WAITING=z | BLOCKED=w`。只要 `READY > 0` 且剩余项不全是系统事件 WAITING，严禁输出阶段总结回复，回合仅允许五种结束，违者记 `EARLY_EXIT`（未补救前不得 CLOSED，补救后可 CLOSED 但报告仍 INTERIM）：
+  **两阶段硬隔离与回复前停止闸**：阶段 A（`RUNNING`）只管执行取证与紧凑落盘，绝不写报告或收口回执；每次准备向用户回复前，必须先读取 `coverage-table.md`/`execution-log.md` 实算并打印 `STOP_GATE: DONE=x | READY=y | WAITING=z | BLOCKED=w`。只要 `READY > 0` 且剩余项不全是系统事件 WAITING，**严禁进入 `JUDGING/REPORTING`、严禁创建 `interim-report`、严禁输出阶段总结回复**，回合仅允许五种结束，违者记 `EARLY_EXIT`（未补救前不得 CLOSED，违规早签报告作废，补救后可 CLOSED 但报告仍 INTERIM）：
   1. 全部批次退出或合法归因，进入 REPORTING/CLOSED；
   2. 剩余项全为系统事件 WAITING 且一次性收判已登记；
   3. 硬停止（L3 动作、安全 NO_GO、操作者显式停止、宿主真实成本上限；L3 或通道不可用仅全部剩余项均受影响时才可结束回合）；

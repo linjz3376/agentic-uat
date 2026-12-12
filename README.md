@@ -10,8 +10,8 @@
 
 Agentic UAT is a two-skill methodology package for AI-agent-era user acceptance testing:
 
-- **acceptance-contract-governance** (v1.14.1) turns an intent such as "test feature X thoroughly" into one lean, self-contained, executable UAT task book whose body keeps 80% of its space for real persona journeys, concrete steps, field/filter/enum/header/response assertions, and machine-checkable criteria. It derives an independent `REQ-ID` atomic requirement ledger in `.tmp/` from live PRD/design/contract/source text first (preventing template-first grids, file-level shallow recon, and self-referential denominators), reports four-dimension granularity denominators transparently, runs bidirectional random sampling checks, folds entry evidence directly into the AC table (zero "ditto" omissions), enforces 6 consolidated hard gates (`G1`–`G6`), embeds visible-window carrier priority, B0 full-clearance & materialized watchdog continuation, a pre-reply `STOP_GATE`, 3–5 AC micro-batches, three-tier authorization (`L1`/`L2`/`L3`), and a six-value readiness verdict with 8 pre-execution icons.
-- **simulated-user-acceptance** (v3.14.1) executes that frozen task book as real users: in B0 it clears all wide-impact prerequisites and materializes a 5–10 minute external continuation watchdog (auto-upgrading legacy `self_loop` task books whenever the host supports scheduling, deleted on `CLOSED`), runs a pre-reply `STOP_GATE` (`DONE/READY/WAITING/BLOCKED`, forbidding summary replies while `READY > 0`), splits execution into 3–5 AC micro-batches (with subagent isolation when permitted or watchdog relay when not), prefers visible-window carriers (`VISIBLE_WINDOW` headed browsers / foreground desktop windows), runs a 2-step per-batch ritual (1-second session check + overlay clearing + `tooling/ui-quirks.md`), uses lightweight per-AC logging, applies a non-PASS argumentation gate, updates a compact 9-column current judgment table (`SUPERSEDED` history chain + atomic 4-part retest writeback), and signs off with three-state reporting (`INTERIM`/`FINAL-WITH-GAPS`/`FINAL`), `RG1`–`RG10` delivery gates, derived closure states (`UNCLOSED`/`GAPPED`/`COMPLETE`), cross-round `backlog.md`/`rounds.md`, and an explicit tested-scope boundary statement.
+- **acceptance-contract-governance** (v1.14.2) turns an intent such as "test feature X thoroughly" into one lean, self-contained, executable UAT task book whose body keeps 80% of its space for real persona journeys, concrete steps, field/filter/enum/header/response assertions, and machine-checkable criteria. It derives an independent `REQ-ID` atomic requirement ledger in `.tmp/` from live PRD/design/contract/source text first (preventing template-first grids, file-level shallow recon, and self-referential denominators), reports four-dimension granularity denominators transparently, runs bidirectional random sampling checks, folds entry evidence directly into the AC table (zero "ditto" omissions), enforces 6 consolidated hard gates (`G1`–`G6`), embeds visible-window carrier priority, B0 full-clearance & materialized watchdog continuation, two-phase isolation (Phase A pure execution forbids `interim-report` while `READY > 0`; Phase B unlocks judging/reporting only at `READY == 0` or real hard stop), a pre-reply `STOP_GATE`, 3–5 AC micro-batches, three-tier authorization (`L1`/`L2`/`L3`), and a six-value readiness verdict with 8 pre-execution icons.
+- **simulated-user-acceptance** (v3.14.2) executes that frozen task book as real users: in B0 it clears all wide-impact prerequisites and materializes a 5–10 minute external continuation watchdog (auto-upgrading legacy `self_loop` task books whenever the host supports scheduling, deleted on `CLOSED`); it enforces strict two-phase isolation—Phase A (`RUNNING`) only executes and logs compact facts/evidence while forbidding entry into `JUDGING/REPORTING` or creating `interim-report` whenever `STOP_GATE` shows `READY > 0` without a real hard stop (eliminating premature polite sign-offs), and Phase B (`JUDGING → REPORTING`) unlocks only once `READY == 0` or a real hard stop occurs. It splits execution into 3–5 AC micro-batches (with subagent isolation when permitted or watchdog relay when not), prefers visible-window carriers (`VISIBLE_WINDOW` headed browsers / foreground desktop windows), runs a 2-step per-batch ritual (1-second session check + overlay clearing + `tooling/ui-quirks.md`), applies a non-PASS argumentation gate, updates a compact 9-column current judgment table (`SUPERSEDED` history chain + atomic 4-part retest writeback), and signs off with three-state reporting (`INTERIM`/`FINAL-WITH-GAPS`/`FINAL`), `RG1`–`RG10` delivery gates, derived closure states (`UNCLOSED`/`GAPPED`/`COMPLETE`), cross-round `backlog.md`/`rounds.md`, and an explicit tested-scope boundary statement.
 
 **What it is not**: this is not a framework for testing agent harnesses, and it is not a unit-test generator. It is a methodology for letting AI agents perform user acceptance testing while humans retain judgment.
 
@@ -132,8 +132,8 @@ LICENSE   MIT license
 ```
 
 - Bundle package version: **1.1.1**
-- acceptance-contract-governance: **1.14.1** ([changelog](skills/acceptance-contract-governance/references/changelog.md))
-- simulated-user-acceptance: **3.14.1** ([changelog](skills/simulated-user-acceptance/references/changelog.md))
+- acceptance-contract-governance: **1.14.2** ([changelog](skills/acceptance-contract-governance/references/changelog.md))
+- simulated-user-acceptance: **3.14.2** ([changelog](skills/simulated-user-acceptance/references/changelog.md))
 
 The package semver tracks the bundle. Each skill maintains its own version history in its changelog.
 
@@ -147,8 +147,8 @@ MIT © linjz. See [LICENSE](LICENSE).
 
 Agentic UAT 是面向 AI 智能体时代的用户验收测试双技能方法学包：
 
-- **acceptance-contract-governance**（v1.14.1）把「重点测 XX」转换为一份精干、自包含、80% 篇幅聚焦业务主菜的 UAT 任务书：先从 PRD/设计/契约/源码正文抽取独立的 `.tmp/` 原子条款底稿（`REQ-ID`，覆盖筛选列表、实体字段、层次操作、契约公共头与参数、响应结构、枚举值域六类规格单元），再由底稿派生真实用户场景、可执行步骤与量化判据（彻底防模板先行、文件层浅侦察与自证分母）；报出颗粒度四维独立分母并做双向随机抽样反查，把入口形态与可达实证直接并入 AC 主表 1 列（零「其余同构」省略），以 6 大合并硬闸（G1–G6）替代 37 道冗余细闸，并冻结可见窗口优先、B0 全清障与外部续跑守护、回复前 `STOP_GATE`、3–5 条小步批次、三层授权与六值执行就绪图标。
-- **simulated-user-acceptance**（v3.14.1）以真实用户身份执行冻结任务书：B0 一次清障全部广域前置并强制物化每 5–10 分钟外部续跑守护（宿主机支持定时时自动升级覆盖旧书 `self_loop`，`CLOSED` 时删除）；回复前必跑机器停止闸（`STOP_GATE: DONE/READY/WAITING/BLOCKED`，`READY > 0` 物理禁发总结回复）；按 3–5 条 AC/批小步推进（获准子代理时分包隔离上下文，禁用子代理时由外部守护跨回合接力）；人类 GUI/TUI 优先采用可见窗口载体（`VISIBLE_WINDOW` 有头浏览器/真实前景桌面窗口）；每批开局 2 步轻量仪式（1 秒查会话+清遮罩+`tooling/ui-quirks.md` 复用）配单行轻账；覆盖三层授权零中断、非 PASS 论证闸、精简 9 列当前判定表与 `SUPERSEDED` 替代链、复测回写四件套、三态报告、RG1–RG10 交付门禁、派生闭合状态、跨轮待办 `backlog.md`/`rounds.md` 及「结论仅在已测范围内成立」声明。
+- **acceptance-contract-governance**（v1.14.2）把「重点测 XX」转换为一份精干、自包含、80% 篇幅聚焦业务主菜的 UAT 任务书：先从 PRD/设计/契约/源码正文抽取独立的 `.tmp/` 原子条款底稿（`REQ-ID`，覆盖筛选列表、实体字段、层次操作、契约公共头与参数、响应结构、枚举值域六类规格单元），再由底稿派生真实用户场景、可执行步骤与量化判据（彻底防模板先行、文件层浅侦察与自证分母）；报出颗粒度四维独立分母并做双向随机抽样反查，把入口形态与可达实证直接并入 AC 主表 1 列（零「其余同构」省略），以 6 大合并硬闸（G1–G6）替代 37 道冗余细闸，并冻结可见窗口优先、B0 全清障与外部续跑守护、两阶段硬隔离（阶段 A 纯执行禁碰 `interim-report`，仅 `READY == 0` 或硬停止解锁阶段 B）、回复前 `STOP_GATE`、3–5 条小步批次、三层授权与六值执行就绪图标。
+- **simulated-user-acceptance**（v3.14.2）以真实用户身份执行冻结任务书：B0 一次清障全部广域前置并强制物化每 5–10 分钟外部续跑守护（宿主机支持定时时自动升级覆盖旧书 `self_loop`，`CLOSED` 时删除）；执行**两阶段硬隔离**——阶段 A（`RUNNING`）纯执行取证，回复前必跑 `STOP_GATE` 实算 `READY` 数，只要 `READY > 0` 且无四类真实硬停止即严禁进入 `JUDGING/REPORTING`、严禁创建 `interim-report` 或写收口回执（彻底焊死 6 分钟体面早退逃生口），仅 `READY == 0` 或真实硬停止才解锁阶段 B 集中判定签发；按 3–5 条 AC/批小步推进（获准子代理时分包隔离上下文，禁用子代理时由外部守护跨回合接力）；人类 GUI/TUI 优先采用可见窗口载体（`VISIBLE_WINDOW`）；每批开局 2 步轻量仪式（1 秒查会话+清遮罩+`tooling/ui-quirks.md` 复用）；覆盖三层授权零中断、非 PASS 论证闸、精简 9 列当前判定表与 `SUPERSEDED` 替代链、复测回写四件套、三态报告、RG1–RG10 交付门禁、派生闭合状态、跨轮待办 `backlog.md`/`rounds.md` 及「结论仅在已测范围内成立」声明。
 
 **不是什么**：不是用于搭建测试智能体的框架，也不是单元测试生成器；它是让 AI 执行体完成用户验收测试、由人类保留裁判权的方法学。
 
@@ -269,8 +269,8 @@ LICENSE   MIT 许可证
 ```
 
 - 整包版本：**1.1.1**
-- acceptance-contract-governance：**1.14.1**（[变更记录](skills/acceptance-contract-governance/references/changelog.md)）
-- simulated-user-acceptance：**3.14.1**（[变更记录](skills/simulated-user-acceptance/references/changelog.md)）
+- acceptance-contract-governance：**1.14.2**（[变更记录](skills/acceptance-contract-governance/references/changelog.md)）
+- simulated-user-acceptance：**3.14.2**（[变更记录](skills/simulated-user-acceptance/references/changelog.md)）
 
 整包按语义化版本（semver）演进，两个技能分别在各自变更记录中维护独立版本历史。
 
