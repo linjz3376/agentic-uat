@@ -2,6 +2,10 @@
 
 > 仅保留近期版本与里程碑摘要；完整沿革见 git log。
 
+## 1.13.17 生成深度与条款台账闭合批（与 SUA 3.13.17 同步）
+
+- 根治「模板先行、文件层浅侦察、自证分母与入口卡省略」造成的生成深度不足：工作流第 1 步前移升级为「需求深读与独立 `REQ-ID` 原子条款台账（覆盖六类规格单元）」，紧接第 2 步场景建模（替代原「先画场景/域格子再解析需求」弱顺序）；`coverage-metrics.md` 新增反自证分母闸与颗粒度四维透明报数；`test-depth-dimensions.md` 确立十一维事前加钻铁律；`self-check-gates.md` 强化 §34 入口举证卡零豁免（N 条产品 AC 必 N 行、禁「其余同构」）并新增 §37「生成深度与条款台账闭合闸」（纯增量，含双向随机抽样反查、未核实假设清单与防结构隐性继承）及配套正反样例 `positive/negative-depth-derivation.md`；模板增 §3.F 落点。
+
 ## 1.13.16 全量样例盲区清零批（与 SUA 3.13.16 同步）
 
 - 逐行补读其余 22 份 `gate-samples/` 正反样例，实现两技能 63/63 份文件 100% 精读清零；补齐 `positive-retest-writeback.md` 当前判定表至 18 列、`positive-round-contract.md` 复验任务书批次表与 driver 字段、`positive-execution-book.md` 硬停止四类与非豁免 `⛔` 三关记录，修缮 `coverage-repayment.md`、`coverage-user-order.md`、`negative-execution-book.md` 并全库收紧 `PAUSED_AT_TURN` 触发口径。
