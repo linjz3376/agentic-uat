@@ -15,4 +15,4 @@
 | AGGREGATED_AC_WITH_REQ_MAP | doc=coverage; req_total=14; ac_total=5; req_mapped_per_assertion=yes; entry_card_rows=5; bidirectional_sample=pass | PASS_NO_VIOLATION |
 | NARROW_REVERIFY_FULL_TRACE | doc=audit; scope=narrow_reverify; req_total=4; ac_total=4; full_bidirectional_trace=pass; entry_card_rows=4 | PASS_NO_VIOLATION |
 
-正例对照：单条 AC 合法聚合多个紧密同表单字段断言、且每个原子 `REQ-ID` 逐条映射到该 AC 具体断言（并在执行期逐子项留证）、入口举证卡满行零省略且双向抽样全命中，属于合法高效设计；总条款 <10 的极窄复验轮以全量双向回溯替代 10 条抽样同样合法。不得把「AC 数少于原子条款台账数」误报为漏测，也不得放行「AC 1:1 改写充当需求分母」或「入口举证卡写其余同构」。
+正例对照：单条 AC 合法聚合多个紧密同表单字段断言、且每个原子 `REQ-ID` 逐条映射到该 AC 具体断言（并在执行期逐子项留证）、AC 表「入口实证」列满行零省略且双向抽样全命中，属于合法高效设计；总条款 <10 的极窄复验轮以全量双向回溯替代 10 条抽样同样合法。不得把「AC 数少于原子条款台账数」误报为漏测，也不得放行「AC 1:1 改写充当需求分母」或「入口实证列写其余同构」。

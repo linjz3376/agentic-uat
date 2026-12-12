@@ -2,6 +2,12 @@
 
 > 仅保留近期版本与里程碑摘要；完整沿革见 git log。
 
+## 1.15.0 回归实战内核重塑批（与 SUA 3.15.0 同步）
+
+- **回归 `1.5.33` 精锐实战骨架（85% 业务主菜 + 零早退诱因）**：空白任务书模板 `assets/task-instruction.md` 压实至约 3,900 字纯业务+干活骨架，内联「执行到底唯一完工终点」（全部可执行项测完留证后一次性出终报），彻底移除任何诱导中途签发半成品报告、每批停顿汇报或请示是否继续的条款。
+- **保留并固化 5 条真战力**：先深读正文在 `.tmp/` 建六类规格单元独立 `REQ-ID` 底稿（不塞进正文）+ 颗粒度四维独立分母 + 双向抽样反查、AC 表 1 列逐行写实入口实证（零「其余同构」）、可见窗口载体优先（有显示环境禁静默无头）、开局一次清障广域前置 + 测试环境默认放权、失败复核与「结论仅在已测范围内成立」声明。
+- **彻底退役 4 份官僚规范与 25 份官僚样例**：删除 `assets/parallel-unattended-appendix.md`、`references/icon-governance.md`、`references/terminology.md`、`references/provenance-gate.md` 与 25 份行政治理样例，下线 Cell/Case/Run 归格、13 图标枚举、六值就绪、RG1–RG10、五种结束/`driver`/`STOP_GATE`、三本账与 9 列替代链；交付前自检精简为 5 项直白硬检 + 8 份精锐回归样例。
+
 ## 1.14.2 两阶段硬隔离封口批（与 SUA 3.14.2 同步）
 
 - 同步 SUA 3.14.2 两阶段硬隔离铁律：在 `SKILL.md`、`assets/task-instruction.md`、`assets/project-instruction.md`、`self-check-gates.md` G4、`skill-interface.md`、`pitfalls.md` 与 `negative-execution-book.md` 焊死「阶段 A（`RUNNING` 纯执行取证）期间 `STOP_GATE` 实算 `READY > 0` 且无四类硬停止时，严禁进入 `JUDGING/REPORTING`、严禁创建 `interim-report` 或写收口回执（违者记 `EARLY_EXIT` 且所签报告作废）」，仅 `READY == 0` 或真实硬停止才解锁阶段 B 集中判定签发。

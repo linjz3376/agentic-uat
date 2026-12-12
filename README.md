@@ -10,20 +10,20 @@
 
 Agentic UAT is a two-skill methodology package for AI-agent-era user acceptance testing:
 
-- **acceptance-contract-governance** (v1.14.2) turns an intent such as "test feature X thoroughly" into one lean, self-contained, executable UAT task book whose body keeps 80% of its space for real persona journeys, concrete steps, field/filter/enum/header/response assertions, and machine-checkable criteria. It derives an independent `REQ-ID` atomic requirement ledger in `.tmp/` from live PRD/design/contract/source text first (preventing template-first grids, file-level shallow recon, and self-referential denominators), reports four-dimension granularity denominators transparently, runs bidirectional random sampling checks, folds entry evidence directly into the AC table (zero "ditto" omissions), enforces 6 consolidated hard gates (`G1`–`G6`), embeds visible-window carrier priority, B0 full-clearance & materialized watchdog continuation, two-phase isolation (Phase A pure execution forbids `interim-report` while `READY > 0`; Phase B unlocks judging/reporting only at `READY == 0` or real hard stop), a pre-reply `STOP_GATE`, 3–5 AC micro-batches, three-tier authorization (`L1`/`L2`/`L3`), and a six-value readiness verdict with 8 pre-execution icons.
-- **simulated-user-acceptance** (v3.14.2) executes that frozen task book as real users: in B0 it clears all wide-impact prerequisites and materializes a 5–10 minute external continuation watchdog (auto-upgrading legacy `self_loop` task books whenever the host supports scheduling, deleted on `CLOSED`); it enforces strict two-phase isolation—Phase A (`RUNNING`) only executes and logs compact facts/evidence while forbidding entry into `JUDGING/REPORTING` or creating `interim-report` whenever `STOP_GATE` shows `READY > 0` without a real hard stop (eliminating premature polite sign-offs), and Phase B (`JUDGING → REPORTING`) unlocks only once `READY == 0` or a real hard stop occurs. It splits execution into 3–5 AC micro-batches (with subagent isolation when permitted or watchdog relay when not), prefers visible-window carriers (`VISIBLE_WINDOW` headed browsers / foreground desktop windows), runs a 2-step per-batch ritual (1-second session check + overlay clearing + `tooling/ui-quirks.md`), applies a non-PASS argumentation gate, updates a compact 9-column current judgment table (`SUPERSEDED` history chain + atomic 4-part retest writeback), and signs off with three-state reporting (`INTERIM`/`FINAL-WITH-GAPS`/`FINAL`), `RG1`–`RG10` delivery gates, derived closure states (`UNCLOSED`/`GAPPED`/`COMPLETE`), cross-round `backlog.md`/`rounds.md`, and an explicit tested-scope boundary statement.
+- **acceptance-contract-governance** (v1.15.0) turns an intent such as "test feature X thoroughly" into one sharp, self-contained, executable UAT task book whose body reserves 85% of its space for real persona journeys, concrete steps, field/filter/enum/header/response assertions, and machine-checkable criteria. It reads live PRD/design/contract/source text deeply into an independent `.tmp/` `REQ-ID` ledger first (preventing template-first grids, file-level shallow recon, and self-referential denominators), reports four-dimension granularity denominators transparently, runs bidirectional random sampling checks, folds entry evidence directly into the AC table (zero "ditto" omissions), runs 5 crisp pre-delivery checks, and embeds visible-window carrier priority, upfront wide-prerequisite clearance, default test-environment autonomy, and a single-finish-line execution discipline with zero mid-run exit traps.
+- **simulated-user-acceptance** (v3.15.0) executes that frozen task book as real users from start to finish without external watchdogs or bureaucratic state machines: it leads with a bounded 6-step interaction control flow (fresh perception, authoritative verification, 2-attempt no-progress escalation across observation/path/minimal-scope blocking, intent binding, routine session relogin + `tooling/ui-quirks.md`, and compact logging), clears wide prerequisites upfront, prefers visible-window carriers (headed browsers / foreground desktop windows; no silent headless downgrade in graphical environments, no batch-script exit-code PASS), verifies post-action changes and real UI controls, re-verifies failures before classifying user-language defects (separating `TECH-OBS`), and runs straight through all executable scenarios and ACs before issuing one final report (`FINAL` / `FINAL-WITH-GAPS`, with `INTERIM` reserved solely for genuine unavoidable interruption or incomplete evidence) plus an explicit tested-scope boundary statement.
 
-**What it is not**: this is not a framework for testing agent harnesses, and it is not a unit-test generator. It is a methodology for letting AI agents perform user acceptance testing while humans retain judgment.
+**What it is not**: this is not a framework for testing agent harnesses, and it is not a unit-test generator. It is a pure, portable methodology for letting AI agents perform thorough user acceptance testing while humans retain judgment.
 
 ### How the two skills work together
 
 ```text
 Your intent             Generation-side governance        Execution-side UAT             Feedback
 "Test XX thoroughly" →  acceptance-contract-governance  →  simulated-user-acceptance  →  Project knowledge
-                        ├─ Four live test-basis sources     ├─ Real persona journeys       (B hypotheses,
-                        ├─ Scenarios + AC-ID points         ├─ UI proof + blocked audit      fixtures/playbooks,
-                        ├─ Self-contained task book         ├─ Three-state report            new AC proposals,
-                        └─ Thresholds and risk choices      └─ Artifact tree                 next generation)
+                        ├─ Live sources deep read (.tmp)    ├─ Real persona journeys       (B hypotheses,
+                        ├─ Scenarios + AC-ID points         ├─ Visible-window UI proof      fixtures/playbooks,
+                        ├─ Self-contained task book         ├─ Failure re-verification      new AC proposals,
+                        └─ Quantified criteria & scope      └─ Single final report          next generation)
                         Generation ≠ Execution              Runtime = this task book + this run's evidence
 ```
 
@@ -31,54 +31,40 @@ The following division of labor has a single source in `references/skill-interfa
 
 | Concern | Owner | What it means |
 |---|---|---|
-| Test basis, AC-IDs, and coverage formulas | Governance | `coverage-metrics.md` is the only authority |
-| Report states, artifact tree, and evidence naming | Execution | `artifact-conventions.md` is the only authority |
-| Rules used during execution | Frozen task-book snapshot | No live skill-version switching; stricter host safety rules always win |
-| Generation versus execution | Strictly separated | A task book is generated and reviewed first; generation and execution are never one unreviewed step |
+| Live-source deep read, AC-IDs, and coverage formulas | Governance | `coverage-metrics.md` is the only authority |
+| Execution flow, failure re-verification, artifact tree, and final report | Execution | `artifact-conventions.md` is the only authority |
+| Rules used during execution | Self-contained task book | Zero runtime external spec pointers; stricter host safety rules always win |
+| Generation versus execution | Strictly separated | A task book is generated and reviewed first; generation and execution are never merged |
 
-A typical flow is: state an intent such as "test module XX thoroughly" or "test the whole project in depth" → governance produces a self-contained task book → any carrier satisfying task injection, environment reach, and bounded-loop requirements executes it book-in-hand under the execution skill's discipline → the report lands in the artifact tree → lessons return to project-side knowledge and new acceptance-point proposals return to the next generation cycle.
+A typical flow is: state an intent such as "test module XX thoroughly" or "test the whole project in depth" → governance deep-reads live sources into `.tmp/` and produces a self-contained task book → any execution carrier picks up the book, clears wide prerequisites once, executes every reachable scenario and AC continuously through visible real entries, and emits one final report with evidence and cleanup verification.
 
-### Coverage and execution model
+### Coverage and execution discipline
 
-The package covers both requirement coverage and business-combination coverage. The latter is optional for genuinely independent simple ACs and mandatory when any AC contains joint conditions, an explicit decision table or state transition, a high-risk combination, scenario regrouping, or cross-scenario/reverification traceability.
-
-Terminology: AC = acceptance criterion, Cell = business-condition cell, Case = executable subcase, Run = one execution, and profile = the optional combination-coverage scheme.
-
-- **Design**: current test-basis sources define dimensions, values, and constraints. Each required Cell has at least one primary Case; each Case has one primary Cell and one primary AC. Independent simple ACs use an implicit single-cell `AC=Case` mapping. High-risk boundaries and rejection cells are mandatory; ordinary combinations may use Pairwise or remain documented candidates. Case counts are derived, never preset to targets such as 31 or 64.
-- **Execution**: the Run master table records each execution once. Run-Case details hold one `Run×Case` per row with assertion-level verdicts and evidence. The Case status table records executed cases as well as cases with evidence of being unimplemented or not applicable (SKIP_EVIDENCED) and GATE_BLOCKED cases; the latter two categories do not require a product-execution Run. The latest valid FULL Run-Case—one covering all planned assertions for that Case, with `retest_outcome` not `NO_REPRO`/`INVALID`—forms the baseline; later PARTIAL Run-Case details only supplement or downgrade it: partial failures override earlier passes, partial passes cannot flip a case green, and a partial pass without a full baseline is only PARTIAL. REVERIFY uses `reverify_of` to preserve identity.
-- **Judgment and evidence**: AC state aggregates all primary and secondary assertions. MIXED states retain the complete cause set, so budget exhaustion and omission cannot disappear into an external-gap classification. Planned references determine whether evidence is mapped; relabeling evidence as `UNMAPPED_OBSERVATION` cannot bypass mapping. Evidence completeness selects `INTERIM`, `FINAL-WITH-GAPS`, or `FINAL`; it does not independently block fallback-report generation or the separate execution-lifecycle marker `CLOSED`, which is not a fourth report state.
+- **Anti-self-referential requirement coverage**: governance extracts an independent `.tmp/` `REQ-ID` ledger across six specification units (filters/lists, entity fields, hierarchy/state operations, common headers/parameters, response structures, and business enum domains) before designing ACs, keeping `.tmp/` out of the task-book body while reporting four granularity denominators and bidirectional random sampling checks.
+- **Risk-based combinations & 11-dimension depth**: D1 content/data verification leads every test plan, paired with D2–D11 failure-mode probing, boundary derivation, and on-demand Pairwise combinations (high-risk security/permission/irreversible rejections are never sampled away).
+- **Single-finish-line execution**: no mid-run progress stops, no asking "should I continue", and no premature `interim-report` sign-offs while executable items remain. Local hard blockers are logged with objective proof as `⛔ BLOCKED`, and execution immediately proceeds through all remaining scenarios until every executable item is verified and summarized in one final report.
 
 ### Compatible execution carriers
 
-The skills impose three hard requirements on an execution agent. Any harness satisfying them is a legal carrier:
-
-1. **Task injection**: accepts task text non-interactively through a headless CLI, session API, or script interface, so runs can be scheduled or triggered externally.
-2. **Environment reach**: provides file-system read/write access for the artifact tree and at least one UI-driving channel, such as browser automation, desktop input, or delegated human operation.
-3. **Bounded loop**: follows fresh observation → authoritative verification → progress-proof retry ladder → hard budget instead of running without bounds.
+Any agent harness providing task injection, filesystem access for artifacts, and a real UI/API execution channel (browser automation, desktop automation, or CLI/API) can execute a frozen task book directly without requiring these skills to be installed on the runner.
 
 | Carrier | Carrier form | Status |
 |---|---|---|
-| OpenCode | Native skill discovery + `opencode run` headless | ✅ Verified; the methodology's home carrier |
-| Claude Code | `claude -p` headless + skills + computer use | Architecture-compatible; community reports welcome |
-| Codex CLI / ChatGPT | Non-interactive execution mode | Architecture-compatible |
-| Gemini CLI | Headless print mode | Architecture-compatible |
-| Cursor / Copilot (VS Code) | Agent mode + asynchronous coding agent | Partially architecture-compatible; weaker task injection may require external scheduling wrappers |
-| OpenClaw / WorkBuddy / Hermes Agent | Host agents with a CLI or gateway entry | Architecture-compatible |
-
-> **Compatibility caveat**: carriers other than OpenCode are compatible at the architecture level, not battle-tested. First real runs on a new carrier may require carrier-specific SOP additions; contribute those lessons back as project-side playbooks.
+| OpenCode | Native skill discovery + interactive or headless CLI | ✅ Verified; the methodology's home carrier |
+| Claude Code | Skills + CLI + browser/desktop automation | Architecture-compatible |
+| Codex CLI / ChatGPT | Non-interactive or agent execution mode | Architecture-compatible |
+| Gemini CLI | CLI agent execution | Architecture-compatible |
+| Cursor / Copilot (VS Code) | Agent mode | Architecture-compatible |
+| OpenClaw / WorkBuddy / Hermes Agent | Host agents with CLI or gateway entry | Architecture-compatible |
 
 ### Design tenets
 
-- **Human-first judgment**: human GUI/TUI/CLI interfaces and HUMAN_API workflows stay under [UI] identity; machine callers use their product contract; internal APIs remain auxiliary.
-- **Persona journeys first**: scenarios represent real user goals and continuous journeys. AC, scenario, and REVERIFY counts cannot substitute for branch coverage.
-- **GUI fidelity**: when a human persona's primary GUI is reachable, real GUI events are mandatory; CLI/API cannot be used merely to ease automation or bypass UI defects.
-- **Bounded autonomy**: fresh perception, authoritative verification, progress-proof retries, scoped blocking, and hard budgets ensure every task terminates with a report.
-- **Scoped execution profiles**: `SINGLE_WRITER` always includes the autonomous long-task core and one-shot resumption; `PARALLEL_UNATTENDED` adds leases/CAS/fencing only for actual parallel writers or external takeover.
-- **Risk-bounded coverage**: high-risk cells are mandatory while ordinary combinations remain risk-sampled; Pairwise is explicitly non-exhaustive and never becomes a hidden full Cartesian product.
-- **Portable fixtures**: repayment, permission governance, and user order handling share one schema with domain-specific data kept outside the core methodology.
-- **Machine-checkable gates**: coverage, mapping, evidence, encoding, and report truth tables are computed and tested with positive and negative fixtures rather than asserted by prose.
-- **Carrier neutrality**: OpenCode is one supported carrier, not a dependency; other agents can execute a frozen task book without owning these skills.
-- **Standards alignment**: ISO/IEC/IEEE 29119-3 documentation separation, three-state reporting, and explicit artifact conventions.
+- **Testing craft over bureaucracy**: 85% of the task book and methodology focuses on real user goals, concrete steps, visual verification, and finding real product defects—never drowning the runner in administrative state machines.
+- **Human-first judgment**: human GUI/TUI/CLI interfaces and `HUMAN_API` workflows stay under `[UI]`; `[MACHINE]` is reserved for genuine machine/external-system callers with their own credentials and public contracts; internal APIs remain auxiliary.
+- **Visible-window priority & GUI fidelity**: prefer visible headed browser windows and foreground desktop windows in graphical environments; require real input events, post-action observable changes, and judge-in-the-loop screenshots; never substitute API calls or batch-script exit codes for UI passes.
+- **Bounded interaction control**: fresh perception → authoritative verification → 2-attempt no-progress escalation (re-observe → change path → minimal-scope `⛔ BLOCKED` and continue) prevents blind retries and stalls.
+- **Re-verify before blaming**: before logging `❌ FAIL`, re-check with alternate samples/states and align against specs (conflicting specs become `⏸️ HOLD`); separate `TECH-OBS` from user-language defects.
+- **Carrier neutrality & standards alignment**: pure portable markdown methodology aligned with ISO/IEC/IEEE 29119-3 and 29148, with zero external plugin or watchdog dependencies.
 
 ### Install
 
@@ -120,7 +106,7 @@ git clone --branch v1.1.1 --depth 1 https://github.com/linjz3376/agentic-uat
 # "skills": ["/absolute/path/to/agentic-uat/skills"]
 ```
 
-After installation, an intent such as "test module XX thoroughly" routes to the governance skill for task-book generation; executing that book routes to the execution skill. Any carrier satisfying all three requirements above can execute the frozen book—OpenCode, Claude Code, Codex, or your own harness.
+After installation, an intent such as "test module XX thoroughly" routes to the governance skill for task-book generation; executing that book routes to the execution skill.
 
 ### Repository layout and versions
 
@@ -132,8 +118,8 @@ LICENSE   MIT license
 ```
 
 - Bundle package version: **1.1.1**
-- acceptance-contract-governance: **1.14.2** ([changelog](skills/acceptance-contract-governance/references/changelog.md))
-- simulated-user-acceptance: **3.14.2** ([changelog](skills/simulated-user-acceptance/references/changelog.md))
+- acceptance-contract-governance: **1.15.0** ([changelog](skills/acceptance-contract-governance/references/changelog.md))
+- simulated-user-acceptance: **3.15.0** ([changelog](skills/simulated-user-acceptance/references/changelog.md))
 
 The package semver tracks the bundle. Each skill maintains its own version history in its changelog.
 
@@ -147,20 +133,20 @@ MIT © linjz. See [LICENSE](LICENSE).
 
 Agentic UAT 是面向 AI 智能体时代的用户验收测试双技能方法学包：
 
-- **acceptance-contract-governance**（v1.14.2）把「重点测 XX」转换为一份精干、自包含、80% 篇幅聚焦业务主菜的 UAT 任务书：先从 PRD/设计/契约/源码正文抽取独立的 `.tmp/` 原子条款底稿（`REQ-ID`，覆盖筛选列表、实体字段、层次操作、契约公共头与参数、响应结构、枚举值域六类规格单元），再由底稿派生真实用户场景、可执行步骤与量化判据（彻底防模板先行、文件层浅侦察与自证分母）；报出颗粒度四维独立分母并做双向随机抽样反查，把入口形态与可达实证直接并入 AC 主表 1 列（零「其余同构」省略），以 6 大合并硬闸（G1–G6）替代 37 道冗余细闸，并冻结可见窗口优先、B0 全清障与外部续跑守护、两阶段硬隔离（阶段 A 纯执行禁碰 `interim-report`，仅 `READY == 0` 或硬停止解锁阶段 B）、回复前 `STOP_GATE`、3–5 条小步批次、三层授权与六值执行就绪图标。
-- **simulated-user-acceptance**（v3.14.2）以真实用户身份执行冻结任务书：B0 一次清障全部广域前置并强制物化每 5–10 分钟外部续跑守护（宿主机支持定时时自动升级覆盖旧书 `self_loop`，`CLOSED` 时删除）；执行**两阶段硬隔离**——阶段 A（`RUNNING`）纯执行取证，回复前必跑 `STOP_GATE` 实算 `READY` 数，只要 `READY > 0` 且无四类真实硬停止即严禁进入 `JUDGING/REPORTING`、严禁创建 `interim-report` 或写收口回执（彻底焊死 6 分钟体面早退逃生口），仅 `READY == 0` 或真实硬停止才解锁阶段 B 集中判定签发；按 3–5 条 AC/批小步推进（获准子代理时分包隔离上下文，禁用子代理时由外部守护跨回合接力）；人类 GUI/TUI 优先采用可见窗口载体（`VISIBLE_WINDOW`）；每批开局 2 步轻量仪式（1 秒查会话+清遮罩+`tooling/ui-quirks.md` 复用）；覆盖三层授权零中断、非 PASS 论证闸、精简 9 列当前判定表与 `SUPERSEDED` 替代链、复测回写四件套、三态报告、RG1–RG10 交付门禁、派生闭合状态、跨轮待办 `backlog.md`/`rounds.md` 及「结论仅在已测范围内成立」声明。
+- **acceptance-contract-governance**（v1.15.0）把「重点测 XX」转换为一份锋利、自包含、85% 篇幅聚焦业务主菜的 UAT 任务书：先打开 PRD/设计/契约/源码正文抽取独立的 `.tmp/` 原子条款底稿（`REQ-ID`，覆盖筛选列表、实体字段、层次操作、契约公共头与参数、响应结构、枚举值域六类规格单元），再由底稿派生真实用户场景、可执行步骤与量化判据（彻底防模板先行、文件层浅侦察与自证分母）；透明报出颗粒度四维独立分母并做双向随机抽样反查，把入口形态与可达实证直接写进 AC 主表 1 列（零「其余同构」省略），以 5 项直白交付自检把关，并内联可见窗口优先、开局一次清障、测试环境默认放权与「全部可执行项测完才一次性出终报」的纯干活规程（彻底清零诱导中途签半成品报告的官僚条款）。
+- **simulated-user-acceptance**（v3.15.0）以纯方法、零外挂依赖的方式代入真实用户角色把任务书一口气测到底：以有界 6 步交互控制流（新鲜感知、权威求证、两次无进展升级换层/换路径/最小作用域阻塞、意图绑定、会话过期直接重登 + `tooling/ui-quirks.md` 怪癖复用、单行紧凑记录）稳步推进；开局一次清障广域前置；人类 GUI/TUI 优先采用可见窗口载体（有头浏览器/前景桌面窗口，有显示环境禁静默无头、禁批脚本退出码代判）；每次真实操作后验证可见变化，遇失败先换维复核再核对规范（分离 `TECH-OBS` 与用户语言缺陷），全部可执行项清零后再一次性输出最终报告（`FINAL` / `FINAL-WITH-GAPS`，仅真实不可抗中断或证据不全才用 `INTERIM`）并固定声明「结论仅在已实际执行并留证的范围内成立」。
 
-**不是什么**：不是用于搭建测试智能体的框架，也不是单元测试生成器；它是让 AI 执行体完成用户验收测试、由人类保留裁判权的方法学。
+**不是什么**：不是用于搭建测试智能体的框架，也不是单元测试生成器；它是纯方法、零外挂依赖、让 AI 执行体踏实做透用户验收测试并由人类保留裁判权的方法学。
 
 ### 两技能如何协作
 
 ```text
 你说出意图             生成侧治理                        执行侧验收                    闭环回灌
 「重点测 XX」  →      acceptance-contract-governance → simulated-user-acceptance → 项目侧知识
-                     ├─ 四活源挖素材                     ├─ persona 真实连续旅程       （B 表变异假设、
-                     ├─ 场景建模 + AC-ID 验收点          ├─ UI 主证 + 受阻归因审计        fixtures/playbooks、
-                     ├─ 自包含任务书                     ├─ 三态报告与产物树             新验收点提交、
-                     └─ 门槛与风险选择                   └─ 本轮实际执行与证据           下一轮生成）
+                     ├─ 活源正文深读（.tmp 底稿）        ├─ persona 真实连续旅程       （B 表变异假设、
+                     ├─ 场景建模 + AC-ID 验收点          ├─ 可见窗口 UI 主证            fixtures/playbooks、
+                     ├─ 自包含任务书（85% 业务）         ├─ 失败复核与用户语言缺陷       新验收点建议、
+                     └─ 量化判据与清晰范围               └─ 执行到底一次性终报          下一轮生成）
                      生成任务 ≠ 执行任务                     执行期只看本轮任务书+本轮实测
 ```
 
@@ -168,54 +154,40 @@ Agentic UAT 是面向 AI 智能体时代的用户验收测试双技能方法学�
 
 | 关注点 | 归属 | 含义 |
 |---|---|---|
-| test basis、AC-ID、覆盖公式 | 生成侧治理 | `coverage-metrics.md` 是唯一权威 |
-| 报告三态、产物树、证据命名 | 执行侧验收 | `artifact-conventions.md` 是唯一权威 |
-| 执行期使用的规范 | 本轮任务书冻结快照 | 不追随外部技能最新版本；宿主更严安全规则始终优先 |
+| 活源深读、AC-ID、覆盖公式 | 生成侧治理 | `coverage-metrics.md` 是唯一权威 |
+| 交互控制流、失败复核、产物树与终报 | 执行侧验收 | `artifact-conventions.md` 是唯一权威 |
+| 执行期使用的规范 | 自包含任务书 | 零运行时外部规范指针；宿主更严安全红线始终优先 |
 | 生成任务与执行任务 | 严格分离 | 任务书先生成并经评审再执行；生成与执行不合并为一步 |
 
-典型流程：你说「重点测 XX 模块」或「全项目深度测一遍」→ 治理技能产出自包含任务书 → 任意满足任务注入、环境可达和有界循环三项要求的执行体拿着任务书，按执行侧纪律完成验收 → 报告落产物树 → 经验回灌项目侧知识库，新验收点提交给下一轮生成。
+典型流程：你说「重点测 XX 模块」或「全项目深度测一遍」→ 治理技能深读活源正文到 `.tmp/` 并产出自包含任务书 → 任意执行体拿书开局一次清障，以可见窗口真实入口连续测完所有可执行场景与 AC，最后一次性落最终报告并清场验证。
 
-### 覆盖与执行模型
+### 覆盖与执行纪律
 
-本包同时度量需求覆盖与业务组合覆盖。彼此独立的简单 AC 可使用轻量路径；任一 AC 存在联合条件、显式判定表或状态转换、高风险组合、场景重分组、跨场景或复验归格时，则必须展开组合覆盖 profile。
-
-术语：AC＝验收点，Cell＝业务条件组合格，Case＝执行子用例，Run＝一次执行，profile＝组合覆盖方案。
-
-- **设计期**：以当前 test basis 定义维度、取值和约束。每个必需 Cell 至少有一个主 Case，每个 Case 固定一个主 Cell 和一个主 AC；独立简单 AC 以隐式单格 `AC=Case` 简并。高风险边界与拒绝格必须执行，普通组合可 Pairwise 或保留为带残余风险的候选格。Case 数量由选择结果派生，禁止先定 31 或 64 条再倒推覆盖。
-- **执行期**：Run 主表一行记录一次执行；Run-Case 明细一行一个 `Run×Case`，逐断言保存判定和证据；Case 状态表记录已执行 Case，也记录有证据证明未实现或不适用的 SKIP_EVIDENCED Case 与 GATE_BLOCKED Case；后两类不要求产品执行 Run。以最近一次覆盖该 Case 全部计划断言的有效 Run-Case 明细（FULL，完整断言执行，且复测 Run 的 `retest_outcome` 不是 `NO_REPRO`/`INVALID`）作为基线；较晚的 Run-Case 明细（PARTIAL，部分断言执行）只补充或降级——部分 FAIL 覆盖旧 PASS，部分 PASS 不能整体改判为通过，无完整基线的部分 PASS 只能是 PARTIAL。复验（REVERIFY）通过 `reverify_of` 保持原 Case 身份。
-- **判定与证据**：AC 当前状态聚合主、次全部断言；混合判定（MIXED）保留完整原因（cause）集合，预算耗尽和遗漏不得被掩盖为合法的外部缺口。计划引用决定证据是否必须归格，不得通过改标 `UNMAPPED_OBSERVATION` 绕过归格要求。证据完整性决定 `INTERIM`、`FINAL-WITH-GAPS` 或 `FINAL`，但不额外阻止保底报告或独立执行生命周期结果 `CLOSED`；`CLOSED` 不是第四种报告状态。
+- **反自证需求覆盖**：生成 AC 前先打开活源正文抽齐六类规格单元写入 `.tmp/` 独立 `REQ-ID` 底稿（不塞进任务书正文吃篇幅），透明报出颗粒度四维独立分母并完成双向随机抽样反查，确保需求四桶「纯未覆盖=0」真实可核。
+- **风险组合与十一维深度**：D1 内容与数据对比永远先行，配合 D2–D11 失效模式事前加钻、边界值派生与按需 Pairwise（高风险越权/安全/不可逆拒绝组合绝不抽样跳过）。
+- **唯一完工终点**：全部可执行场景与 AC 测完、拿齐证据、落完最终报告之前，任务没有结束——绝不中途发阶段总结、绝不请示「要不要继续」、绝不提前签 `interim-report` 交差；局部客观阻塞留铁证记 `⛔ BLOCKED` 后立刻接着测其余项。
 
 ### 兼容执行载体
 
-技能对执行体只有三项硬要求，任一 harness 满足即成为合法载体：
-
-1. **任务注入**：支持 CLI headless、会话 API 或脚本接口等非交互任务文本注入，使窗口与触发器可以按计划执行。
-2. **环境可达**：支持文件系统读写产物树，并至少提供一种 UI 驱动通道，例如浏览器自动化、桌面输入或委托真人操作。
-3. **有界循环**：遵守新鲜感知 → 权威求证 → 进展证明重试阶梯 → 硬预算，而不是无界自由运行。
+任何支持任务输入、文件系统产物读写与真实 UI/API 驱动通道（浏览器、桌面或 CLI/API）的 AI 执行体，都可直接拿自包含任务书开测，无需安装特定外挂或调度插件。
 
 | 载体 | 形态 | 状态 |
 |---|---|---|
-| OpenCode | 原生技能发现 + `opencode run` headless | ✅ 已实证，方法学的原生载体 |
-| Claude Code | `claude -p` headless + skills + computer use | 架构兼容，欢迎社区实测反馈 |
-| Codex CLI / ChatGPT | 非交互执行模式 | 架构兼容 |
-| Gemini CLI | Headless print 模式 | 架构兼容 |
-| Cursor / Copilot（VS Code） | Agent 模式 + 异步 coding agent | 部分架构兼容；任务注入较弱时可能需要外部调度包装器 |
+| OpenCode | 原生技能发现 + 交互或无头 CLI | ✅ 已实证，方法学的原生载体 |
+| Claude Code | Skills + CLI + 浏览器/桌面驱动 | 架构兼容 |
+| Codex CLI / ChatGPT | 非交互或智能体执行模式 | 架构兼容 |
+| Gemini CLI | CLI 智能体执行 | 架构兼容 |
+| Cursor / Copilot（VS Code） | Agent 模式 | 架构兼容 |
 | OpenClaw / WorkBuddy / Hermes Agent | 带 CLI 或 gateway 入口的宿主 agent | 架构兼容 |
-
-> **兼容性说明**：OpenCode 之外的载体仅经过架构层核对，尚非实战验证。新载体首次真实执行可能需要补充专属 SOP，欢迎将这些经验回灌为项目侧 playbook。
 
 ### 设计原则
 
-- **人类判断优先**：人类 GUI/TUI/CLI 界面与 HUMAN_API 工作流始终归 [UI] 身份；真实机器调用方使用产品契约；内部 API 只作辅证。
-- **persona 旅程优先**：场景表达真实用户目标与连续旅程，AC、场景和 REVERIFY 数量都不能替代分支覆盖。
-- **GUI 拟真**：人类 persona 的日常主 GUI 可达时必须使用真实 GUI 事件，不得为自动化省事或绕过 UI 缺陷改用 CLI/API。
-- **有界自主**：新鲜感知、权威求证、进展证明重试、最小作用域阻塞和硬预算，确保每个任务都能终止并出报告。
-- **执行模式分域**：`SINGLE_WRITER` 始终包含自主长任务内核和一次性汇总判定；只有真实并行写者或外部接管才由 `PARALLEL_UNATTENDED` 增加租约、CAS（比较并交换）和 fencing（隔离旧写者）。
-- **风险有界覆盖**：高风险格必须执行，普通组合按风险抽样；Pairwise 明确非穷尽，不得暗中退化为全笛卡尔积。
-- **可移植夹具**：履约还款、权限治理、用户办单共用同一 schema，行业数据留在通用内核之外。
-- **机验质量闸**：覆盖、映射、证据、编码和报告真值表均由正反夹具计算验证，而不是仅靠文字声明。
-- **载体中立**：OpenCode 是受支持载体之一而非依赖；其他 agent 不安装本技能也能执行冻结任务书。
-- **标准对齐**：对齐 ISO/IEC/IEEE 29119-3 文档分层、三态报告和显式产物约定。
+- **测试手艺高于官僚制度**：85% 篇幅聚焦真实业务目标、具体步骤、视觉核对与真实缺陷挖掘，不让繁杂状态机与半途退场手册切碎测试心流。
+- **人类判断优先**：人类 GUI/TUI/CLI 界面与 `HUMAN_API` 始终归 `[UI]`；`[MACHINE]` 仅限产品明确交付的机器调用方；内部接口只作辅证。
+- **可见窗口优先与 GUI 拟真**：有图形显示环境优先有头可见浏览器与前景桌面窗口，坚持真实输入事件、操作后验证变化与视觉判断在环，严禁接口代 UI 或批脚本退出码代判。
+- **有界交互控制流**：新鲜感知 → 权威求证 → 两次无进展升级（换层→换路径→最小作用域 `⛔ BLOCKED` 并继续下一项），既不盲目死磕也不半途停摆。
+- **失败复核再定性**：判 `❌ FAIL` 前先换样本/状态复核并核对三方规范（冲突判 `⏸️ HOLD`），把 `TECH-OBS` 与用户语言缺陷分离。
+- **纯方法可移植与标准对齐**：零外挂依赖，对齐 ISO/IEC/IEEE 29119-3 与 29148。
 
 ### 安装
 
@@ -257,7 +229,7 @@ git clone --branch v1.1.1 --depth 1 https://github.com/linjz3376/agentic-uat
 # "skills": ["/absolute/path/to/agentic-uat/skills"]
 ```
 
-安装后，「重点测 XX 模块」会路由到治理技能生成任务书；执行该任务书会路由到执行技能。任何满足上述三项要求的载体都能执行冻结任务书，包括 OpenCode、Claude Code、Codex 或自建 harness。
+安装后，「重点测 XX 模块」会路由到治理技能生成任务书；执行该任务书会路由到执行技能。
 
 ### 仓库结构与版本
 
@@ -269,8 +241,8 @@ LICENSE   MIT 许可证
 ```
 
 - 整包版本：**1.1.1**
-- acceptance-contract-governance：**1.14.2**（[变更记录](skills/acceptance-contract-governance/references/changelog.md)）
-- simulated-user-acceptance：**3.14.2**（[变更记录](skills/simulated-user-acceptance/references/changelog.md)）
+- acceptance-contract-governance：**1.15.0**（[变更记录](skills/acceptance-contract-governance/references/changelog.md)）
+- simulated-user-acceptance：**3.15.0**（[变更记录](skills/simulated-user-acceptance/references/changelog.md)）
 
 整包按语义化版本（semver）演进，两个技能分别在各自变更记录中维护独立版本历史。
 
