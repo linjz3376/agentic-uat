@@ -3,7 +3,7 @@ name: acceptance-contract-governance
 description: "Use when 交付物是测试验收文档（acceptance contract / test task book）：验收点表（AC-ID 化）、测试任务书（块级/全域）、验收契约及其覆盖对账（test basis 四活源、需求归宿四桶）、验收契约治理（29119-3 拆分、历史污染清理）。范围路由：模块名→块级任务书；全项目/全域/全流程→全域轮。"
 license: MIT
 metadata:
-  version: "1.14.0"
+  version: "1.14.1"
   author: "linjz"
   platforms: "linux, macos, windows"
   tags: [qa, uat, acceptance, contract, test-plan, governance]
@@ -96,7 +96,7 @@ metadata:
 6. **B0 广域前置、三层授权与长链真驱动内联**：
    - 区分**广域前置**（影响 ≥20% AC 或整类入口，B0 必须打通或取铁证才准进 B1）与局部前置；
    - 按三层授权写清 §2.1（不留占位符：四条件动作及声明内第二账号/可回滚远端配置归 L1；优雅重启恒 L2 且只认执行前授权；L3 恒禁）；内联对账卡、零中断（禁批间请示与阻塞式提问，WAITING 只给系统事件）、L2 默认替代与同因升级；
-   - 声明**可见窗口载体优先**（有图形显示环境优先有头可见浏览器/前景桌面窗口，禁静默无头）、默认 `SINGLE_WRITER`（仅真实并行/接管内联 `assets/parallel-unattended-appendix.md`）、批次表（一场景一批次，含每批会话/遮罩 2 步仪式与 `tooling/ui-quirks.md` 复用）、反收尾纪律（批间禁发总结文本）及长链 ≥3 批优先物化外部续跑 driver（失败才降 `self_loop`）。
+   - 声明**可见窗口载体优先**（有图形显示环境优先有头可见浏览器/前景桌面窗口，禁静默无头）、默认 `SINGLE_WRITER`（仅真实并行/接管内联 `assets/parallel-unattended-appendix.md`）、小步批次表（**3–5 条 AC/批**，含每批会话/遮罩 2 步仪式与 `tooling/ui-quirks.md` 复用）、**回复前停止闸**（回复前实算 `STOP_GATE`，`READY > 0` 禁回复）与**B0 强制物化外部续跑守护**（多批次或 AC >10 必调宿主定时/automation 建每 5–10 分钟守护并记 `trigger_id`，`CLOSED` 时删除；获准时支持 3–5 条小批子代理隔离上下文）。
 7. **落盘、图标就绪与双向抽样反查**：按唯一轮次 ID 落 `<项目>/tests/plans/<topic>-uat-<date>.md`（复验默认最小范围并留影响面分析）。签发六值 `执行就绪`（任务书只用 8 图标 `○ ⏭️ ⛔ 🚫 ❓ ⚠️ 📝 🔧`，禁 `✅ ❌ ◐ ⏸️ 👀`，口径见 `references/icon-governance.md`）。对 `.tmp/` 条款底稿执行**双向随机抽样反查**（正向 ≥10 条 `REQ-ID`→AC 具体断言/桶位，反向 ≥10 条 AC→精确条款锚+控件/端点；总数 <10 全抽），任一落空即返工。
 8. **交付回执与轮次登记**：任务书签发即轮次开始，在 `rounds.md` 追加一行。回执只讲本次交付物，带核心数字摘要、需求四桶（基于 `.tmp/` 独立台账分母，无台账禁写纯未覆盖=0）、**颗粒度四维独立分母**（条款/字段筛选/枚举值域/契约参数与响应结构）、双向抽样结果、本轮未核实假设清单与**待确认清单（执行前一次性确认）**，按就绪写「任务书已交付·轮次可启动」或「生成阶段未闭合」。
 

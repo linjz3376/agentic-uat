@@ -114,7 +114,7 @@ N/A 有存在性证据改归 `SKIP_EVIDENCED`；非豁免类 GATE_BLOCKED 另过
 
 1. **UAT 身份与范围声明**：至少一条真实 persona 旅程有定性结论；DOC 独立审计；报告含颗粒度四维独立分母、未核实假设点验结论与「结论仅在已测范围内成立」声明。
 2. **载体与入口纪律**：人类 GUI/TUI 优先可见窗口载体执行（`carrier_mode` 已记，无有显示环境静默无头）；AC 入口标识与形态未更改，无接口代 UI、批脚本退出码代判或合成事件冒充交互保真；证据与入口形态同类。
-3. **B0 与长链纪律**：B0 广域前置已关门或有铁证；批次串行推进，无批间阶段总结导致的未补救 `EARLY_EXIT`，活动 `PAUSED_AT_TURN` 或未消费调度续跑未 CLOSED；预算未耗尽未作收口理由。
+3. **B0 关门、物理停止闸与长链守护**：B0 广域前置（主/低权账号、契约主体、造数与告警通道）已全清障或取铁证；多批次/AC >10 已在 B0 物化外部续跑守护并记 `trigger_id`（收口已删除守护）；每次回复前已跑 `stop-gate` 实算 `READY` 数，无 `READY > 0` 却提前回复导致的未补救 `EARLY_EXIT`；活动 `PAUSED_AT_TURN` 或未消费调度续跑未 CLOSED；预算未耗尽未作收口理由。
 4. **授权与零中断**：开局对账卡已落盘；L1 先执行后记录未被降只读或记 UNAUTHORIZED；L2 异步请求不等待走默认替代，同因缺口已发聚合请求；RUNNING 中无阻塞式提问或无故中断请示；重启只认执行前授权；错误后 60 秒禁中断已守。
 5. **忠实执行与真实操作**：全义务逐项映射，动态操作真实发生，聚合 AC 已逐子项留证，对话框双路径与下载原件五要素齐，生成期抽样未跳过执行期计划项；UI PASS 主证判定时已落 `evidence/`。
 6. **轻账与三本账闭合**：义务账、Case 账、缺陷账逐对象对账（无账本行判定未计入）；判定变更锚到冻结判据；数字单一来源；副作用账（`cleanup-list.md`）项项终态。
@@ -150,10 +150,11 @@ WAITING 仅留给系统事件，活动 WAITING 须有一次性收判、解除事
 
 **失效接管顺序**：权威观察确认失效→CAS 取新 `leaseEpoch=fencingToken`→枚举并迁移/重建全部 pending `triggerId`（旧包先读当前契约安全重登记）→向 `reconciliationSource` 核 `sideEffectIds` 与基线（副作用不明禁盲目重放不可逆动作）→更新四队列续跑。旧 `fencingToken` 写入拒绝；无原子锁能力改单写者+只追加分片；无法迁移触发器则相关 WAITING 转有归因 BLOCKED 出 INTERIM 保底。
 
-### 6.2 批次驱动、反收尾机制与五种合法回合结束（唯一定义源）
+### 6.2 物理停止闸、外部续跑守护与五种合法回合结束（唯一定义源）
 
-- **批次与驱动声明**：默认一场景一批次，同一连续旅程不拆批。任务书声明 `driver`：`type`（`external_trigger`/`orchestrator` 长链 ≥3 批优先物化，失败才降 `self_loop`）、自包含 `resume_prompt`（轮次 ID、报告根、execution-log 路径、「读断点与 `tooling/ui-quirks.md` 后直接从断点批次续跑，批次间不输出总结文本、不重新规划、不重复授权、不重跑已判定项」）、`cadence`、`owner`、`fallback`（`PAUSED_AT_TURN` 报「已暂停·未闭合」）。单场景短任务写 N/A（`self_loop`）。
+- **小步批次与外部续跑守护（B0 必物化）**：按 **3 至 5 条 AC/批** 切批（单场景超 5 条拆为连续子批 `S1-a/S1-b`，禁 15–20 条塞成一大批）。任务书声明 `driver`：`type`（多批次或 AC >10 **B0 必须实际调用宿主定时/调度机制如 `automation` 物化 `external_trigger`/`orchestrator`，每 5–10 分钟巡检，带 `expires` 上限并把真实 `trigger_id` 写入 `execution-log.md`；即使旧任务书写 `self_loop`，只要宿主具备定时能力也必须自动升级物化；仅宿主实测无定时能力才记报错降级 `self_loop`**）、自包含 `resume_prompt`（轮次 ID、报告根、execution-log 路径、「先跑 stop-gate 核 `READY` 数，读断点与 `tooling/ui-quirks.md` 从断点批次续跑，批间不输出总结文本、不重规划、不重复授权、不重跑已判项；`CLOSED` 后删除本守护」）、`cadence`、`owner`、`fallback`（`PAUSED_AT_TURN` 报「已暂停·未闭合」）。单场景且 ≤5 条短任务写 N/A（`self_loop`）。轮次 `CLOSED` 时同回合删除守护任务并留痕。
+- **回复前机器停止闸（Pre-Reply Stop-Gate）**：每次准备向用户回复前，必须先实算当前 `coverage-table.md`/`execution-log.md`（可经 `.tmp/stop-gate` 脚本）输出 `STOP_GATE: DONE=x | READY=y | WAITING=z | BLOCKED=w`。**`READY > 0` 且无四类硬停止时，物理禁止输出面向用户的总结回复**，必须同一步触发下一批首个工具动作（批间禁总结文本）。
+- **防上下文耗尽二选一**：①宿主支持且操作者未禁用子代理时，父会话管 B0/三本账/收口，按 3–5 条小批派发独立子代理（handoff 固定九字段：`batch_id/scope/frozen_criteria_ref/auth_snapshot/obligation_subset/evidence_dir/judgment_table/exit_condition/next_batch`，子代理只回结论、判定表与证据路径，不复制历史正文）；②禁用子代理时，由 B0 物化的外部续跑守护分段跨回合自动接力至 `READY=0`。
 - **每回合收尾**：动作四件套（①进度对账 ②判定登记清零 ③断点与队列更新 ④一次性收判触发器或 N/A）落入 `execution-log` 七项字段（`batch= / state= / next_action= / resume= / remaining_obligations= / evidence_landed= / cleanup_debt=`），禁「请说继续」。
-- **回合内持续推进义务（长链核心）**：只要还有 READY 批次且剩余项不全是系统事件 WAITING，不得结束回合；**批次之间严禁输出面向用户的阶段总结文本**（落完紧凑日志行同一步直接调用下一批首个工具动作），严禁以进度汇报、发现缺陷先同步、询问是否继续、请示是否先修缺陷或精简步骤、预算阈值结束回合。回合只允许五种结束：①全部批次退出或合法归因进 REPORTING/CLOSED；②仅剩系统事件 WAITING 且一次性收判已登记；③硬停止（L3 动作、安全 NO_GO、操作者显式停止、宿主真实成本上限；L3 或通道不可用仅全部剩余项均受影响才可结束，否则最小作用域阻塞并继续）；④宿主强制中断（上下文压缩/会话断开/通道断开，写 `PAUSED_AT_TURN` 与自包含 `resume=`，与③同成立按④处理）；⑤调度续跑（driver 已物化验证且下一回合触发已登记、七项字段齐，仅本回合已推进全部可推进项且有真实进展可用，相同 READY 项无新观察禁连用两次，活动调度续跑禁 CLOSED/FINAL 系）。
+- **回合内持续推进义务（长链核心）**：只要 `READY > 0` 且剩余项不全是系统事件 WAITING，严禁以进度汇报、发现缺陷先同步、询问是否继续、请示是否先修缺陷或精简步骤、预算阈值结束回合。回合只允许五种结束：①全部批次退出或合法归因进 REPORTING/CLOSED；②仅剩系统事件 WAITING 且一次性收判已登记；③硬停止（L3 动作、安全 NO_GO、操作者显式停止、宿主真实成本上限；L3 或通道不可用仅全部剩余项均受影响才可结束，否则最小作用域阻塞并继续）；④宿主强制中断（上下文压缩/会话断开/通道断开，写 `PAUSED_AT_TURN` 与自包含 `resume=`，与③同成立按④处理）；⑤调度续跑（B0 外部守护已物化验证且下一回合触发已登记、七项字段齐，仅本回合已推进全部可推进项且有真实进展可用，相同 READY 项无新观察禁连用两次，活动调度续跑禁 CLOSED/FINAL 系）。
 - **`EARLY_EXIT` 与 `PAUSED_AT_TURN`**：不满足五种结束即记 `EARLY_EXIT`，报告必 INTERIM、结论可用性 RETEST_REQUIRED、轮次 UNCLOSED；未补救（续跑完成全部剩余可执行项或合法归因并登记）前 RG2/RG3 不过且禁 CLOSED；补救后 RG2/RG3 可过并可 CLOSED，但报告仍 INTERIM、轮次仍 UNCLOSED。`PAUSED_AT_TURN` 仅宿主强制中断或当前回合无法推进且无可用 driver 时写入（单回合仍可推进时禁借口无外部触发器写入），活动态禁 CLOSED/FINAL 系，对外只写「已暂停·未闭合」。
-- **子代理交接包（handoff）**：宿主支持且获准分包时只传固定九字段（`batch_id/scope/frozen_criteria_ref/auth_snapshot/obligation_subset/evidence_dir/judgment_table/exit_condition/next_batch`），子代理只回结论、判定表与证据路径，不复制历史正文。

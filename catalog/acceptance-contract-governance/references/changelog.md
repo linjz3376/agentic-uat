@@ -2,6 +2,10 @@
 
 > 仅保留近期版本与里程碑摘要；完整沿革见 git log。
 
+## 1.14.1 长链物理闸门强化批（与 SUA 3.14.1 同步）
+
+- 同步 SUA 3.14.1 长链物理兜底机制：任务书模板（`task-instruction.md`、`project-instruction.md`）、`SKILL.md` 与 `self-check-gates.md` G4 升级为「B0 强制全清障 + 必物化每 5–10 分钟外部续跑守护（`CLOSED` 删除）+ 回复前停止闸（`STOP_GATE`，`READY > 0` 禁回复）+ 3–5 条 AC/批小步拆分与双防爆架构」。
+
 ## 1.14.0 大瘦身与机制重构批（与 SUA 3.14.0 同步）
 
 - **体量减负 70.2%（消除规则通胀与模板复读）**：空白任务书模板 `assets/task-instruction.md` 由 4.7 万字（608 行）压回约 1.16 万字（182 行，每条执行规范全书只写一次、头部从 22 行裁至 7 组核心行）；`self-check-gates.md` 合并退役 37 道重叠细闸为 6 大硬闸（G1–G6）+ G7 偏离基准；`icon-governance.md`、当前判定表（18 列→9 核心列）、`executable-standards.md`、`coverage-metrics.md`、`pitfalls.md` 等同步去复读瘦身。

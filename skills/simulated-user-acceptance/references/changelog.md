@@ -2,6 +2,10 @@
 
 > 仅保留近期版本与里程碑摘要；完整沿革见 git log。
 
+## 3.14.1 长链物理闸门强化批（与 ACG 1.14.1 同步）
+
+- 把「靠自觉不中断」改为可执行物理闸门：①B0 强制物化外部续跑守护（多批次或 AC >10 必调宿主定时/automation 建每 5–10 分钟守护并记 `trigger_id`，自动覆盖旧书 `self_loop`，`CLOSED` 时删除）；②回复前必跑停止闸（`STOP_GATE: DONE/READY/WAITING/BLOCKED`，`READY > 0` 物理禁总结回复）；③批次压小至 3–5 条 AC/批，明确外部守护分段接力与获准子代理分包两条防爆架构；④B0 广域前置一次清障（主/低权账号、契约主体、造数与告警通道）。
+
 ## 3.14.0 大瘦身与防中断机制重构批（与 ACG 1.14.0 同步）
 
 - **体量减负 55.6%**：重写 `SKILL.md` 与 `artifact-conventions.md`（5.2 万字→约 1.27 万字）、`icon-governance.md`（镜像同步）、`authorization-and-autonomy.md`、`execution-ledgers.md`、`runbook.md`、`defect-classification.md`；当前判定表 18 列瘦身为 9 核心列，执行自检表 36 条精简为 12 条。
