@@ -47,10 +47,10 @@
 | 载体形态 | `carrier_mode` 及取值 VISIBLE_WINDOW、HEADLESS |
 | GATE_BLOCKED 归因 | UNREACHABLE、UNAUTHORIZED、OBSERVABILITY_BLOCKED、DEFERRED、BUDGET_EXHAUSTED、OMITTED |
 | 门禁 | RG1 至 RG10 |
-| 判定字段 | current_judgment、current_run_id、current_verdict、observed_at、evidence_ref、attribution、supersedes_run_id、history_status、retest_reason、retest_outcome |
+| 判定字段 | current_judgment、current_run_id、current_verdict、observed_at、evidence_ref、attribution_or_cause、supersedes_run_id、entry_and_fidelity、history_status、retest_reason、retest_outcome |
 | 每回合收尾字段 | batch、state、next_action、resume、remaining_obligations、evidence_landed、cleanup_debt |
 | 交接包字段 | batch_id、scope、frozen_criteria_ref、auth_snapshot、obligation_subset、evidence_dir、judgment_table、exit_condition、next_batch |
-| 文件与目录 | execution-log、evidence/、defects.md、cleanup-list.md、backlog.md、rounds.md、final-report.md、interim-report-<date>.md、coverage-audit-<date>.md、appendix/ |
+| 文件与目录 | execution-log、evidence/、defects.md、cleanup-list.md、backlog.md、rounds.md、tooling/ui-quirks.md、final-report.md、interim-report-<date>.md、coverage-audit-<date>.md、appendix/ |
 | 状态图标 | ✅ ❌ ◐ ⏭️ ⏸️ ⛔ 👀 ❓ ⚠️ 🚫 📝 🔧 与任务书侧 ○ |
 | 图标字典 status_code | PLANNED、PASS、FAIL、PARTIAL、SKIP_EVIDENCED、HOLD_DECISION、GATE_BLOCKED、PROHIBITED、WAITING、NEEDS_CLARIFICATION、REVISION_REQUIRED、NOTE、TECH_OBS；执行就绪 READY_TO_EXECUTE、PARTIAL_READY（另四值与状态码同名）；Run 与复测 SUPERSEDED、CURRENT、STILL_FAIL、NO_REPRO、INVALID、REVERIFY |
 

@@ -38,18 +38,19 @@
 输入: <task-book-ID>@<criteria-hash>
 ```
 
-## 当前判定
+## 当前判定（9 核心列）
 
-| AC-ID | Case-ID | current_run_id | current_verdict | observed_at | evidence_ref | attribution | failure_attribution | retest_reason | retest_outcome | supersedes_run_id | supplemental_run_ids | history_status | entry_form | evidence_kind | input_fidelity | action_origin | equivalence_ref |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| <AC-ID> | <Case-ID-A> | RUN-009 | PASS | 2026-01-02T00:00Z | E-009 | N/A | null | FIX_VERIFICATION | PASS | RUN-008 | N/A | CURRENT | GUI | PAGE | REAL_INPUT | REAL_ENTRY_ACTION | N/A |
-| <AC-ID> | <Case-ID-B> | RUN-004 | GATE_BLOCKED | 2026-01-01T00:00Z | E-004 | UNAUTHORIZED | null | N/A | N/A | N/A | N/A | CURRENT | GUI | ATTRIBUTION | N/A | N/A | N/A |
-| <AC-ID> | <Case-ID-C> | RUN-006 | HOLD_DECISION | 2026-01-01T00:00Z | E-006 | N/A | null | DECISION_REQUIRED | STILL_FAIL | N/A | N/A | CURRENT | GUI | PAGE | REAL_INPUT | REAL_ENTRY_ACTION | N/A |
+| ac_id | case_id | current_run_id | current_verdict | observed_at | evidence_ref | attribution_or_cause | supersedes_run_id | entry_and_fidelity |
+|---|---|---|---|---|---|---|---|---|
+| <AC-ID> | <Case-ID-A> | RUN-009 | PASS | 2026-01-02T00:00Z | E-009 | N/A | RUN-008 | GUI/PAGE/REAL_INPUT/REAL_ENTRY_ACTION |
+| <AC-ID> | <Case-ID-B> | RUN-004 | GATE_BLOCKED | 2026-01-01T00:00Z | E-004 | UNAUTHORIZED | N/A | GUI/ATTRIBUTION/N/A/N/A |
+| <AC-ID> | <Case-ID-C> | RUN-006 | HOLD_DECISION | 2026-01-01T00:00Z | E-006 | N/A | N/A | GUI/PAGE/REAL_INPUT/REAL_ENTRY_ACTION |
 
 ## 历史 Run
 
-| run_id | case_id | verdict | observed_at | evidence_ref | history_status | superseded_by_run_id |
-|---|---|---|---|---|---|---|
-| RUN-008 | <Case-ID-A> | FAIL | 2026-01-01T00:00Z | E-008 | SUPERSEDED | RUN-009 |
+| run_id | case_id | verdict | retest_reason/outcome | observed_at | evidence_ref | history_status | superseded_by_run_id |
+|---|---|---|---|---|---|---|---|
+| RUN-008 | <Case-ID-A> | FAIL | N/A | 2026-01-01T00:00Z | E-008 | SUPERSEDED | RUN-009 |
+| RUN-009 | <Case-ID-A> | PASS | FIX_VERIFICATION/PASS | 2026-01-02T00:00Z | E-009 | CURRENT | N/A |
 
 报告只读取 `history_status: CURRENT` 的记录；RUN-008 保留审计但不参与当前结论。HOLD_DECISION 要件齐（裁定责任人与默认建议见待定性缺陷），合法外部 GATE_BLOCKED，归因 UNAUTHORIZED（E-004 为开局对账卡异步请求的时间戳记录，未答复）使报告为 FINAL-WITH-GAPS；无 ◐（PARTIAL）、活动 👀（WAITING）或未关闭治理事件，结论可用性为 CONCLUSION_USABLE。

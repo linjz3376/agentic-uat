@@ -27,17 +27,18 @@ run=RUN-009｜run_kind=REVERIFY｜reverify_of=RUN-001｜coverage=FULL｜result=P
 
 复测有效性前置齐备，RUN-009 是有效 Run，可以成为新基线；`retest_outcome=NO_REPRO` 或 `INVALID` 的 Run 即使逐断言通过也不参与基线选择。
 
-## 当前判定
+## 当前判定（9 核心列）
 
-| AC-ID | Case-ID | current_run_id | current_verdict | observed_at | evidence_ref | attribution | failure_attribution | retest_reason | retest_outcome | supersedes_run_id | supplemental_run_ids | history_status | entry_form | evidence_kind | input_fidelity | action_origin | equivalence_ref |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| <AC-ID> | <Case-ID-A> | RUN-009 | PASS | 2026-01-02T01:00Z | E-009A | N/A | null | FIX_VERIFICATION | PASS | RUN-001 | N/A | CURRENT | GUI | PAGE | REAL_INPUT | REAL_ENTRY_ACTION | N/A |
+| ac_id | case_id | current_run_id | current_verdict | observed_at | evidence_ref | attribution_or_cause | supersedes_run_id | entry_and_fidelity |
+|---|---|---|---|---|---|---|---|---|
+| <AC-ID> | <Case-ID-A> | RUN-009 | PASS | 2026-01-02T01:00Z | E-009A | N/A | RUN-001 | GUI/PAGE/REAL_INPUT/REAL_ENTRY_ACTION |
 
 ## 历史 Run
 
-| run_id | case_id | verdict | observed_at | evidence_ref | history_status | superseded_by_run_id |
-|---|---|---|---|---|---|---|
-| RUN-001 | <Case-ID-A> | FAIL | 2026-01-02T00:00Z | E-001 | SUPERSEDED | RUN-009 |
+| run_id | case_id | verdict | retest_reason/outcome | observed_at | evidence_ref | history_status | superseded_by_run_id |
+|---|---|---|---|---|---|---|---|
+| RUN-001 | <Case-ID-A> | FAIL | N/A | 2026-01-02T00:00Z | E-001 | SUPERSEDED | RUN-009 |
+| RUN-009 | <Case-ID-A> | PASS | FIX_VERIFICATION/PASS | 2026-01-02T01:00Z | E-009A | CURRENT | N/A |
 
 ## 台账状态
 

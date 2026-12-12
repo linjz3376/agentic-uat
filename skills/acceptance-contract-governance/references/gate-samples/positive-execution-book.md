@@ -14,12 +14,13 @@
 - 阻塞：按 ACTION/AC/SCENARIO/DOMAIN/GLOBAL 取最小范围；凭据失效只移动相关 AC 至 BLOCKED，独立 READY 继续。
 - 有限归因：两次无进展后换层、换路径并达到单项预算，且有原始错误/时间戳/步骤记录，可判定为 UNREACHABLE；观测失败有原始错误或结构化尝试记录，可判定为 OBSERVABILITY_BLOCKED。
 - 预算：成本护栏不是停止令，到达阈值只记检查点并继续；仅真实成本上限耗尽才把剩余 READY/WAITING 逐项转为 BUDGET_EXHAUSTED（附消耗记录），确认 READY=0、WAITING=0，再出 INTERIM 并 CLOSED。
-- 批次表（默认一场景一批）：
+- 批次表（B0 广域前置硬关门 + 默认一场景一批，每批开局 2 步轻量仪式：1 秒查会话+清遮罩，怪癖 3 行入 `tooling/ui-quirks.md`）：
 
 | 批次 ID | 场景 | 范围（S/AC/Case） | 进入条件 | 退出条件 | 判定点与产物 |
 |---|---|---|---|---|---|
-| B-01 | S1 归档 | S1；AC-DEMO-001；CASE-001 | 待发清单可达、授权对账卡已出 | AC/Case 终态或归因、判定入表、证据归格、cleanup_debt 更新、B-02 next_action 已写 | evidence/AC-DEMO-001/；execution-log#batch |
-| B-02 | S2 回调核对 | S2；AC-DEMO-002；CASE-002 | B-01 已退出 | 同上，并写下一批 next_action | evidence/AC-DEMO-002/；execution-log#batch |
+| B0 | 开局与广域前置 | 对账卡/广域前置/假设核验 | 启动指令到达 | 对账卡落盘，全部广域前置（登录态、契约主体）打通或取铁证（未关门禁入 B1） | execution-log.md |
+| B1 | S1 归档 | S1；AC-DEMO-001；CASE-001 | B0 关门；2 步开局仪式 | AC/Case 紧凑判定行与截图落盘、cleanup_debt 更新、写 B2 next_action（批间不发总结文本，直接调用 B2 首动作） | evidence/AC-DEMO-001/；execution-log#batch |
+| B2 | S2 回调核对 | S2；AC-DEMO-002；CASE-002 | B1 已退出 | 同上 | evidence/AC-DEMO-002/；execution-log#batch |
 
 - driver：`type=external_trigger`；`resume_prompt=轮次 <ID>｜报告根 <path>｜execution-log <path>/execution-log.md｜读断点后继续，不重新规划、不重复授权、不重跑已判定项`；`cadence=每 30 分钟或上一回合结束事件`；`owner=宿主调度`；`fallback=PAUSED_AT_TURN 并报已暂停·未闭合`；PREFLIGHT 已创建并验证触发器（triggerId、下次触发时间、验证证据），失败即改 self_loop。
 - 持续推进：仍有 READY 批次且剩余项不全是系统事件 WAITING 时不得结束回合；回合只允许五种结束——「全部批次退出 / 仅剩系统事件 WAITING / 硬停止（L3、安全 NO_GO、操作者显式停止或宿主真实成本上限；L3 动作或通道不可用须全部剩余项受影响）/ 宿主强制中断 / driver 已物化并验证且下一回合触发已登记的调度续跑」，其余记为 `EARLY_EXIT` 并降为 INTERIM，未补救前不得 CLOSED。本样例按第 ⑤ 种结束回合：触发器已物化、下一回合触发已登记、七项字段齐，本回合有真实进展，属合法调度续跑。
