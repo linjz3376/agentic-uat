@@ -2,6 +2,11 @@
 
 > 仅保留近期版本与里程碑摘要；完整沿革见 git log。
 
+## 1.15.3 首轮准确性与反面证明强化批（与 SUA 3.15.3 同步）
+
+- **多版本文档防踩旧坑**：在 `SKILL.md`、`source-reconciliation.md`、`self-check-gates.md` 确立「多版本文档存在字段或规则迭代时，以最新业务版本为主判据并在冲突表注明旧文档已过时」，从源头杜绝把旧版废弃字段写进 AC 预期。
+- **同步内联 SUA 3.15.3 首轮高准确度纪律**：在 `assets/task-instruction.md` §5/§6 完整内联「判 `❌ FAIL` 前强制四步反面证明（环境开关/主体污点+冷热缓存、最新版文档+源码对齐、存量数据分布、源冲突归 `⏸️ HOLD`）、前端源码辅助排障、G0 后半段 5 项高危对抗快查、失败 AC 数与去重根因缺陷数双口径四桶归类、以及 `execution-log.md` 首轮初判基线快照留痕」。
+
 ## 1.15.2 实跑深检打磨批（与 SUA 3.15.2 同步）
 
 - **强制先读模板与污染会话隔断**：在 `SKILL.md` §1 与 `self-check-gates.md` 检 5 明确要求动手落笔前必先 `read` 本技能模板（`assets/task-instruction.md` / `project-instruction.md`）及项目 `tests/测试说明.md` / `tests/playbooks/`；若当前会话已含旧任务书/旧报告先提示切换 0 消息空白会话，严禁凭记忆仿写旧官僚骨架（三本账/RG 门禁/多批次退场/`PAUSED_AT_TURN`）。
