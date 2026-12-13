@@ -8,7 +8,7 @@
 |---|---|---|
 | 使命与交付 | ACG 生成 / SUA 执行 | ACG 把意图变成 85% 聚焦业务主菜的自包含任务书（交付即完成）；SUA 代入真实 persona 从真实入口一口气测完所有可执行项，产出证据、缺陷与最终报告 |
 | 活源深读、条款底稿与覆盖公式 | ACG（`source-reconciliation.md`、`coverage-metrics.md`） | 先在 `.tmp/` 建独立 `REQ-ID` 六类规格底稿再派生 AC（不塞进正文挤篇幅）；反自证分母+颗粒度四维透明报数+双向抽样；SUA 直接沿用口径不另造分母 |
-| 交互控制流、可见窗口与拟人执行 | SUA（`SKILL.md`、`gui-tui-cli.md`、`runbook.md`、`tool-selection.md`） | ACG 在任务书内联简洁自包含执行者手册；人类 GUI/TUI 优先可见窗口载体；开局一次清障广域前置、会话重登与 `tooling/ui-quirks.md` 复用；按场景顺序执行到底，全部可执行项测完才一次性出终报 |
+| 交互控制流、不要中断与多维思考 | SUA（`SKILL.md`、`gui-tui-cli.md`、`runbook.md`、`tool-selection.md`） | ACG 内联简洁自包含执行者手册；执行期只维护 `.tmp/uat-queue.txt` 与 `execution-log.md` 单行追加、禁碰任何报告文件、干净独立会话、内置浏览器瞬断立刻切 Playwright 有头可见窗口；执行坚持穿透假绿、三路径破假阻塞、横向五面发散与推敲复核，队列清零后一次性出终报 |
 | 默认放权与安全红线 | SUA + 宿主红线 | 测试环境声明内可逆写入、造数与清场先干后记不请示；专项动作（如优雅重启）未提前获批则绕过或局部 `⛔ BLOCKED` 不等待；生产写操作/明文密钥/裸杀/共享删除/改代码 git 恒禁 |
 | 失败复核、缺陷分级与最终报告 | SUA（`defect-classification.md`、`artifact-conventions.md`） | 失败先换维复核再核规范（冲突落 `⏸️ HOLD`），用户语言摘要与 TECH-OBS 分离；五种直白状态记号 + 三态终报（`FINAL` / `FINAL-WITH-GAPS` / 仅不可抗中断或证据不全才 `INTERIM`）+ 「结论仅在已测范围内成立」声明 |
 
