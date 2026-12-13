@@ -2,6 +2,11 @@
 
 > 仅保留近期版本与里程碑摘要；完整沿革见 git log。
 
+## 1.15.2 实跑深检打磨批（与 SUA 3.15.2 同步）
+
+- **强制先读模板与污染会话隔断**：在 `SKILL.md` §1 与 `self-check-gates.md` 检 5 明确要求动手落笔前必先 `read` 本技能模板（`assets/task-instruction.md` / `project-instruction.md`）及项目 `tests/测试说明.md` / `tests/playbooks/`；若当前会话已含旧任务书/旧报告先提示切换 0 消息空白会话，严禁凭记忆仿写旧官僚骨架（三本账/RG 门禁/多批次退场/`PAUSED_AT_TURN`）。
+- **测试设计与执行内联细账防漏**：明确 `[MACHINE]` 主证只认契约响应（页面截图放辅证不混写）、日期/数值区间必测倒置越界、写操作域补测双击防重/写并发；在 `assets/task-instruction.md` §5/§6 同步内联 SUA 3.15.2 全部 4 条打磨（禁收尾拼写 `{note:...}` 占位 JSON 与 `[UI]` 挂接口 JSON、存在任何 `◐ PARTIAL` 禁标 `FINAL-WITH-GAPS`、`defects.md` 逐条必备用户摘要与可复现步骤、免鉴权主体排多余 token 坑与冷热缓存对照）。
+
 ## 1.15.1 不要中断与多维思考硬核强化批（与 SUA 3.15.1 同步）
 
 - 同步 SUA 3.15.1 从真实项目排障沉淀出的两条核心执行纪律：在 `SKILL.md`、`assets/task-instruction.md`、`self-check-gates.md`、`pitfalls.md` 与 `skill-interface.md` 内联「执行期极简队列 `.tmp/uat-queue.txt` + `execution-log.md` 单行追加、队列清零前严禁建/改任何报告文件或对平总计数、干净独立会话执行、内置浏览器瞬断立即切 Playwright 有头可见窗口」以及「多维思考五招（穿透假绿、三路径破假阻塞、横向五面发散、推敲复核再定性、单终点死磕到底）」。
