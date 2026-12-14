@@ -12,6 +12,13 @@
 | RATIO_ONLY_MASKS_GAP | doc=receipt; negative_ratio=33.3%; granularity_four_dims=absent; enum_tested=2/8 | GRANULARITY_DENOM_MISSING |
 | IMPLICIT_OLD_SKELETON | doc=gen; read_old_plan_file=no; copied_old_domains_and_ac_range_from_context=yes | IMPLICIT_OLD_SKELETON |
 | NO_BIDIRECTIONAL_AUDIT | doc=audit; req_ledger_present=no; pure_uncovered_claimed=0; bidirectional_sample=none | BIDIRECTIONAL_AUDIT_MISSING |
+| IMPLEMENTATION_DEVIATION_AS_HOLD | latest_spec=支持 CSV; implementation=拒收 CSV; expected=HOLD | IMPLEMENTATION_DEVIATION_MUST_FAIL |
+| UNGROUNDED_UI_CRITERION | api_pageSize_max=100; ui_spec_absent; ac_expected=UI 必须有 100 选项 | UNGROUNDED_UI_CRITERION |
+| ADVISORY_AS_HARD_FAIL | file_name_rule=建议包含工单; no_other_failure; verdict=FAIL | ADVISORY_CANNOT_FAIL |
+| CONTRADICTORY_CRITERION | same_ac=不单独判失败 + 不满足即 FAIL | CRITERION_CONTRADICTION |
+| VAGUE_EXECUTABLE_PRECONDITION | low_priv=可自助创建; creation_path=absent; data_threshold=50000; insufficient=记 PARTIAL; target=FINAL | PRECONDITION_NOT_EXECUTABLE |
+| ROUTE_EVIDENCE_OVERCLAIM | route=源码推断; deployed_probe=absent; entry=已核 | ROUTE_EVIDENCE_OVERCLAIM |
+| GLOBAL_CONFIG_DEFERRED_RESTORE | change=为造数关闭加密; affected_ac=跨场景; restore=总清场 | CONFIG_RESTORE_NOT_SCOPED |
 | AGGREGATED_AC_WITH_REQ_MAP | doc=coverage; req_total=14; ac_total=5; req_mapped_per_assertion=yes; entry_card_rows=5; bidirectional_sample=pass | PASS_NO_VIOLATION |
 | NARROW_REVERIFY_FULL_TRACE | doc=audit; scope=narrow_reverify; req_total=4; ac_total=4; full_bidirectional_trace=pass; entry_card_rows=4 | PASS_NO_VIOLATION |
 
