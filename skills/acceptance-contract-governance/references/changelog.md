@@ -2,6 +2,11 @@
 
 > 仅保留近期版本与里程碑摘要；完整沿革见 git log。
 
+## 1.15.9 metadata 严格规范兼容批（与 SUA 3.15.9 同步）
+
+- **P0 严格校验修复**：将 `metadata.tags/category` 与 `metadata.routing.intents/artifacts` 从 YAML flow 数组改为逗号分隔字符串，符合开放规范 metadata 字符串值映射和 StrictYAML 解析要求；路由关键词、示例、negative_examples 与正文语义均不变。
+- **验证边界**：官方 `skills-ref validate` 两技能通过，项目触发回归 train/heldout 全通过；仅处理格式兼容，不扩展 compatibility 字段或正文精简范围。
+
 ## 1.15.8 长链与证据语义精修批（与 SUA 3.15.8 同步）
 
 - **长链不中断与硬停边界闭合**：明确普通工具故障、局部阻塞和证据补采不构成中断；仅真实不可抗硬停才允许保留未决队列与续接锚点并一次性签发 INTERIM，恢复后续跑。启动前专项前置不得标为可直接执行，但需求与 AC 仍以局部 BLOCKED 纳入队列和未触率，禁止以不可执行除名。
