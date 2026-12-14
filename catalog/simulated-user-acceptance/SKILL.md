@@ -3,7 +3,7 @@ name: simulated-user-acceptance
 description: "Use when 执行模拟用户验收（UAT）：按测试任务书代入真实用户角色模型（persona），优先采用可见窗口载体从真实入口连续走完业务旅程，并按该入口可观察结果判定。人类 GUI/TUI/CLI 与 HUMAN_API 恒为 [UI]，MACHINE 仅用于真实机器/外部系统调用方，内部接口只作辅证。坚持「不要中断」与「多维思考」：执行期只维护极简队列与单行日志、禁碰报告文件，主浏览器瞬断立刻切 Playwright 可见窗口；穿透假绿、三路径破假阻塞、横向五面发散、失败推敲复核，全部可执行项清零后一次性出终报。"
 license: MIT
 metadata:
-  version: "3.15.4"
+  version: "3.15.5"
   author: "linjz"
   platforms: "linux, macos, windows"
   category: [qa, uat, execution]
