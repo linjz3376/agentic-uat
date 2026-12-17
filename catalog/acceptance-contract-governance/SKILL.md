@@ -4,7 +4,7 @@ description: "Use when 交付物是测试验收文档（acceptance contract / te
 license: MIT
 compatibility: "Requires filesystem access for .tmp and tests/plans, read access to PRD/design/contract/source, git metadata when available, and network access to the authorized test environment. Executors need a real UI/API channel and a visible browser or foreground desktop window when graphical display is available; credentials must come from a secret source."
 metadata:
-  version: "1.15.9"
+  version: "1.15.10"
   author: "linjz"
   platforms: "linux, macos, windows"
   tags: "qa, uat, acceptance, contract, test-plan, governance"

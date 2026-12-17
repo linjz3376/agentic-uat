@@ -2,6 +2,10 @@
 
 > 仅保留近期版本与里程碑摘要；完整沿革见 git log。
 
+## 3.15.10 触发面收窄批（与 ACG 1.15.10 同步）
+
+- **路由线索去泛词**：`metadata.routing.cues` 删除「浏览器」「截图」「证据」「未触」四个泛词，新增短语线索「浏览器截图」「截图证据」，单独提及不再触发本技能注入，词组整体出现时仍命中；专有线索、示例、反例与正文均不变，项目触发回归 18/18。
+
 ## 3.15.9 metadata 严格规范兼容批（与 ACG 1.15.9 同步）
 
 - **P0 严格校验修复**：将 `metadata.tags/category` 与 `metadata.routing.intents/artifacts` 从 YAML flow 数组改为逗号分隔字符串，符合开放规范 metadata 字符串值映射和 StrictYAML 解析要求；路由关键词、示例、negative_examples 与正文语义均不变。

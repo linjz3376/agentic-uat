@@ -2,6 +2,10 @@
 
 > 仅保留近期版本与里程碑摘要；完整沿革见 git log。
 
+## 1.15.10 触发面收窄批（与 SUA 3.15.10 同步）
+
+- **锁步步进**：本技能正文与路由声明无变更，随 SUA 3.15.10 路由线索去泛词批次同步步进，保持两技能次版本与修订号恒等；项目触发回归 18/18。
+
 ## 1.15.9 metadata 严格规范兼容批（与 SUA 3.15.9 同步）
 
 - **P0 严格校验修复**：将 `metadata.tags/category` 与 `metadata.routing.intents/artifacts` 从 YAML flow 数组改为逗号分隔字符串，符合开放规范 metadata 字符串值映射和 StrictYAML 解析要求；路由关键词、示例、negative_examples 与正文语义均不变。
