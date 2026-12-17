@@ -4,7 +4,7 @@ description: "Use when 执行模拟用户验收（UAT）：按测试任务书代
 license: MIT
 compatibility: "Requires filesystem write access for evidence and .tmp, a task book and authorized test environment, real GUI/TUI/CLI/HUMAN_API or machine-contract entry, and network access as needed. GUI runs require a visible browser or foreground desktop window when graphical display is available; Playwright/CDP fallback and secret-source credentials may be needed."
 metadata:
-  version: "3.15.22"
+  version: "3.15.23"
   author: "linjz"
   platforms: "linux, macos, windows"
   category: "qa, uat, execution"
