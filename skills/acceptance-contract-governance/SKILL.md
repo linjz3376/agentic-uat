@@ -4,7 +4,7 @@ description: "Use when 交付物是测试验收文档（acceptance contract / te
 license: MIT
 compatibility: "Requires filesystem access for .tmp and tests/plans, read access to PRD/design/contract/source, git metadata when available, and network access to the authorized test environment. Executors need a real UI/API channel and a visible browser or foreground desktop window when graphical display is available; credentials must come from a secret source."
 metadata:
-  version: "1.15.13"
+  version: "1.15.14"
   author: "linjz"
   platforms: "linux, macos, windows"
   tags: "qa, uat, acceptance, contract, test-plan, governance"
@@ -97,7 +97,7 @@ metadata:
 5. **内联极简自包含执行规程**：
    - 环境前置标明**广域前置与可执行性硬闸**（影响整类入口的账号、契约测试主体、造数通道，开局一次清障），凡依赖账号/夹具/阈值/控制台/大数据量均写具体通道、输入、授权、影响上限、清理与证据，并逐条标「已实测」或「源码推断」（推断者入未核实假设）；缺陷台账与跨轮遗留里已记录的可行通道、绕行办法必须原样带入，并再写一条备用通道（可为后端接口等机器通道）；「可创建/预置/数据不足记 ◐」不算通道，未落实者列启动前专项前置，不得预设 PARTIAL 又以 FINAL 为目标。头部列明回写载体（项目知识载体与跨轮待办路径）并默认授权收口追加；写明默认放权与全局配置就地恢复（测试环境声明内可逆写入与清场先干后记不请示；造数/排障改全局配置也须用后立即恢复并在下一独立 AC 前回读，优雅重启须提前获批，生产/明文密钥/裸杀/共享删除/改代码 git 永不碰）；
    - 冻结**可见窗口载体优先与实证**（有图形显示环境优先有头可见浏览器/前景桌面窗口，开局及换驱动/重连先做窗口可见性探针，`headless=False` 不算证据；GUI 主证须为关联该窗口的判定时刻渲染截图，DOM 只作辅证；禁静默无头、禁批脚本退出码代判）；
-   - 内联**最小执行协议**（模板 §5：不要中断与按场景顺序的队列/日志流水线、续接三步、停不停只看宿主事实、开局清障与放权、真实执行与主证、状态三问裁决、判 FAIL 前先排除自身、缺陷逐条可复现），保证任何执行者拿书即可干到底；排障与判定质量的纪律归验收技能，任务书不重复。运行时外部规范指针为 0。
+   - 内联**最小执行协议**（模板 §5：不要中断与按场景顺序的队列/日志流水线、续接三步、队列清零前不停、开局清障与放权、真实执行与主证、状态三问裁决、判 FAIL 前先排除自身、缺陷逐条可复现），保证任何执行者拿书即可干到底；排障与判定质量的纪律归验收技能，任务书不重复。运行时外部规范指针为 0。
 6. **双向抽样反查、落盘与回执**：
    - 落盘 `<项目>/tests/plans/<topic>-uat-<date>.md`；
    - 对 `.tmp/` 底稿做**双向随机抽样反查**（正向抽 ≥10 条 `REQ-ID`→核具体 AC 断言/桶位，反向抽 ≥10 条 AC→核精确条款锚+控件/端点；总数 <10 全抽），任一落空即返工；
