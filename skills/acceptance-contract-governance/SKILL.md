@@ -4,7 +4,7 @@ description: "Use when 交付物是测试验收文档（acceptance contract / te
 license: MIT
 compatibility: "Requires filesystem access for .tmp and tests/plans, read access to PRD/design/contract/source, git metadata when available, and network access to the authorized test environment. Executors need a real UI/API channel and a visible browser or foreground desktop window when graphical display is available; credentials must come from a secret source."
 metadata:
-  version: "1.15.10"
+  version: "1.15.11"
   author: "linjz"
   platforms: "linux, macos, windows"
   tags: "qa, uat, acceptance, contract, test-plan, governance"
@@ -82,7 +82,7 @@ metadata:
 
 ## 1 前置确认与活源深读（反模板先行、反浅侦察）
 
-1. **目标明确、必读模板与污染会话隔断**：多项目并存先枚举项目目录匹配，≥2 候选未点名按澄清问题协议回问（业务语言一句话 + ≤3 选项 + 默认项，一轮最多 3 问）；生成前实测 VCS 落后提交与 diff（无 VCS 记 mtime，离线记离线快照日期），头部注明可解析 commit 短号或日期。**动手落笔前必须先 `read` 本技能模板（`assets/task-instruction.md`；全域轮再读 `assets/project-instruction.md`）以及项目侧 `tests/测试说明.md` / `tests/playbooks/`**；若发现当前会话上下文已读过旧任务书或旧报告，先提醒操作者切换 0 消息空白会话再生成，严禁凭上下文记忆仿写旧骨架。
+1. **目标明确、必读模板、禁用历史骨架**：多项目并存先枚举项目目录匹配，≥2 候选未点名按澄清问题协议回问（业务语言一句话 + ≤3 选项 + 默认项，一轮最多 3 问）；生成前实测 VCS 落后提交与 diff（无 VCS 记 mtime，离线记离线快照日期），头部注明可解析 commit 短号或日期。**动手落笔前必须先 `read` 本技能模板（`assets/task-instruction.md`；全域轮再读 `assets/project-instruction.md`）以及项目侧 `tests/测试说明.md` / `tests/playbooks/`**；严禁凭上下文记忆仿写旧骨架。
 2. **素材自挖与历史隔离**：现状素材由 agent 全自挖，不向用户要清单。测试侧仅可读缺陷台账镜像（只读修复状态/首现时间/编号）、跨轮遗留清单与 `tests/fixtures/`（AI 类必查 golden set）；`tests/plans/` 与历史报告目录级禁读，**零实例残留**，也不得沿用上下文记忆里的旧域骨架与点数上限。
 3. **打开正文深读，先在 `.tmp/` 建独立条款底稿**：仅列出文件名/大小或 Controller/Mapping 数量不算侦察！必须打开 PRD、设计文档、接口规范与前后端源码正文，抽齐六类规格单元——**查询筛选与列表规则、实体字段规格、层次状态与操作规则、契约公共头与请求参数、响应与输出结构、业务枚举与状态值域全集**——落入 `.tmp/req-ledger-<topic>-<date>.md`（`REQ-ID` + 精确章节/表号/行号）。**底稿留在 `.tmp/` 做推导与抽查，不塞进任务书正文挤占篇幅。** 同步盘点造数通道（页面/API/CLI 三选一结论，禁写「没找到」）与「本轮未核实假设清单」。无 PRD 走 `references/source-reconciliation.md` §4 降级分支并声明。
 
@@ -97,7 +97,7 @@ metadata:
 5. **内联极简自包含执行规程**：
    - 环境前置标明**广域前置与可执行性硬闸**（影响整类入口的账号、契约测试主体、造数通道，开局一次清障），凡依赖账号/夹具/阈值/控制台/大数据量均写具体通道、输入、授权、影响上限、清理与证据；「可创建/预置/数据不足记 ◐」不算通道，未落实者列启动前专项前置，不得预设 PARTIAL 又以 FINAL 为目标。写明默认放权与全局配置就地恢复（测试环境声明内可逆写入与清场先干后记不请示；造数/排障改全局配置也须用后立即恢复并在下一独立 AC 前回读，优雅重启须提前获批，生产/明文密钥/裸杀/共享删除/改代码 git 永不碰）；
    - 冻结**可见窗口载体优先与实证**（有图形显示环境优先有头可见浏览器/前景桌面窗口，开局及换驱动/重连先做窗口可见性探针，`headless=False` 不算证据；GUI 主证须为关联该窗口的判定时刻渲染截图，DOM 只作辅证；禁静默无头、禁批脚本退出码代判）；
-   - 内联简洁**执行者手册**（**真实执行**：任务书步骤→用户角色/账户→真实入口动作→当刻观察→原始主证→判定，逐步/分支/子项留证，终态不反推中间步骤；**不要中断**：场景旅程为主线、极简 AC 队列为覆盖索引，`execution-log.md` 单行记录结果与必要续接锚点、除真实不可抗硬停的一次性 INTERIM 外，队列清零前严禁建/改任何报告文件或对平总计数、干净独立会话执行、主浏览器瞬断立刻切 Playwright 可见窗口；**多维思考**：穿透假绿、三路径破假阻塞、横向五面发散、交互控制流 + 输入保真与安全重试 + 会话重登与 `ui-quirks.md` + 竞争假设和状态边界复核），运行时外部规范指针为 0。
+   - 内联简洁**执行者手册**（**真实执行**：任务书步骤→用户角色/账户→真实入口动作→当刻观察→原始主证→判定，逐步/分支/子项留证，终态不反推中间步骤；**不要中断**：场景旅程为主线、极简 AC 队列为覆盖索引，`execution-log.md` 单行记录结果与必要续接锚点、不自估上下文余量、续接三步（重读任务书、读队列与锚点、核实产品状态）、除真实不可抗硬停的一次性 INTERIM 外，队列清零前严禁建/改任何报告文件或对平总计数、主浏览器瞬断立刻切 Playwright 可见窗口；**多维思考**：穿透假绿、三路径破假阻塞、横向五面发散、交互控制流 + 输入保真与安全重试 + 会话重登与 `ui-quirks.md` + 竞争假设和状态边界复核），运行时外部规范指针为 0。
 6. **双向抽样反查、落盘与回执**：
    - 落盘 `<项目>/tests/plans/<topic>-uat-<date>.md`；
    - 对 `.tmp/` 底稿做**双向随机抽样反查**（正向抽 ≥10 条 `REQ-ID`→核具体 AC 断言/桶位，反向抽 ≥10 条 AC→核精确条款锚+控件/端点；总数 <10 全抽），任一落空即返工；
