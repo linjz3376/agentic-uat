@@ -4,7 +4,7 @@ description: "Use when 交付物是测试验收文档（acceptance contract / te
 license: MIT
 compatibility: "Requires filesystem access for .tmp and tests/plans, read access to PRD/design/contract/source, git metadata when available, and network access to the authorized test environment. Executors need a real UI/API channel and a visible browser or foreground desktop window when graphical display is available; credentials must come from a secret source."
 metadata:
-  version: "1.15.15"
+  version: "1.15.16"
   author: "linjz"
   platforms: "linux, macos, windows"
   tags: "qa, uat, acceptance, contract, test-plan, governance"
@@ -88,7 +88,7 @@ metadata:
 
 ## 2 生成工作流（6 步写出厚实好用的任务书）
 
-1. **真实用户场景建模（紧随 `.tmp/` 底稿，先于 AC）**：按真实业务目标写透 S-ID 八要素（用户角色/账户别名、动机与目标、真实入口、起点→连续基本流、适用备选流、异常流与恢复成对、跨角色交接、最终可见结果）与场景-AC 矩阵；在基本流与交接中写清关键业务对象、已确认状态和下一意图，供长链续接核对；场景顺序综合风险与依赖，AC 队列只作覆盖索引。禁止 `G-DOM`/管理员场景吞并整域 AC；配 G0/S0 自由探索（全域 20 分钟/块级 10 分钟、四栏笔记）；全域轮补全全部侦察路由与长尾管理页清单。
+1. **真实用户场景建模（紧随 `.tmp/` 底稿，先于 AC）**：按真实业务目标写透 S-ID 八要素（用户角色/账户别名、动机与目标、真实入口、起点→连续基本流、适用备选流、异常流与恢复成对、跨角色交接、最终可见结果）与场景-AC 矩阵；在基本流与交接中写清关键业务对象、已确认状态和下一意图，供长链续接核对；场景顺序综合风险与依赖，AC 队列只作覆盖索引。禁止 `G-DOM`/管理员场景吞并整域 AC；配 G0/S0 自由探索（逐页走完涉验页面与控件清单、四栏笔记，不设时长上限）；全域轮补全全部侦察路由与长尾管理页清单。
 2. **十一维事前加钻（D1 永远先行）**：用 `references/test-depth-dimensions.md` 对 `.tmp/` 六类规格单元逐维事前加钻产出增量断言（禁写完 AC 后事后贴标签），按关键/标准/探索风险档选边界（`boundary-derivation`）与 Pairwise（条件 ≥4 时，标非穷尽、高风险拒绝格全做，未选入残余风险）；异常流结合 `references/exception-baseline.md`，并从源码与文档提炼项目特异变异假设（表 B）写入任务书 §4.3。
 3. **验收点推导与内联入口实证**：
    - 产品 AC 首令牌互斥为 `[UI]`（人类 GUI/TUI/CLI 与非界面 `HUMAN_API`）或 `[MACHINE]`（产品交付机器调用方 + 自有凭据 + 公开契约；禁「无页面/接口方便」理由）。**界面配置+接口判定等混合入口必须拆为两条 AC**；纯文档对账放独立 `AUDIT-ID` 表，不进产品 AC 与通过率。

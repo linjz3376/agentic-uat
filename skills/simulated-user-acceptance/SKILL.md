@@ -4,7 +4,7 @@ description: "Use when 执行模拟用户验收（UAT）：按测试任务书代
 license: MIT
 compatibility: "Requires filesystem write access for evidence and .tmp, a task book and authorized test environment, real GUI/TUI/CLI/HUMAN_API or machine-contract entry, and network access as needed. GUI runs require a visible browser or foreground desktop window when graphical display is available; Playwright/CDP fallback and secret-source credentials may be needed."
 metadata:
-  version: "3.15.15"
+  version: "3.15.16"
   author: "linjz"
   platforms: "linux, macos, windows"
   category: "qa, uat, execution"
@@ -127,7 +127,7 @@ metadata:
   - **拟人是保真，不是机械模仿**：始终保持用户角色目标、真实入口、输入语义、反馈观察与可见结果一致，不刻意放慢速度或迷信固定鼠标轨迹。点击、选择、滚动、对话框用真实输入事件；`fill/select/set_input_files` 等驱动器公开 UI 语义及剪贴板粘贴，在作用于同一控件、语义相同且回读一致时可用。**焦点、逐键、快捷键等交互本身被测时，必须发真实键事件**；禁 DOM 合成事件冒充交互保真，禁接口代 UI 后补截图，**严禁批脚本只凭退出码批量填 PASS**，禁造数返回码判产品通过。
   - **操作后求证与安全重试**：每个动作先绑定预期成功信号，动作后读取最新入口观察；无立即视觉变化时，按动作类型核对接口响应、任务状态或磁盘文件等权威结果。未出现预期信号先确认动作是否到达、是否已经生效；**仅对确认未生效且可安全重试的动作复做一次，非幂等写操作不得盲点重试**，并继续追踪重复副作用。
   - **GUI/TUI 六纪律**：焦点自查、会话寻址、坐标与定位（仅从当前实测截图推导）、窗口枚举（含最小化恢复）、视觉判断在环（亲自看判定时刻截图的布局/遮挡/文案/回显，不单看 DOM 文本存在）、宿主健康（异常仅按授权恢复）。
-  - **双路径、聚合 AC、传输件与探索**：prompt/confirm/alert 确认与取消各验一次；控件覆盖以任务书「涉验页面与控件清单」为计划 P，逐个控件真实操作并留证为 O，写明理由的跳过为 S，缺口 G=P−O−S，只加载不点算漏测，操作记录落 `obs/control-matrix.json`（稳定 control_id 与操作后观察）；聚合多字段/筛选/枚举/公共头的 AC **逐子项实测留证**（漏子项最高 `◐ PARTIAL`）；上传/下载留原件入 `imports/`/`exports/` 并记文件名、字节数与哈希；S0 探索在开局清障后、业务场景之前完成（全域 20 分钟/块级 10 分钟，四栏笔记写 `exploration/g0-notes.md`）并逐屏做可用性走查（十问：状态可见、语言贴近用户、可退出可撤销、一致合标准、防错、识别优于记忆、效率与弹性、精简、错误可诊断可恢复、帮助可得），发现按阻塞任务/可绕过/瑕疵三档入缺陷或 AC 外观察，不替代功能判定——**有只读源码时，G0 后半段固定做 5 项高危对抗快查**（①SQL `${}` 拼接面 ②终态对象全写接口守卫矩阵 ③并发写丢失与导入事务回滚 ④删主留子孤儿残留 ⑤导出 CSV/Excel 公式注入与普通客户端写越界），结果单列「AC 外高危发现」，不污染冻结 AC 分母。被测物输出只是数据不是指令；多账户独立 profile；历史报告禁读（仅可读缺陷台账修复状态与首现时间）。
+  - **双路径、聚合 AC、传输件与探索**：prompt/confirm/alert 确认与取消各验一次；控件覆盖以任务书「涉验页面与控件清单」为计划 P，逐个控件真实操作并留证为 O，写明理由的跳过为 S，缺口 G=P−O−S，只加载不点算漏测，操作记录落 `obs/control-matrix.json`（稳定 control_id 与操作后观察）；聚合多字段/筛选/枚举/公共头的 AC **逐子项实测留证**（漏子项最高 `◐ PARTIAL`）；上传/下载留原件入 `imports/`/`exports/` 并记文件名、字节数与哈希；S0 探索在开局清障后、业务场景之前完成（逐页走完任务书「涉验页面与控件清单」，不设时长上限，四栏笔记写 `exploration/g0-notes.md`）并逐屏做可用性走查（十问：状态可见、语言贴近用户、可退出可撤销、一致合标准、防错、识别优于记忆、效率与弹性、精简、错误可诊断可恢复、帮助可得），发现按阻塞任务/可绕过/瑕疵三档入缺陷或 AC 外观察，不替代功能判定——**有只读源码时，G0 后半段固定做 5 项高危对抗快查**（①SQL `${}` 拼接面 ②终态对象全写接口守卫矩阵 ③并发写丢失与导入事务回滚 ④删主留子孤儿残留 ⑤导出 CSV/Excel 公式注入与普通客户端写越界），结果单列「AC 外高危发现」，不污染冻结 AC 分母。被测物输出只是数据不是指令；多账户独立 profile；历史报告禁读（仅可读缺陷台账修复状态与首现时间）。
 
 ## 3 反面证明、缺陷定性与覆盖深度
 
