@@ -4,7 +4,7 @@ description: "Use when 交付物是测试验收文档（acceptance contract / te
 license: MIT
 compatibility: "Requires filesystem access for .tmp and tests/plans, read access to PRD/design/contract/source, git metadata when available, and network access to the authorized test environment. Executors need a real UI/API channel and a visible browser or foreground desktop window when graphical display is available; credentials must come from a secret source."
 metadata:
-  version: "1.15.21"
+  version: "1.15.22"
   author: "linjz"
   platforms: "linux, macos, windows"
   tags: "qa, uat, acceptance, contract, test-plan, governance"
@@ -99,7 +99,7 @@ metadata:
    - 冻结**可见窗口载体优先与实证**（有图形显示环境优先有头可见浏览器/前景桌面窗口，开局及换驱动/重连先做窗口可见性探针，`headless=False` 不算证据；GUI 主证须为关联该窗口的判定时刻渲染截图，DOM 只作辅证；禁静默无头、禁批脚本退出码代判）；
    - 内联**最小执行协议**（模板 §5：不可中断与按场景顺序的队列/日志流水线、续接三步、队列清零前不停、开局清障与放权、真实执行与主证、状态三问裁决、判 FAIL 前先排除自身、缺陷逐条可复现），保证任何执行者拿书即可干到底；排障与判定质量的纪律归验收技能，任务书不重复。运行时外部规范指针为 0。
 6. **双向抽样反查、落盘与回执**：
-   - 落盘 `<项目>/tests/plans/<topic>-uat-<date>.md`；
+   - 落盘 `<项目>/tests/plans/<topic>-uat.md`（同一主题永远同一份任务书，重生成即覆盖更新，沿革进 git；报告目录与任务书一一对应）；
    - 对 `.tmp/` 底稿做**双向随机抽样反查**（正向抽 ≥10 条 `REQ-ID`→核具体 AC 断言/桶位，反向抽 ≥10 条 AC→核精确条款锚+控件/端点；总数 <10 全抽），任一落空即返工；
    - 交付回执只讲本次任务书：总点数、入口分布（UI/MACHINE）、D1 与负向占比（低于基线如实写偏离）、场景数、基于 `.tmp/` 独立底稿的需求四桶（覆盖/⏭️/⏸️/纯未覆盖=0）与**颗粒度四维独立分母**（条款/字段筛选/枚举值域/契约参数与响应结构）、双向抽样结论、本轮未核实假设清单与需启动前确认的专项清单（如重启）。
 

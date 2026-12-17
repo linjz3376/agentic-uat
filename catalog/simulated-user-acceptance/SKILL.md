@@ -4,7 +4,7 @@ description: "Use when 执行模拟用户验收（UAT）：按测试任务书代
 license: MIT
 compatibility: "Requires filesystem write access for evidence and .tmp, a task book and authorized test environment, real GUI/TUI/CLI/HUMAN_API or machine-contract entry, and network access as needed. GUI runs require a visible browser or foreground desktop window when graphical display is available; Playwright/CDP fallback and secret-source credentials may be needed."
 metadata:
-  version: "3.15.21"
+  version: "3.15.22"
   author: "linjz"
   platforms: "linux, macos, windows"
   category: "qa, uat, execution"
@@ -116,7 +116,7 @@ metadata:
 
 - **场景优先，依书严格履行**：任务书已在生成期综合风险与依赖排列场景；场景顺序、用户角色、真实入口、前置、基本流/备选流/异常流、判据与证据要求均须依书执行，不得临场删减或替换。逐步、逐分支、逐子项观察，**最终结果正确不得反推中间步骤已经执行**；漏做步骤能从最近确认状态安全补做则当场补做，不能安全补做最高 `◐ PARTIAL`（须落阻塞留证写明为何不能补做）。场景完成以「用户达成业务目标」为准，AC 队列只作覆盖索引，不得为逐条消号拆散旅程、重复造数，也不得因前序场景 FAIL 放弃后续独立场景。
 - **任务书偏差的显式处置**：同业务控件的选择器适配、任务书已声明的分支及恢复前置的技术动作不算改书，但须记录实际路径。部署版与任务书不一致时先留当刻观察并点验未核实假设；凡涉及业务路径、入口、数据语义或判据变化，不得静默改书后声称依书执行；判据失效或冲突落 `⏸️ HOLD`，其余按证据分别落 `❌ FAIL`、`⛔ BLOCKED` 或 `◐ PARTIAL`，既不把任务书错误包装成产品缺陷，也不借偏差跳过其余独立项。
-- **长链状态锚点与可靠续接**：跨 AC 复用任务书指定的业务对象与状态，不为消号重建数据；在 `execution-log.md` 用单行记下关键交接或中断点的 `S-ID/persona/业务对象/已确认状态/下一意图/证据`，后续 AC 要用的样本标识、开关变更与页面怪癖当场落盘，保证任何时刻被打断都能接着跑。**续接三步**（开工、报错恢复、换会话或仅收到「继续」时做，细则 `references/runbook.md` §4）：①读队列、最后一条续接锚点、`tooling/ui-quirks.md` 与 `cleanup-list.md` 找回现场，不重建队列、不重判已入日志的 AC；②重新观察产品，核对最后一个**已确认**状态；③从队首继续。日志只是定位线索，不是上次操作成功的证明，禁止凭日志整链重跑或重复已生效的非幂等写入；局部故障只冻结受影响分支，其他独立旅程继续。
+- **长链状态锚点与可靠续接**：跨 AC 复用任务书指定的业务对象与状态，不为消号重建数据；在 `execution-log.md` 用单行记下关键交接或中断点的 `S-ID/persona/业务对象/已确认状态/下一意图/证据`，后续 AC 要用的样本标识、开关变更与页面怪癖当场落盘，保证任何时刻被打断都能接着跑。**续接三步**（开工、报错恢复、换会话或仅收到「继续」时做，细则 `references/runbook.md` §4）：①读队列、最后一条续接锚点、`tooling/ui-quirks.md` 与 `cleanup-list.md` 找回现场，不重建队列、不重判已入日志的 AC；②重新观察产品，核对最后一个**已确认**状态；③从队首继续。日志只是定位线索，不是上次操作成功的证明，禁止凭日志整链重跑或重复已生效的非幂等写入；局部故障只冻结受影响分支，其他独立旅程继续。**回测不是续跑**：同一本任务书再次回测时沿用头部报告目录，在同一套文档上覆盖更新（`references/artifact-conventions.md` §1），按回测范围重建队列并重新真实执行。
 - **入口互斥与锁定**：
   - `[UI]`：所有人类用户角色的真实入口——GUI/TUI/CLI 及产品交付给人类技术用户的日常 API（`HUMAN_API`；形态与主证对照见 `references/gui-tui-cli.md` §1）。人类用 CLI/API 不得改标 `[MACHINE]`；主界面是 GUI 且可达时，必用真实 GUI 事件完成旅程，不得为省事改走 CLI/API。
   - `[MACHINE]`：仅限产品明确交付的机器/外部系统调用方（自有凭据 + 公开契约）；内部接口、DB、日志、源码永不是产品入口，只作辅证或技术观察。
