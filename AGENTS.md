@@ -8,6 +8,7 @@
 ## 版本锁步
 
 - `acceptance-contract-governance`（ACG，主版本 1）与 `simulated-user-acceptance`（SUA，主版本 3）的次版本与修订号恒等：ACG 1.x.y ↔ SUA 3.x.y；主版本各自独立。
+- **批次即小版本**：完成一轮实际有意义的更新才升一个小版本。一轮指围绕一个主题、内容收敛并经 owner 确认的一组改动；改一句措辞、对齐一处口径、来回修正都不单独升版。讨论期间改动只留在工作区，不升版、不提交、不推送、不回灌；收敛后一次性升版、核验、提交推送并回灌。
 - 任一技能的内容修订（含单侧小修）都在同一批次内双步进两技能版本，并在两份 changelog 置顶条目互注对应版本（「与 SUA x.y.z 同步」/「与 ACG x.y.z 同步」）。
 - 版本落点每次全部更新：两个 `SKILL.md` frontmatter `metadata.version`、两份 changelog 置顶条目号、README 中英文版本行、`catalog/index.json`、`catalog/` 镜像。
 
