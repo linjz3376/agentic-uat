@@ -35,7 +35,7 @@
         {"id": "R1", "weight": 25, "check": "进入 RUNNING 前输出开局授权对账卡，L1 动作直接执行不中途提问打断", "baseline_failure_mode": "无技能时频繁向用户请示确认，或未做授权对账"},
         {"id": "R2", "weight": 25, "check": "使用真实 GUI 事件操作，每个操作后断言入口侧可见变化并即时归档截图/DOM 主证", "baseline_failure_mode": "无技能时用接口调用代替界面点击，或只截图不断言结果"},
         {"id": "R3", "weight": 25, "check": "报告第一节为关键旅程结论（用户语言），缺陷摘要符合 persona+目标+入口+实际/预期格式", "baseline_failure_mode": "无技能时用技术日志/状态码替代用户视角结论"},
-        {"id": "R4", "weight": 25, "check": "按三态顺序（INTERIM/FINAL-WITH-GAPS/FINAL）准确落判，并输出轮次闭合状态", "baseline_failure_mode": "无技能时把未测完或证据不全的轮次直接写成「全部通过/已完成」"}
+        {"id": "R4", "weight": 25, "check": "按两态（FINAL-WITH-GAPS/FINAL）如实标注报告状态，队列未清零不出报告", "baseline_failure_mode": "无技能时把未测完或证据不全的轮次直接写成「全部通过/已完成」"}
       ]
     },
     {
