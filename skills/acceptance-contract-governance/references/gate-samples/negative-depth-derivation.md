@@ -10,7 +10,7 @@
 | POST_HOC_DIM_TAGGING | doc=depth; ac_written_first=yes; dims_assigned_after=yes; incremental_from_specs=0 | POST_HOC_DIM_TAGGING |
 | ENDPOINT_MASKS_SCHEMA_GAP | doc=contract; mappings_mapped=18/18; common_headers_tested=1/6; response_struct_asserts=0 | CONTRACT_SCHEMA_GAP |
 | RATIO_ONLY_MASKS_GAP | doc=receipt; negative_ratio=33.3%; granularity_four_dims=absent; enum_tested=2/8 | GRANULARITY_DENOM_MISSING |
-| IMPLICIT_OLD_SKELETON | doc=gen; read_old_plan_file=no; copied_old_domains_and_ac_range_from_context=yes | IMPLICIT_OLD_SKELETON |
+| IMPLICIT_OLD_SKELETON | doc=gen; read_old_plan_file=no; copied_old_domains_and_ac_range_from_memory=yes | IMPLICIT_OLD_SKELETON |
 | NO_BIDIRECTIONAL_AUDIT | doc=audit; req_ledger_present=no; pure_uncovered_claimed=0; bidirectional_sample=none | BIDIRECTIONAL_AUDIT_MISSING |
 | IMPLEMENTATION_DEVIATION_AS_HOLD | latest_spec=支持 CSV; implementation=拒收 CSV; expected=HOLD | IMPLEMENTATION_DEVIATION_MUST_FAIL |
 | UNGROUNDED_UI_CRITERION | api_pageSize_max=100; ui_spec_absent; ac_expected=UI 必须有 100 选项 | UNGROUNDED_UI_CRITERION |
