@@ -23,7 +23,6 @@ metadata:
       - execute this UAT task book and return results
       - walk the flow as a real user and keep screenshots
       - run the task book and report user-visible outcomes
-      - resume the acceptance run from the checkpoint
     cues:
       - 模拟用户
       - 真实用户
@@ -48,7 +47,6 @@ metadata:
       - execute this UAT task book
       - run the task book
       - run this task book
-      - resume the acceptance
       - run the acceptance tests
       - UAT report
       - 跑一遍
