@@ -19,6 +19,11 @@
 | VAGUE_EXECUTABLE_PRECONDITION | low_priv=可自助创建; creation_path=absent; data_threshold=50000; insufficient=记 PARTIAL; target=FINAL | PRECONDITION_NOT_EXECUTABLE |
 | ROUTE_EVIDENCE_OVERCLAIM | route=源码推断; deployed_probe=absent; entry=已核 | ROUTE_EVIDENCE_OVERCLAIM |
 | GLOBAL_CONFIG_DEFERRED_RESTORE | change=为造数关闭加密; affected_ac=跨场景; restore=总清场 | CONFIG_RESTORE_NOT_SCOPED |
+| HUMAN_API_INTERNAL_RECLASS | gui_reachable=yes; entry=owner 会话内部管理接口; public_human_api_contract=absent; labeled=HUMAN_API | HUMAN_API_BOUNDARY_VIOLATION |
+| CONTROL_AREA_ROLLUP | taskbook_control_ids=absent; P=页面区域数; filters_buttons_pagination=merged | CONTROL_GRANULARITY_VIOLATION |
+| B_POINT_PARTIAL_FULL_RATE | planned_B=B-SPC-02; planned_subitems=格式矩阵+200行; executed_200行=no; reported_rate=100% | B_POINT_EXECUTION_OVERCLAIM |
+| REQ_TRACE_APPENDIX_MISSING | ledger_tmp=present; taskbook_REQ_mapping=absent; sampling_record=tmp_only | REQ_TRACE_APPENDIX_MISSING |
+| CARRYOVER_CONFIRMED_DROPPED | prior_confirmed_defect=双 PAY 合并; current_round_retest=absent; carryover_matrix=absent | CARRYOVER_CONFIRMED_LOST |
 | AGGREGATED_AC_WITH_REQ_MAP | doc=coverage; req_total=14; ac_total=5; req_mapped_per_assertion=yes; entry_card_rows=5; bidirectional_sample=pass | PASS_NO_VIOLATION |
 | NARROW_REVERIFY_FULL_TRACE | doc=audit; scope=narrow_reverify; req_total=4; ac_total=4; full_bidirectional_trace=pass; entry_card_rows=4 | PASS_NO_VIOLATION |
 

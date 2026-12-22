@@ -10,8 +10,8 @@
 
 Agentic UAT is a two-skill methodology package for AI-agent-era user acceptance testing:
 
-- **acceptance-contract-governance** (v1.16.1) turns an intent such as "test feature X thoroughly" into one sharp, self-contained, executable UAT task book whose body reserves 85% of its space for real persona journeys, concrete steps, field/filter/enum/header/response assertions, and machine-checkable criteria. It reads live PRD/design/contract/source text deeply into an independent `.tmp/` `REQ-ID` ledger first (preventing template-first grids, file-level shallow recon, and self-referential denominators), reports four-dimension granularity denominators transparently, runs bidirectional random sampling checks, folds entry evidence directly into the AC table (zero "ditto" omissions), runs 5 crisp pre-delivery checks, and embeds visible-window carrier priority, upfront wide-prerequisite clearance, no-interruption queue discipline (forbidding mid-run report edits), and five-dimension analytical testing.
-- **simulated-user-acceptance** (v3.16.1) executes that frozen task book as real users from start to finish without external watchdogs or bureaucratic state machines, centered on two iron laws—**Never Interrupt** and **Think Multi-Dimensionally**: during execution it maintains only a minimal `.tmp/uat-queue.txt` and one-line appends to `execution-log.md` while strictly forbidding creating/patching any report file or summary totals until the queue hits zero (cutting off the mid-run sign-off reflex), falls back immediately to a local visible Playwright/CDP window if a built-in browser tool flickers, pierces false-green passes (verifying reload echo, defaults, operator, and task-book-declared downstream field parity), requires three-path proof before any `⛔ BLOCKED`, fans out across five testing dimensions, re-verifies failures before logging user-language defects, and, after every item is dispositioned, emits one final report (`FINAL` / `FINAL-WITH-GAPS`), verifies cleanup and handoff, and includes an explicit tested-scope boundary statement.
+- **acceptance-contract-governance** (v1.16.2) turns an intent such as "test feature X thoroughly" into one sharp, self-contained, executable UAT task book whose body reserves 85% of its space for real persona journeys, concrete steps, field/filter/enum/header/response assertions, and machine-checkable criteria. It reads live PRD/design/contract/source text deeply into an independent `.tmp/` `REQ-ID` ledger first (preventing template-first grids, file-level shallow recon, and self-referential denominators), reports four-dimension granularity denominators transparently, runs bidirectional random sampling checks, folds entry evidence directly into the AC table (zero "ditto" omissions), runs 5 crisp pre-delivery checks, and embeds visible-window carrier priority, upfront wide-prerequisite clearance, no-interruption queue discipline (forbidding mid-run report edits), and five-dimension analytical testing.
+- **simulated-user-acceptance** (v3.16.2) executes that frozen task book as real users from start to finish without external watchdogs or bureaucratic state machines, centered on two iron laws—**Never Interrupt** and **Think Multi-Dimensionally**: during execution it maintains only a minimal `.tmp/uat-queue.txt` and one-line appends to `execution-log.md` while strictly forbidding creating/patching any report file or summary totals until the queue hits zero (cutting off the mid-run sign-off reflex), falls back immediately to a local visible Playwright/CDP window if a built-in browser tool flickers, pierces false-green passes (verifying reload echo, defaults, operator, and task-book-declared downstream field parity), requires three-path proof before any `⛔ BLOCKED`, fans out across five testing dimensions, re-verifies failures before logging user-language defects, and, after every item is dispositioned, emits one final report (`FINAL` / `FINAL-WITH-GAPS`), verifies cleanup and handoff, and includes an explicit tested-scope boundary statement.
 
 **What it is not**: this is not a framework for testing agent harnesses, and it is not a unit-test generator. It is a pure, portable methodology for letting AI agents perform thorough user acceptance testing while humans retain judgment.
 
@@ -42,7 +42,7 @@ A typical flow is: state an intent such as "test module XX thoroughly" or "test 
 
 - **Anti-self-referential requirement coverage**: governance extracts an independent `.tmp/` `REQ-ID` ledger across six specification units (filters/lists, entity fields, hierarchy/state operations, common headers/parameters, response structures, and business enum domains) before designing ACs, keeping `.tmp/` out of the task-book body while reporting four granularity denominators and bidirectional random sampling checks.
 - **Risk-based combinations & 11-dimension depth**: D1 content/data verification leads every test plan, paired with D2–D11 failure-mode probing, boundary derivation, and on-demand Pairwise combinations (high-risk security/permission/irreversible rejections are never sampled away).
-- **Single-finish-line execution**: no mid-run progress stops, no asking "should I continue", and no premature `final-report.md` sign-offs while executable items remain. Local hard blockers are logged with objective proof as `⛔ BLOCKED`, and execution immediately proceeds through all remaining scenarios until every queue item is dispositioned and summarized in one final report. Execution is strictly non-interruptible and defines no exit or waiting path: the next action follows immediately until queue disposition, final report, cleanup, and handoff are all complete.
+- **Single-finish-line execution**: no mid-run progress stops, no asking "should I continue", and no premature `final-report.md` sign-offs while executable items remain. Local hard blockers are logged with objective proof as `⛔ BLOCKED`, and execution immediately proceeds through all remaining scenarios until every queue item is dispositioned and summarized in one final report. Execution is strictly non-interruptible and defines no exit or waiting path: the next action follows immediately until queue disposition, final report, cleanup, and handoff are all complete. GUI/TUI-CLI/HUMAN_API/MACHINE evidence is reported separately, controls use stable control IDs, partially executed B-points never count as complete, and every defect summary must be supported verbatim by raw evidence.
 
 ### Compatible execution carriers
 
@@ -118,8 +118,8 @@ LICENSE   MIT license
 ```
 
 - Bundle package version: **1.1.1**
-- acceptance-contract-governance: **1.16.1** ([changelog](skills/acceptance-contract-governance/references/changelog.md))
-- simulated-user-acceptance: **3.16.1** ([changelog](skills/simulated-user-acceptance/references/changelog.md))
+- acceptance-contract-governance: **1.16.2** ([changelog](skills/acceptance-contract-governance/references/changelog.md))
+- simulated-user-acceptance: **3.16.2** ([changelog](skills/simulated-user-acceptance/references/changelog.md))
 
 The package semver tracks the bundle. Each skill maintains its own version history in its changelog.
 
@@ -133,8 +133,8 @@ MIT © linjz. See [LICENSE](LICENSE).
 
 Agentic UAT 是面向 AI 智能体时代的用户验收测试双技能方法学包：
 
-- **acceptance-contract-governance**（v1.16.1）把「重点测 XX」转换为一份锋利、自包含、85% 篇幅聚焦业务主菜的 UAT 任务书：先打开 PRD/设计/契约/源码正文抽取独立的 `.tmp/` 原子条款底稿（`REQ-ID`，覆盖筛选列表、实体字段、层次操作、契约公共头与参数、响应结构、枚举值域六类规格单元），再由底稿派生真实用户场景、可执行步骤与量化判据（彻底防模板先行、文件层浅侦察与自证分母）；透明报出颗粒度四维独立分母并做双向随机抽样反查，把入口形态与可达实证直接写进 AC 主表 1 列（零「其余同构」省略），以 5 项直白交付自检把关，并内联可见窗口优先、开局一次清障、「不可中断」线性队列与「多维思考」执行纪律。
-- **simulated-user-acceptance**（v3.16.1）以纯方法、零外挂依赖的方式代入真实用户角色把任务书一口气测到底，紧扣**「不可中断」**与**「多维思考」**两条最高铁律：执行期只维护极简队列 `.tmp/uat-queue.txt` 与 `execution-log.md` 单行追加，队列清零前严禁建/改任何报告文件或对平总计数（从根上斩断中途改报告诱发停手反射）；主浏览器工具闪断立刻切本机 Playwright/CDP 有头可见窗口；坚持穿透假绿（追验回显、默认值、操作人与任务书声明的下游逐字段一致）、三路径破假阻塞（禁一次观察记 `⛔`）、横向五面发散与失败推敲复核，队列与逐条落判依据闭合后一次性出最终报告（`FINAL` / `FINAL-WITH-GAPS`），完成清场回读与收口交接，并固定声明「结论仅在已实际执行并留证的范围内成立」。
+- **acceptance-contract-governance**（v1.16.2）把「重点测 XX」转换为一份锋利、自包含、85% 篇幅聚焦业务主菜的 UAT 任务书：先打开 PRD/设计/契约/源码正文抽取独立的 `.tmp/` 原子条款底稿（`REQ-ID`，覆盖筛选列表、实体字段、层次操作、契约公共头与参数、响应结构、枚举值域六类规格单元），再由底稿派生真实用户场景、可执行步骤与量化判据（彻底防模板先行、文件层浅侦察与自证分母）；透明报出颗粒度四维独立分母并做双向随机抽样反查，把入口形态与可达实证直接写进 AC 主表 1 列（零「其余同构」省略），以 5 项直白交付自检把关，并内联可见窗口优先、开局一次清障、「不可中断」线性队列与「多维思考」执行纪律。
+- **simulated-user-acceptance**（v3.16.2）以纯方法、零外挂依赖的方式代入真实用户角色把任务书一口气测到底，紧扣**「不可中断」**与**「多维思考」**两条最高铁律：执行期只维护极简队列 `.tmp/uat-queue.txt` 与 `execution-log.md` 单行追加，队列清零前严禁建/改任何报告文件或对平总计数（从根上斩断中途改报告诱发停手反射）；主浏览器工具闪断立刻切本机 Playwright/CDP 有头可见窗口；坚持穿透假绿（追验回显、默认值、操作人与任务书声明的下游逐字段一致）、三路径破假阻塞（禁一次观察记 `⛔`）、横向五面发散与失败推敲复核，队列与逐条落判依据闭合后一次性出最终报告（`FINAL` / `FINAL-WITH-GAPS`），完成清场回读与收口交接，并固定声明「结论仅在已实际执行并留证的范围内成立」。
 
 **不是什么**：不是用于搭建测试智能体的框架，也不是单元测试生成器；它是纯方法、零外挂依赖、让 AI 执行体踏实做透用户验收测试并由人类保留裁判权的方法学。
 
@@ -165,7 +165,7 @@ Agentic UAT 是面向 AI 智能体时代的用户验收测试双技能方法学�
 
 - **反自证需求覆盖**：生成 AC 前先打开活源正文抽齐六类规格单元写入 `.tmp/` 独立 `REQ-ID` 底稿（不塞进任务书正文吃篇幅），透明报出颗粒度四维独立分母并完成双向随机抽样反查，确保需求四桶「纯未覆盖=0」真实可核。
 - **风险组合与十一维深度**：D1 内容与数据对比永远先行，配合 D2–D11 失效模式事前加钻、边界值派生与按需 Pairwise（高风险越权/安全/不可逆拒绝组合绝不抽样跳过）。
-- **不可中断（唯一结束条件）**：队列逐项落判、证据要件齐全、终报落盘、清场回读与收口交接完成之前，任务没有结束——绝不中途发阶段总结、绝不请示「要不要继续」、队列清零前绝不碰 `final-report.md`；局部客观阻塞留铁证记 `⛔ BLOCKED` 后立刻接着测其余项。执行不可中断、严禁退出，不设退出或等待口径，动作直连直至队列、终报、清场与收口全部完成。
+- **不可中断（唯一结束条件）**：队列逐项落判、证据要件齐全、终报落盘、清场回读与收口交接完成之前，任务没有结束——绝不中途发阶段总结、绝不请示「要不要继续」、队列清零前绝不碰 `final-report.md`；局部客观阻塞留铁证记 `⛔ BLOCKED` 后立刻接着测其余项。执行不可中断、严禁退出，不设退出或等待口径，动作直连直至队列、终报、清场与收口全部完成。GUI/TUI-CLI/HUMAN_API/MACHINE 分组报主证覆盖，控件按 control_id 对账，B 点部分执行不计完成，缺陷摘要逐句回链原始证据。
 
 ### 兼容执行载体
 
@@ -241,8 +241,8 @@ LICENSE   MIT 许可证
 ```
 
 - 整包版本：**1.1.1**
-- acceptance-contract-governance：**1.16.1**（[变更记录](skills/acceptance-contract-governance/references/changelog.md)）
-- simulated-user-acceptance：**3.16.1**（[变更记录](skills/simulated-user-acceptance/references/changelog.md)）
+- acceptance-contract-governance：**1.16.2**（[变更记录](skills/acceptance-contract-governance/references/changelog.md)）
+- simulated-user-acceptance：**3.16.2**（[变更记录](skills/simulated-user-acceptance/references/changelog.md)）
 
 整包按语义化版本（semver）演进，两个技能分别在各自变更记录中维护独立版本历史。
 
