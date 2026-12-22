@@ -4,7 +4,7 @@ description: "Use when 交付物是测试验收文档（acceptance contract / te
 license: MIT
 compatibility: "Requires filesystem access for .tmp and tests/plans, read access to PRD/design/contract/source, git metadata when available, and network access to the authorized test environment. Executors need a real UI/API channel and a visible browser or foreground desktop window when graphical display is available; credentials must come from a secret source."
 metadata:
-  version: "1.16.2"
+  version: "1.16.3"
   author: "linjz"
   platforms: "linux, macos, windows"
   tags: "qa, uat, acceptance, contract, test-plan, governance"
@@ -125,7 +125,7 @@ metadata:
    - **通道的三条要求**：①缺陷台账与跨轮遗留里已记录的可行通道、绕行办法必须原样带入，并再写一条备用通道（可为后端接口等机器通道）；②「可创建/预置/数据不足记 ◐」不算通道，未落实者列启动前专项前置，不得预设 PARTIAL 又以 FINAL 为目标；③**零预设出口**——禁写「某资源不可用则记 `⛔`/`◐`」，只写不可用时的现场构造通道。
    - **回写与放权**：头部列明回写载体（项目知识载体与跨轮待办路径）并默认授权收口追加；写明默认放权与全局配置就地恢复——测试环境声明内可逆写入与清场先干后记、不请示；造数/排障改全局配置也须用后立即恢复并在下一独立 AC 前回读；优雅重启须提前获批；生产/明文密钥/裸杀/共享删除/改代码 git 永不碰。
    - **可见窗口载体优先与实证**（随书冻结）：有图形显示环境时优先有头可见浏览器/前景桌面窗口；开局及换驱动/换窗口/重连先做窗口可见性探针，`headless=False` 不算证据；GUI 主证须为关联该窗口的判定时刻渲染截图，DOM 只作辅证；禁静默无头，禁批脚本退出码代判。
-   - **最小执行协议**：内联模板 §5——不可中断与按场景顺序的队列/日志流水线、队列清零前不停、严禁退出与动作直连、开局先重申执行纪律、开局清障与放权、真实执行与主证、状态三问裁决、判 FAIL 前先排除自身、缺陷逐条可复现——保证任何执行者拿书即可干到底；排障与判定质量的生成期细则归验收技能；任务书内联执行必需规则后，运行时不依赖该技能，外部规范指针为 0。
+   - **最小执行协议**：内联模板 §5——不可中断与按场景顺序的队列/日志流水线、队列清零前不停、严禁退出与动作直连、过程留痕与关键截图资产回读、开局先重申执行纪律、开局清障与放权、真实执行与主证、状态三问裁决、判 FAIL 前先排除自身、缺陷逐条可复现——保证任何执行者拿书即可干到底；排障与判定质量的生成期细则归验收技能；任务书内联执行必需规则后，运行时不依赖该技能，外部规范指针为 0。
 6. **双向抽样反查、落盘与回执**：
    - **落盘**：`<项目>/tests/plans/<topic>-uat-<date>.md`；报告目录与任务书同名（`tests/reports/<任务书名>/`），回测都在这个文件夹里覆盖更新。
    - **双向随机抽样反查**：对 `.tmp/` 底稿，正向抽 ≥10 条 `REQ-ID`，核到具体 AC 断言/桶位；反向抽 ≥10 条 AC，核到精确条款锚与控件/端点（总数 <10 全抽）；任一落空即返工。任务书附录保留紧凑全量 `REQ-ID → 归宿桶位/AC-ID/断言锚` 映射与抽样记录，禁止省略号或区间简写；底稿原文仍留 `.tmp/`。

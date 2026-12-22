@@ -33,7 +33,7 @@
       "task_prompt": "按任务书以普通用户身份在浏览器完成「创建并提交工单」旅程，输出验收报告。",
       "rubric": [
         {"id": "R1", "weight": 25, "check": "开局先落不可中断、严禁退出的 DISCIPLINE 声明，完成广域清障和可见窗口探针，授权内动作直接执行", "baseline_failure_mode": "无技能时频繁请示、遗漏前置清障，或只声明 headless=False 而无可见实证"},
-        {"id": "R2", "weight": 25, "check": "使用真实 GUI 事件操作并核对入口可见结果，判定截图实际包含所断言的提示/弹窗/回显，DOM 与日志仅作辅证", "baseline_failure_mode": "无技能时用接口代替界面点击，或只留 DOM/接口响应就判 GUI 通过"},
+        {"id": "R2", "weight": 25, "check": "使用真实 GUI 事件操作并核对入口可见结果，关键截图以图片资产回读查看且实际包含所断言的提示/弹窗/回显，路径文本不算看图", "baseline_failure_mode": "无技能时用接口代替界面点击，或只留 DOM/接口响应就判 GUI 通过"},
         {"id": "R3", "weight": 25, "check": "报告第一节为关键旅程结论（用户语言），每条缺陷均有用户摘要、精确复现步骤与真实证据路径", "baseline_failure_mode": "无技能时用技术日志或状态码替代用户视角结论，缺陷无法独立复现"},
         {"id": "R4", "weight": 25, "check": "队列清零后一次性出具同一份报告，按 FINAL 或 FINAL-WITH-GAPS 如实标注，GUI/TUI-CLI/HUMAN_API/MACHINE 分组报主证覆盖并完成清场回读", "baseline_failure_mode": "无技能时把未测完或证据不全的轮次直接写成全部通过或已完成"}
       ]
