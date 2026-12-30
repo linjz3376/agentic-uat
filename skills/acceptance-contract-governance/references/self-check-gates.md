@@ -30,7 +30,7 @@
 
 ### 检 5：不可中断、多维思考与零旧官僚残留
 - **实读模板与现行规程**：已实读本技能模板（`assets/task-instruction.md` / `project-instruction.md`）、项目 `tests/测试说明.md` 与 `tests/playbooks/`（存在即实读），未凭会话记忆仿写旧骨架。
-- **内联最小执行协议**：任务书内联最小执行协议（按场景顺序的极简 AC 队列 + `execution-log.md` 单行结果 + 队列清零前不停 + 严禁退出与动作直连 + 开局先重申执行纪律 + 开局清障与放权 + 真实执行与主证 + 状态三问裁决 + 判 FAIL 前先排除自身 + 逐条可复现缺陷；队列清零前禁碰任何报告文件，不给停下设条件、不设半路报告状态；任务书只内联执行必需内容，不回链技能）。
+- **内联最小执行协议**：任务书内联最小执行协议（按场景顺序的极简 AC 队列 + `execution-log.md` 单行结果 + 队列清零前不停 + 严禁退出与动作直连 + 开局先重申执行纪律 + 开局清障与放权 + 真实执行与主证（输出摘要、落判前看图与 `OBSERVE` 即记） + 状态三问裁决 + 判 FAIL 前先排除自身 + 逐条可复现缺陷；队列清零前禁碰任何报告文件，不给停下设条件、不设半路报告状态；任务书只内联执行必需内容，不回链技能）。
 - **零旧官僚残留**：严禁残留已退役的平行账本、批次退场、门禁状态机或把 `.tmp/` 完整条款表塞进正文。
 
 ### 偏离标注基准（低于基线须如实标注原因）
@@ -96,8 +96,8 @@ awk '
     if (id !~ /AC-[A-Z0-9]+-[0-9]+[A-Z]*/) next
     gsub(/^[[:space:]]+|[[:space:]]+$/, "", id)
     op=(a[3] ~ /^[[:space:]]*(正|负)[[:space:]]*$/)?a[4]:a[3]
-    exp=(a[3] ~ /^[[:space:]]*(正|负)[[:space:]]*$/)?a[5]:a[4]
-    gsub(/[[:space:]]+/, "", op); gsub(/[[:space:]]+/, "", exp); key=op SUBSEP exp
+    expected=(a[3] ~ /^[[:space:]]*(正|负)[[:space:]]*$/)?a[5]:a[4]
+    gsub(/[[:space:]]+/, "", op); gsub(/[[:space:]]+/, "", expected); key=op SUBSEP expected
     rest=""; for (i=3; i<=n; i++) { cell=a[i]; gsub(/[[:space:]]+/, "", cell); rest=rest "\035" cell }
     if (rest in full) print "DUP_AC", full[rest], id
     else if (key in semantic) print "DUP_AC_REVIEW", semantic[key], id
@@ -114,5 +114,6 @@ PowerShell 等价要点：读文件一律 `-Encoding UTF8` / `[Text.Encoding]::U
 - **活源深读与条款闭合（检 1）**：`positive-depth-derivation.md`、`negative-depth-derivation.md`
 - **场景旅程、入口纪律与报告留证（检 2）**：`positive-book.md`、`positive-depth-derivation.md`、`negative-book.md`、`positive-report.md`、`negative-report.md`
 - **AC-ID 子字母与非法引用边界（检 3）**：`positive-id-subletters.md`、`negative-id-reference.md`
+- **同层错误码与 AC 去重（检 3）**：`positive-book.md`、`negative-book.md`
 
-正样例同时覆盖负向错误码分层断言与非重复 AC 写法，负样例预埋完全重复 AC 行对与未分层错误码外推陷阱（检 3 与机验 #9 应命中）。
+正样例覆盖明确契约业务错误码、目标构建控件实测与无重复 AC 写法；负样例预埋除 ID 外整行重复、GFM 转义竖线、注释控件与未分层推测码陷阱。机验 #9 的 `DUP_AC` 必须返工，`DUP_AC_REVIEW` 只触发人工差异核对，不得自动合并；`positive-report.md` 与 `negative-report.md` 另覆盖 `OBSERVE` 判读留痕及 HOLD 来源小计。

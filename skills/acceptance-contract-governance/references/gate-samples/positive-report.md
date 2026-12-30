@@ -15,17 +15,22 @@
 
 载体探针：有头浏览器、交互会话与目标窗口已核，证据 `evidence/carrier-probe.png`；UI PASS 证据覆盖 3/3，DOM 仅作辅证；MACHINE 契约主证为 `evidence/AC-ARC-002/response.json`。
 
-判读日志：`OBSERVE 20260101T1000 | AC-ID=AC-ARC-001、AC-OPS-001、AC-ARC-003 | assets=<采集工具返回的三张判定截图路径> | facts=<逐张可见事实>`；路径逐字取自采集工具返回，最终判定行引用本观察行。
+判读日志（路径逐字取自采集工具返回，最终判定行引用对应观察行）：
+- `OBSERVE 20260101T1000 | AC-ID=AC-ARC-001 | assets=<采集工具返回的判定截图路径> | facts=<该 AC 可见事实>`
+- `OBSERVE 20260101T1001 | AC-ID=AC-OPS-001 | assets=<采集工具返回的判定截图路径> | facts=<该 AC 可见事实>`
+- `OBSERVE 20260101T1002 | AC-ID=AC-ARC-003 | assets=<采集工具返回的判定截图路径> | facts=<该 AC 可见事实>`
 
 ## 场景完成表
 
 | S-ID | 用户角色 | 基本流 | 备选流 | 异常流+恢复 | 交接 | 挂靠 AC | 完成状态 | 证据 |
 |---|---|---|---|---|---|---|---|---|
 | S1 | 财务归档员 | 取消保存→原值保持→确认补录 | 双路径；返回列表 | 账号缺失→自建同权账号并重登；断网→恢复后重进且无重复写入 | S1→S2 | AC-ARC-001 | 完成 | evidence/AC-ARC-001/step.png、recovery.png |
-| S2 | 审计员 | 追溯 | 空结果；跨页 | 404→查路由回真实页面；权限拒绝→以合法只读权限重试 | S1→S2 | AC-OPS-001 | 完成 | evidence/AC-OPS-001/step.png、recovery.png |
+| S2 | 审计员 | 追溯→切换页大小→跨页核对 | 空结果；恢复默认页大小 | 404→查路由回真实页面；权限拒绝→以合法只读权限重试 | S1→S2 | AC-OPS-001、AC-ARC-003 | 完成 | evidence/AC-OPS-001/step.png、evidence/AC-ARC-003/pagination.png |
+| S3 | 归档机器调用方 | 提交未启用模板→读取契约拒绝→只读核对无新增 | 换未启用模板；合法模板正向基线 | 401→核机器凭据；传输失败→确认未生效后安全重试 | N/A | AC-ARC-002 | 完成 | evidence/AC-ARC-002/response.json、count-before-after.json |
 
 作为财务归档员，我能完成申请人补录并看到回显。
-作为审计员，我能追溯补录动作。
+作为审计员，我能追溯补录动作且分页不重复不丢行。
+作为归档机器调用方，我得到公开契约承诺的业务拒绝且未产生写入。
 
 ## G0/SBTM 记录
 
