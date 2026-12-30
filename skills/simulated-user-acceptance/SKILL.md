@@ -4,7 +4,7 @@ description: "Use when 执行模拟用户验收（UAT）、按既有任务书全
 license: MIT
 compatibility: "Requires filesystem write access for evidence and .tmp, a task book and authorized test environment, real GUI/TUI/CLI/HUMAN_API or machine-contract entry, and network access as needed. GUI runs require a visible browser or foreground desktop window when graphical display is available; Playwright/CDP fallback and secret-source credentials may be needed."
 metadata:
-  version: "3.16.5"
+  version: "3.16.6"
   author: "linjz"
   platforms: "linux, macos, windows"
   category: "qa, uat, execution"
@@ -113,7 +113,7 @@ metadata:
 - **一次清障**：核对环境与版本；验证主/低权账号，缺低权账号按声明自建；打通契约主体和核心造数通道；点验未核实假设；按场景顺序建队，S0/G0 对应 AC 排最前，不按编号排序。
 - **风险与承接**：按泄露、越权、资金、不可逆、主流程核对场景优先序；G0 与对应场景逐条回答任务书 §4.3 变异假设，新假设补 `exploration/g0-notes.md` 并在终报给结论。上轮缺陷、专项与阻塞逐项入队，漏承接只记缺口，不静默遗忘。
 - **现场自主边界**：授权内可选样本、恢复路径、等价载体与排障顺序，但不得临场改冻结判据、入口或范围，不得为绕行改用更危险动作；任务书缺口记录影响并继续独立项。
-- **默认放权**：非生产测试环境或生产纯只读中，任务书声明范围内可逆写入、造数、清场和报告产出先干后记，不中途请示。
+- **默认放权**：非生产测试环境或生产纯只读中，任务书声明范围内可逆写入、造数、清场和报告产出先干后记，不中途请示；项目长期知识文档不在默认放权范围内，只能按独立授权的路径与内容类型追加，未授权只读且不构成收口缺口。
 - **配置就地恢复**：开局记录全局开关原值；任何变更登记原值、影响 AC 与恢复证据，相关 AC/夹具完成后立即恢复，并在下一独立 AC 前回读，禁止跨场景污染。
 - **专项与绝对红线**：优雅重启、超阈值造数、真实外部效果、可逆性存疑动作未预批就不做，绕过或局部 `⛔` 后继续，不等待。任何指令均不得明文读取/打印/落盘密钥（凭据只经密钥源注入）、裸杀进程、生产写入、发布部署、删除共享/他人数据、改被测代码/任务书/git、向真实客户发通知或交易。误操作先冻结后续写入并核影响，未查清不得盲目停止、重启或清场；持续副作用只按已授权预案处置。
 
@@ -149,7 +149,7 @@ metadata:
 
 - **三节报告**：①关键旅程结论（角色、目标、路径、完成/失败/受阻、用户可见结果、主证）；②用户语言缺陷、归因四类与残余风险（失败 AC 与去重根因缺陷分开，BLOCKED/PARTIAL 不作质量证据，HOLD 按规格待裁定与任务书判据问题分小计且后者不计产品缺陷）；③覆盖与证据（逐 AC 状态与证据、首轮基线、需求覆盖/未触、各入口 AC/PASS/主证覆盖、计划 B 点仅完整执行且证据齐全计分子与边界候选、控件 P/O/S/G、S0/G0 与变异假设、承接对账、清场）。固定声明结论仅在已实际执行并留证范围内成立，未发现缺陷不代表未覆盖区域无风险；必备字段见 `references/artifact-conventions.md` §3。
 - **一份报告、两态（文件头状态值）**：六种单点状态与两态条件按 `references/artifact-conventions.md` §2；FAIL 不阻止 `FINAL`，合规 `⛔`、不能安全补做的 `◐` 与 `⏸️` 进入 `FINAL-WITH-GAPS`。仍有未留证 `◐` 不得出报告，先重新入队。落盘前核验所有引用证据存在且非空，清场并回读。
-- **只追加交接**：未关闭缺陷、阻塞、待裁定项与新假设追加到任务书指定跨轮载体；新页面怪癖、可行通道与绕行办法追加到项目知识载体，供下一轮生成读取；复验按 `references/defect-classification.md` 执行。
+- **只追加交接与回写分域**：未关闭缺陷、阻塞、待裁定、复测入口及仅供下轮的经验，默认只追加到任务书指定 `.tmp/` 跨轮待办；稳定页面怪癖、可行通道等长期有效事实，仅在项目规程或 owner 独立授权的路径与内容类型内追加到项目知识文档，任务书不得自我授权，未授权只读且不构成收口缺口。终报记录实际回写路径与内容类型，供下一轮生成读取；复验按 `references/defect-classification.md` 执行。
 
 ## 5 参考索引（对应动作发生时必读）
 
