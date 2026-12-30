@@ -4,16 +4,18 @@
 
 | UI AC 总数 | PASS 数 | 有可见窗口探针关联判定截图的 PASS 数 | 覆盖率 |
 |---|---:|---:|---:|
-| 2 | 2 | 2 | 100% |
+| 3 | 3 | 3 | 100% |
 
 | 入口形态 | AC 数 | PASS 数 | 主证覆盖率 |
 |---|---:|---:|---:|
-| GUI | 2 | 2 | 100% |
+| GUI | 3 | 3 | 100% |
 | TUI/CLI | 0 | 0 | N/A |
 | HUMAN_API | 0 | 0 | N/A |
-| MACHINE | 0 | 0 | N/A |
+| MACHINE | 1 | 1 | 100% |
 
-载体探针：有头浏览器、交互会话与目标窗口已核，证据 `evidence/carrier-probe.png`；UI PASS 证据覆盖 2/2，DOM 仅作辅证。
+载体探针：有头浏览器、交互会话与目标窗口已核，证据 `evidence/carrier-probe.png`；UI PASS 证据覆盖 3/3，DOM 仅作辅证；MACHINE 契约主证为 `evidence/AC-ARC-002/response.json`。
+
+判读日志：`OBSERVE 20260101T1000 | AC-ID=AC-ARC-001、AC-OPS-001、AC-ARC-003 | assets=<采集工具返回的三张判定截图路径> | facts=<逐张可见事实>`；路径逐字取自采集工具返回，最终判定行引用本观察行。
 
 ## 场景完成表
 
