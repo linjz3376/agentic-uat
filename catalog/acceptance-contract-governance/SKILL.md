@@ -1,10 +1,10 @@
 ---
 name: acceptance-contract-governance
-description: "Use when 交付物是测试验收文档（acceptance contract / test task book）：验收点表（AC-ID 化）、测试任务书（块级/全域）、验收契约及其覆盖对账（test basis 四活源、需求归宿四桶）、验收契约治理（29119-3 拆分、历史污染清理）。范围路由：模块名→块级任务书；全项目/全域/全流程→全域轮。"
+description: "Use when 交付物是测试验收文档：生成、修订或评审块级/全域 UAT 任务书、验收点表与覆盖对账（四活源、需求归宿四桶），或治理验收契约（29119-3 拆分、历史污染清理）。模块名→块级任务书；全项目/全域/全流程→全域轮。仅用于生成、修订、评审与治理，不用于执行测试。"
 license: MIT
 compatibility: "Requires filesystem access for .tmp and tests/plans, read access to PRD/design/contract/source, git metadata when available, and network access to the authorized test environment. Executors need a real UI/API channel and a visible browser or foreground desktop window when graphical display is available; credentials must come from a secret source."
 metadata:
-  version: "1.16.4"
+  version: "1.16.5"
   author: "linjz"
   platforms: "linux, macos, windows"
   tags: "qa, uat, acceptance, contract, test-plan, governance"
@@ -32,8 +32,6 @@ metadata:
       - UAT
       - 全域
       - 够不够全
-      - 深度测试
-      - 全面测试
       - 缺陷台账
       - task book
       - test task book
@@ -46,7 +44,7 @@ metadata:
       - acceptance points
       - acceptance tests
       - test plan
-      - 全项目
+      - 输出测试任务书
       - 验收任务书
     negative_examples:
       # 执行路由归 simulated-user-acceptance——本技能只管生成与治理

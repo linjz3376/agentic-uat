@@ -18,6 +18,15 @@
     {"id": "TR-NEG-03", "prompt": "修订技能 SKILL.md 的措辞并做一次技能评审", "expected": "none", "split": "heldout"},
     {"id": "TR-NEG-04", "prompt": "帮我给登录接口写几个单元测试", "expected": "none", "split": "heldout"},
     {"id": "TR-NEG-05", "prompt": "解释一下 PostgreSQL 里的 MVCC 原理", "expected": "none", "split": "heldout"},
-    {"id": "TR-NEG-06", "prompt": "重构 src/utils/date.ts 里的日期格式化函数", "expected": "none", "split": "heldout"}
+    {"id": "TR-NEG-06", "prompt": "重构 src/utils/date.ts 里的日期格式化函数", "expected": "none", "split": "heldout"},
+    {"id": "TR-ACG-07", "prompt": "全面测试这个模块并输出测试任务书", "expected": "acceptance-contract-governance", "split": "heldout"},
+    {"id": "TR-ACG-08", "prompt": "深度测试登录功能并补齐验收点", "expected": "acceptance-contract-governance", "split": "heldout"},
+    {"id": "TR-ACG-09", "prompt": "review the acceptance tests", "expected": "acceptance-contract-governance", "split": "heldout"},
+    {"id": "TR-SUA-06", "prompt": "run acceptance tests", "expected": "simulated-user-acceptance", "split": "heldout"},
+    {"id": "TR-SUA-07", "prompt": "execute acceptance tests", "expected": "simulated-user-acceptance", "split": "heldout"},
+    {"id": "TR-SUA-08", "prompt": "perform acceptance tests", "expected": "simulated-user-acceptance", "split": "heldout"},
+    {"id": "TR-NEG-07", "prompt": "全面测试这个函数并补充单元测试", "expected": "none", "split": "heldout"},
+    {"id": "TR-NEG-08", "prompt": "深度测试登录功能", "expected": "none", "split": "heldout"},
+    {"id": "TR-NEG-09", "prompt": "全项目", "expected": "none", "split": "heldout"}
   ]
 }
